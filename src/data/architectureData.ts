@@ -323,7 +323,7 @@ When a caller speaks an item with slang or accent variations ("gimme two double 
       },
       {
         question: 'What database features make ai agent execution repeatable and deterministic?',
-        answer: 'Repeatable agent execution relies on Write-Ahead Logging (WAL) for fault recovery, distributed transactional locks (pg_advisory_xact_lock in PostgreSQL or Redis Redlock) to prevent race conditions on shared entities, event-sourcing schemas to record immutable state transitions, and cryptographic idempotency registries to ensure external APIs are never triggered multiple times for the same user intent.'
+        answer: 'Repeatable agent execution relies on Write-Ahead Logging (WAL) for fault recovery, distributed transactional locks (pg_advisory_xact_lock in PostgreSQL or Redis Redlock) to prevent race conditions on shared entities, event-sourcing schemas to record immutable state transitions, and cryptographic idempotency registries to ensure external APIs are never triggered multiple times for the same user intent. Persisted, typed state is checkpointed after each graph node so a crashed run resumes from the last verified state, and every state transition is written to an immutable audit log for later inspection.'
       },
       {
         question: 'How does a low-latency RAG architecture for voice ordering operate under 200ms?',
@@ -495,6 +495,26 @@ One of the most complex engineering challenges in telephony is "barge-in": allow
           title: 'Carrier Telephony Concurrency Formula',
           body: 'With Elastic SIP Trunking and stateless WebSocket gateways, concurrent call limits are bounded solely by cloud CPU concurrency and API rate limits, allowing seamless scaling from 5 to 5,000 concurrent calls.'
         }
+      },
+      {
+        id: 'low-latency-sip-trunk',
+        title: 'Low Latency SIP Trunk for Voice AI: What to Look For',
+        subheading: 'Regional Termination, Codec Choice, Jitter Control, and Concurrent Call Limits',
+        content: `A low latency SIP trunk for voice AI is the carrier connection that carries phone calls between the public telephone network and your voice agent gateway. The trunk rarely adds much delay when it is configured well, but a poorly chosen one introduces jitter, packet loss, and one-way audio problems that no speech model can fix downstream. Before committing to a trunk for conversational voice agents, check the following points.
+
+### 1. Regional Points of Presence
+Media should terminate on carrier switches in the same region as your callers and your gateway. Every extra network hop between the caller, the carrier edge, and your WebSocket gateway adds roundtrip time to every turn of the conversation. Ask where the provider terminates media for your target countries and whether calls are routed to the closest point of presence automatically.
+
+### 2. Jitter, Packet Loss, and Codec Support
+Conversational audio tolerates very little jitter. Confirm the trunk supports the codecs your pipeline uses, such as G.711 u-law for standard PSTN audio or Opus where both ends support it, and that it does not force extra transcoding steps in the middle of the path. Transcoding between codecs adds processing delay and can degrade the audio your speech-to-text engine receives.
+
+### 3. Concurrent Call Limits and Calls Per Second
+Ask for the concurrent channel limit and the calls-per-second rate on your account, and how quickly those limits can be raised. A voice agent deployment that works in testing can fail in production if the trunk caps simultaneous calls below your expected peak. Elastic trunking, as described in the scaling section above, exists to remove that ceiling.
+
+### 4. Secure Transport
+For production telephony, the trunk should support TLS for signaling and SRTP for media encryption, so call audio and caller data are not exposed in transit.
+
+For the full build that sits behind the trunk, see the companion engineering guide: <a href="/blog/building-sub-600ms-conversational-ai-voice-agents-vapi-twilio/" class="text-accent underline">Building Sub-600ms Conversational AI Voice Agents with Vapi and Twilio SIP</a>.`
       }
     ],
     comparisonTable: {
