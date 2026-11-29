@@ -153,9 +153,21 @@ const DashboardCard: React.FC<{
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-accent hover:underline shrink-0"
-              title="Launch live Streamlit web app in new tab"
+              title="Launch live web app in new tab"
             >
               <span>Live App</span>
+              <ExternalLink size={11} />
+            </a>
+          ) : project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-accent hover:underline shrink-0"
+              title="View source code on GitHub"
+            >
+              <span>GitHub Repo</span>
               <ExternalLink size={11} />
             </a>
           ) : (

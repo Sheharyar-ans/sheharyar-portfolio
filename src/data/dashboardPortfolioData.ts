@@ -8,6 +8,7 @@ export interface DashboardProject {
   tools: string[];
   image: string;
   liveUrl?: string;
+  githubUrl?: string;
   shortDesc: string;
   fullDesc: string;
   metrics: {
@@ -20,6 +21,70 @@ export interface DashboardProject {
 }
 
 export const DASHBOARD_PROJECTS: DashboardProject[] = [
+  {
+    id: 'dash-internee-resume-screening',
+    title: 'Automated Intern Resume Filtering & Job Matching Engine',
+    client: 'Internee.pk Virtual Internship (NLP & ML)',
+    category: 'Python & Machine Learning',
+    badge: 'SPACY, NLTK & TF-IDF / BERT',
+    tool: 'Python, spaCy, NLTK & Scikit-learn',
+    tools: ['Python', 'spaCy', 'NLTK', 'TF-IDF', 'LSA / BERT', 'Scikit-learn'],
+    image: '/assets/images/dashboards/dashboard-internee-resume-screening.webp',
+    githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-resume-screening',
+    shortDesc: 'End-to-end NLP resume screening pipeline extracting canonical skills and merged experience duration to rank intern applicants across 6 technical tracks.',
+    fullDesc: 'Engineered an automated resume filtering and candidate-to-job matching pipeline for Internee.pk. Extracts normalized technical skills via spaCy PhraseMatcher and NLTK preprocessing, strips header URLs to prevent false positives, merges overlapping internship date ranges, and ranks 360 candidate-role pairs using weighted skill overlap (45%), hybrid TF-IDF and semantic similarity via LSA/BERT (35%), and experience/education fit (20%).',
+    metrics: {
+      kpi: '100% Precision@5',
+      secondaryKpi: '360 Candidate-JD Pairs',
+      impact: '95.7% Faster Screening'
+    },
+    chartsIncluded: [
+      'Composite Match Score Distribution & Per-Role Filtering Funnel',
+      'Top Shortlisted Candidates Score Decomposition (Skills + Similarity + Experience)',
+      'TF-IDF vs. Semantic (LSA/BERT) vs. Hybrid Ranking Quality Benchmark (NDCG@5: 99.7%)',
+      'Applicant Talent Pool Skill Supply vs. Job Demand Scarcity Chart',
+      'Extracted Experience Duration vs. Final Match Decision Tier Scatter',
+      'Recruiter Screening Time Reduction Impact (24.0 hrs -> 1.0 hr)'
+    ],
+    deliverables: [
+      'Multi-Format Resume Loader (PDF, DOCX, TXT, JSON, CSV)',
+      'spaCy PhraseMatcher + NLTK Skill Canonicalization & Experience Parser',
+      'Explainable Hybrid TF-IDF & Semantic (LSA/BERT) Matching Engine',
+      'Automated Evaluation Report, 6 Charts, Pytest Suite & LinkedIn Carousel PDF'
+    ]
+  },
+  {
+    id: 'dash-internee-social-analytics',
+    title: 'Cross-Platform Social Media Engagement & Content Strategy Pipeline',
+    client: 'Internee.pk Virtual Internship (API Analytics)',
+    category: 'Data Analytics & SEO',
+    badge: 'META & LINKEDIN API ANALYTICS',
+    tool: 'Python, Meta API, LinkedIn API & SciPy',
+    tools: ['Python', 'Meta Graph API', 'LinkedIn REST API', 'Pandas', 'SciPy', 'Seaborn'],
+    image: '/assets/images/dashboards/dashboard-internee-social-analytics.webp',
+    githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-social-media-analytics',
+    shortDesc: 'Automated Python API pipeline analyzing Instagram, LinkedIn, and Facebook engagement trends across 384 posts and 3.93M organic reach to optimize content strategy.',
+    fullDesc: 'Built a modular Python social analytics pipeline integrating Meta Graph API v21.0 (Instagram Business and Facebook Pages) and LinkedIn REST API alongside a reproducible 12-month benchmark dataset. Normalizes Asia/Karachi (PKT) timestamps, validates format and topic lift with Kruskal-Wallis non-parametric tests (p < 0.0001), and generates an automated 90-day content strategy report.',
+    metrics: {
+      kpi: '3.93M Organic Reach',
+      secondaryKpi: '9.87% Weighted ER',
+      impact: '384 Posts Benchmarked'
+    },
+    chartsIncluded: [
+      '12-Month Engagement Rate & Organic Reach Trends with Cohort Hiring Windows',
+      'Cross-Platform Performance Benchmark (Reach, ER Spread, Likes/Comments/Shares)',
+      'Content Format Effectiveness Heatmaps (Reels vs. Carousels vs. Images)',
+      'Content Pillar 2x2 Strategic Quadrant Matrix (Reach vs. ER vs. Share Velocity)',
+      'Optimal Publishing Windows Heatmap by Day of Week & PKT Time Block',
+      'Audience Advocacy & Interaction Quality Mix (Share Rate vs. Comment Rate)'
+    ],
+    deliverables: [
+      'Modular Meta Graph API v21.0 & LinkedIn REST API Extractors',
+      'PKT-Normalized ETL, Weighted KPI Engine & IQR Viral Outlier Flagging',
+      'Kruskal-Wallis Statistical Validation & Linear Growth Slope Modeling',
+      'Executive Content Strategy Report, 6 Charts, Pytest Suite & Carousel PDF'
+    ]
+  },
   {
     id: 'dash-customer-churn-streamlit',
     title: 'Customer Churn Prediction & Retention Machine Learning App',

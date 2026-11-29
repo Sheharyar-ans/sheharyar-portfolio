@@ -10,6 +10,7 @@ export interface CaseStudy {
   role: string;
   projectType: 'Client Project' | 'Production Benchmark' | 'Prototype / R&D';
   tags: string[];
+  githubUrl?: string;
 }
 
 export interface Service {
@@ -399,6 +400,34 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: 'Data Scientist & Machine Learning Engineer',
     projectType: 'Production Benchmark',
     tags: ['Streamlit', 'Python', 'Scikit-Learn', 'Machine Learning'],
+  },
+  {
+    id: 'cs-8',
+    category: 'NLP × SPACY × TF-IDF / BERT MATCHING',
+    title: 'Automated Intern Resume Filtering & Candidate-Job Matching Engine',
+    problem: 'Manually screening dozens of intern resumes across multiple technical tracks created hiring bottlenecks, inconsistent criteria, and missed strong applicants due to skill wording variations.',
+    system: 'Built an end-to-end Python NLP pipeline using spaCy PhraseMatcher and NLTK to extract canonical skills, merge overlapping experience date ranges, and rank 360 candidate-role pairs via hybrid TF-IDF, semantic embeddings (LSA/BERT), and explainable decision tiers.',
+    architecture: 'PDF/DOCX/JSON Resumes → spaCy + NLTK Extractor → TF-IDF & Semantic Matcher → Explainable Shortlist & Evaluation Report',
+    tech: 'Python, spaCy, NLTK, Scikit-Learn, TF-IDF, LSA / BERT, PyPDF, Pandas, Pytest',
+    outcome: '100% Precision@5 and 99.7% NDCG@5 across 6 technical tracks while cutting estimated manual screening time by 95.7% (24.0 hrs to 1.0 hr).',
+    role: 'NLP & Machine Learning Engineer (Internee.pk)',
+    projectType: 'Production Benchmark',
+    tags: ['spaCy', 'NLP', 'TF-IDF', 'Python'],
+    githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-resume-screening',
+  },
+  {
+    id: 'cs-9',
+    category: 'META API × LINKEDIN API × DATA ANALYTICS',
+    title: 'Cross-Platform Social Media Engagement & Content Strategy Pipeline',
+    problem: 'Publishing identical content across Instagram, LinkedIn, and Facebook without channel-level telemetry obscured which formats, topics, and PKT posting windows actually drove reach and advocacy.',
+    system: 'Architected a modular Python analytics pipeline integrating Meta Graph API v21.0 and LinkedIn REST API with PKT-normalized ETL, Kruskal-Wallis statistical validation, 6 automated Matplotlib/Seaborn charts, and an executive 90-day content strategy report.',
+    architecture: 'Meta Graph & LinkedIn APIs → PKT ETL & KPI Engine → SciPy Statistical Validation → Automated Charts & Strategy Report',
+    tech: 'Python, Meta Graph API v21.0, LinkedIn REST API, Pandas, SciPy, Matplotlib, Seaborn',
+    outcome: 'Analyzed 384 posts (3.93M reach, 9.87% weighted ER), identifying 2x higher pillar performance and platform-specific PKT publishing windows (+10.5% to +19.2% ER lift).',
+    role: 'Data Analyst & API Pipeline Engineer (Internee.pk)',
+    projectType: 'Production Benchmark',
+    tags: ['Meta API', 'LinkedIn API', 'Python', 'SciPy'],
+    githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-social-media-analytics',
   },
 ];
 

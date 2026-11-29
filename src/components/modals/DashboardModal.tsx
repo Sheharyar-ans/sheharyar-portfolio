@@ -291,13 +291,24 @@ export const DashboardModal: React.FC<DashboardModalProps> = ({
                     <ExternalLink size={14} />
                   </a>
                 )}
+                {!project.liveUrl && project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto py-3 px-5 rounded-xl bg-accent text-black font-heading font-extrabold text-xs uppercase tracking-wider hover:bg-white transition-all shadow-lg flex items-center justify-center gap-2"
+                  >
+                    <span>View GitHub Repo</span>
+                    <ExternalLink size={14} />
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={() => {
                     onClose();
                     if (onOpenInquiry) onOpenInquiry();
                   }}
-                  className={`w-full ${project.liveUrl ? 'sm:flex-1' : 'sm:w-full'} py-3 px-5 rounded-xl bg-surface-2 hover:bg-accent hover:text-black text-white font-heading font-extrabold text-xs uppercase tracking-wider border border-brand-border/70 hover:border-accent transition-all shadow-lg flex items-center justify-center gap-2`}
+                  className={`w-full ${(project.liveUrl || project.githubUrl) ? 'sm:flex-1' : 'sm:w-full'} py-3 px-5 rounded-xl bg-surface-2 hover:bg-accent hover:text-black text-white font-heading font-extrabold text-xs uppercase tracking-wider border border-brand-border/70 hover:border-accent transition-all shadow-lg flex items-center justify-center gap-2`}
                 >
                   <span>Request Custom BI Dashboard</span>
                   <ArrowRight size={15} />

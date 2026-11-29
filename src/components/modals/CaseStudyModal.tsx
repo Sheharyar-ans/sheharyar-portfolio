@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle2, Cpu, HelpCircle, Lightbulb, GitBranch, UserCheck, Tag } from 'lucide-react';
+import { X, CheckCircle2, Cpu, HelpCircle, Lightbulb, GitBranch, UserCheck, Tag, ExternalLink } from 'lucide-react';
 import { CaseStudy } from '../../data/portfolioData';
 
 interface CaseStudyModalProps {
@@ -161,7 +161,20 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ caseStudy, onClo
             </div>
 
             {/* Pinned Footer */}
-            <div className="p-3 sm:p-4 px-4 sm:px-6 border-t border-brand-border/50 flex justify-end shrink-0 bg-surface-2/50">
+            <div className="p-3 sm:p-4 px-4 sm:px-6 border-t border-brand-border/50 flex items-center justify-between gap-3 shrink-0 bg-surface-2/50">
+              {caseStudy.githubUrl ? (
+                <a
+                  href={caseStudy.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-mono font-bold bg-accent text-black hover:bg-white transition-colors"
+                >
+                  <span>VIEW GITHUB REPO</span>
+                  <ExternalLink size={13} />
+                </a>
+              ) : (
+                <span />
+              )}
               <button
                 type="button"
                 onClick={onClose}
