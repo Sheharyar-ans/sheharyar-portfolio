@@ -10,6 +10,8 @@ import {
 } from '../../data/arcadeChallenges';
 import { PuzzleGridCanvas } from './PuzzleGridCanvas';
 import { FighterArenaCanvas } from './FighterArenaCanvas';
+import { Cyber2DCanvas, Cyber2DLevel } from './Cyber2DCanvas';
+import { CYBER_2D_LEVELS } from '../../data/cyber2dLevels';
 import { arcadeAudio } from '../../utils/arcadeAudio';
 import { executePythonWithBot, transpilePythonFunction } from '../../utils/pythonTranspiler';
 import { 
@@ -28,7 +30,9 @@ import {
   Volume2, 
   VolumeX, 
   Shuffle, 
-  Layers 
+  Layers,
+  Maximize2,
+  Minimize2
 } from 'lucide-react';
 
 interface InteractiveGameArenaProps {
@@ -49,14 +53,26 @@ const DIFFICULTIES: Array<{ id: DifficultyLevel; name: string; color: string }> 
   { id: 'hard', name: 'Hard', color: 'text-rose-400 border-rose-500/30' }
 ];
 
+type ArenaMode = GameMode | '2d_arena' | '2d_builder';
+
 export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXpGained }) => {
   // Top Bar Controls State
-  const [gameMode, setGameMode] = useState<GameMode>('puzzle');
+  const [gameMode, setGameMode] = useState<ArenaMode>('2d_arena');
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageType>('javascript');
   const [selectedDifficulty, setSelectedDifficulty] = useState<DifficultyLevel>('easy');
   const [roundNumber, setRoundNumber] = useState<number>(0);
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [cyber2dFn, setCyber2dFn] = useState<((...args: any[]) => any) | null>(null);
+  const [cyber2dRunTrigger, setCyber2dRunTrigger] = useState<number>(0);
+  const arenaWrapperRef = useRef<HTMLDivElement>(null);
+
+  const active2dLevel: Cyber2DLevel = React.useMemo(() => {
+    const modeFilter = gameMode === '2d_builder' ? 'build_game' : 'arena_bot';
+    const matching = CYBER_2D_LEVELS.filter((l) => l.mode === modeFilter && l.difficulty === selectedDifficulty);
+    return matching[roundNumber % matching.length] || CYBER_2D_LEVELS[0];
+  }, [gameMode, selectedDifficulty, roundNumber]);
 
   // Active Challenge Data
   const [puzzleChallenge, setPuzzleChallenge] = useState<PuzzleChallenge>(() => 
@@ -89,34 +105,70 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
 
   const editorRef = useRef<HTMLTextAreaElement>(null);
 
-  // Sync mute state on mount
+  // Sync mute & fullscreen state
   useEffect(() => {
     setIsMuted(arcadeAudio.getIsMuted());
+    const onFsChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
+
+  const toggleFullscreen = async () => {
+    arcadeAudio.playClick();
+    if (!isFullscreen) {
+      setIsFullscreen(true);
+      try {
+        if (arenaWrapperRef.current?.requestFullscreen) {
+          await arenaWrapperRef.current.requestFullscreen();
+        }
+      } catch {
+        // CSS fixed fullscreen fallback already active
+      }
+    } else {
+      setIsFullscreen(false);
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        }
+      } catch {
+        // Ignore
+      }
+    }
+  };
 
   // Whenever gameMode, selectedLanguage, selectedDifficulty, or roundNumber changes, load new challenge & reset editor
   useEffect(() => {
-    if (gameMode === 'puzzle') {
+    setCyber2dFn(null);
+    setCyber2dRunTrigger(0);
+    if (gameMode === '2d_arena' || gameMode === '2d_builder') {
+      const codeTemplate =
+        selectedLanguage === 'python'
+          ? active2dLevel.starterCode.python
+          : active2dLevel.starterCode.javascript;
+      setUserCode(codeTemplate);
+    } else if (gameMode === 'puzzle') {
       const challenge = getPuzzleChallenge(selectedLanguage, selectedDifficulty, roundNumber);
       setPuzzleChallenge(challenge);
-      // STRICT REQUIREMENT: BLANK CODE EDITOR
       setUserCode(challenge.starterComment);
     } else {
       const challenge = getFighterChallenge(selectedLanguage, selectedDifficulty, roundNumber);
       setFighterChallenge(challenge);
-      // STRICT REQUIREMENT: BLANK CODE EDITOR
       setUserCode(challenge.starterComment);
     }
     setShowHint(false);
     setConsoleLogs([
-      { type: 'info', text: `Loaded challenge in ${selectedLanguage.toUpperCase()} (${selectedDifficulty.toUpperCase()}). Write your code below to solve.` }
+      { type: 'info', text: `Loaded ${gameMode.replace('_', ' ').toUpperCase()} in ${selectedLanguage.toUpperCase()} (${selectedDifficulty.toUpperCase()}). Write your code below to play.` }
     ]);
     setPuzzleCommandsQueue([]);
     setFighterAttackState({ isAttacking: false, success: null, damage: 45 });
-  }, [gameMode, selectedLanguage, selectedDifficulty, roundNumber]);
+  }, [gameMode, selectedLanguage, selectedDifficulty, roundNumber, active2dLevel]);
 
   // Handle Mode Toggle
-  const handleModeChange = (mode: GameMode) => {
+  const handleModeChange = (mode: ArenaMode) => {
     arcadeAudio.playClick();
     setGameMode(mode);
     setRoundNumber(0);
@@ -152,9 +204,53 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
   // Reset Editor to Blank
   const handleResetEditor = () => {
     arcadeAudio.playClick();
-    const comment = gameMode === 'puzzle' ? puzzleChallenge.starterComment : fighterChallenge.starterComment;
-    setUserCode(comment);
-    setConsoleLogs([{ type: 'info', text: 'Code editor reset to blank state.' }]);
+    if (gameMode === '2d_arena' || gameMode === '2d_builder') {
+      setUserCode(selectedLanguage === 'python' ? active2dLevel.starterCode.python : active2dLevel.starterCode.javascript);
+      setCyber2dFn(null);
+      setCyber2dRunTrigger(0);
+    } else {
+      const comment = gameMode === 'puzzle' ? puzzleChallenge.starterComment : fighterChallenge.starterComment;
+      setUserCode(comment);
+    }
+    setConsoleLogs([{ type: 'info', text: 'Code editor reset to starter state.' }]);
+  };
+
+  // Evaluate 2D Real-Coding Canvas Function (onTick / onFrame)
+  const evaluate2DCanvasCode = (code: string) => {
+    try {
+      const targetFnName = gameMode === '2d_builder'
+        ? (selectedLanguage === 'python' ? 'on_frame' : 'onFrame')
+        : (selectedLanguage === 'python' ? 'on_tick' : 'onTick');
+
+      let compiledFn: (...args: any[]) => any;
+      if (selectedLanguage === 'python') {
+        compiledFn = transpilePythonFunction(code, targetFnName);
+      } else {
+        const factory = new Function(`
+          "use strict";
+          ${code};
+          if (typeof ${targetFnName} === 'function') return ${targetFnName};
+          throw new Error("Expected function '${targetFnName}(...)' to be defined.");
+        `);
+        compiledFn = factory();
+      }
+
+      setCyber2dFn(() => compiledFn);
+      setCyber2dRunTrigger((n) => n + 1);
+      setIsEvaluating(false);
+      setConsoleLogs([
+        { type: 'success', text: `Compiled ${targetFnName}() cleanly! 2D simulation running live.` },
+        ...(gameMode === '2d_builder'
+          ? [{ type: 'info' as const, text: 'Use WASD / Arrow Keys (or on-screen D-Pad) to play your 2D game!' }]
+          : [])
+      ]);
+    } catch (err: any) {
+      arcadeAudio.playError();
+      setIsEvaluating(false);
+      setConsoleLogs([
+        { type: 'error', text: `Compilation Error: ${err.message}` }
+      ]);
+    }
   };
 
   // -------------------------------------------------------------
@@ -188,7 +284,9 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
       return;
     }
 
-    if (gameMode === 'puzzle') {
+    if (gameMode === '2d_arena' || gameMode === '2d_builder') {
+      evaluate2DCanvasCode(cleanCode);
+    } else if (gameMode === 'puzzle') {
       evaluatePuzzleCode(cleanCode);
     } else {
       evaluateFighterCode(cleanCode);
@@ -402,54 +500,118 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
     }
   };
 
-  const currentChallengeTitle = gameMode === 'puzzle' ? puzzleChallenge.title : fighterChallenge.title;
-  const currentInstructions = gameMode === 'puzzle' ? puzzleChallenge.instructions : fighterChallenge.story;
-  const currentSyntax = gameMode === 'puzzle' ? puzzleChallenge.syntaxGuide : `Task: ${fighterChallenge.task}`;
-  const currentHint = gameMode === 'puzzle' ? puzzleChallenge.hint : fighterChallenge.hint;
+  const currentChallengeTitle =
+    gameMode === '2d_arena' || gameMode === '2d_builder'
+      ? active2dLevel.title
+      : gameMode === 'puzzle'
+      ? puzzleChallenge.title
+      : fighterChallenge.title;
+  const currentInstructions =
+    gameMode === '2d_arena' || gameMode === '2d_builder'
+      ? active2dLevel.instructions
+      : gameMode === 'puzzle'
+      ? puzzleChallenge.instructions
+      : fighterChallenge.story;
+  const currentSyntax =
+    gameMode === '2d_arena' || gameMode === '2d_builder'
+      ? active2dLevel.apiGuide
+      : gameMode === 'puzzle'
+      ? puzzleChallenge.syntaxGuide
+      : `Task: ${fighterChallenge.task}`;
+  const currentHint =
+    gameMode === '2d_arena' || gameMode === '2d_builder'
+      ? active2dLevel.hint
+      : gameMode === 'puzzle'
+      ? puzzleChallenge.hint
+      : fighterChallenge.hint;
 
   return (
-    <div className="w-full space-y-6">
+    <div
+      ref={arenaWrapperRef}
+      className={
+        isFullscreen
+          ? 'fixed inset-0 z-[100] bg-[#070709] p-3 sm:p-5 overflow-y-auto flex flex-col gap-4'
+          : 'w-full space-y-6'
+      }
+    >
       {/* ================= TOP CONTROL BAR ================= */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-surface-1 border border-brand-border/80 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-4">
+      <div className="p-3.5 sm:p-4 rounded-2xl bg-surface-1 border border-brand-border/80 shadow-2xl flex flex-col xl:flex-row items-center justify-between gap-3">
         {/* Left: Mode Switcher & Endless Next Button */}
-        <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+        <div className="flex flex-wrap items-center gap-2.5 w-full xl:w-auto">
           {/* Game Mode Switcher */}
-          <div className="flex p-1 rounded-xl bg-surface-2 border border-brand-border/70 font-mono text-xs">
+          <div className="flex flex-wrap p-1 rounded-xl bg-surface-2 border border-brand-border/70 font-mono text-xs gap-1">
             <button
-              onClick={() => handleModeChange('puzzle')}
-              className={`px-3 py-2 rounded-lg font-bold flex items-center gap-2 transition-all ${
-                gameMode === 'puzzle'
+              onClick={() => handleModeChange('2d_arena')}
+              className={`px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-all ${
+                gameMode === '2d_arena'
                   ? 'bg-accent text-black shadow-[0_0_12px_rgba(250,204,21,0.4)]'
                   : 'text-brand-muted hover:text-white'
               }`}
             >
-              <Gamepad2 size={15} />
-              <span>Puzzle Solver</span>
+              <Cpu size={14} />
+              <span>2D Cyber Arena</span>
+            </button>
+            <button
+              onClick={() => handleModeChange('2d_builder')}
+              className={`px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-all ${
+                gameMode === '2d_builder'
+                  ? 'bg-cyan-400 text-black shadow-[0_0_12px_rgba(34,211,238,0.4)]'
+                  : 'text-brand-muted hover:text-white'
+              }`}
+            >
+              <Sparkles size={14} />
+              <span>Code Your 2D Game</span>
+            </button>
+            <button
+              onClick={() => handleModeChange('puzzle')}
+              className={`px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-all ${
+                gameMode === 'puzzle'
+                  ? 'bg-emerald-400 text-black shadow-[0_0_12px_rgba(16,185,129,0.4)]'
+                  : 'text-brand-muted hover:text-white'
+              }`}
+            >
+              <Gamepad2 size={14} />
+              <span>Puzzle Grid</span>
             </button>
             <button
               onClick={() => handleModeChange('fighter')}
-              className={`px-3 py-2 rounded-lg font-bold flex items-center gap-2 transition-all ${
+              className={`px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-all ${
                 gameMode === 'fighter'
                   ? 'bg-rose-500 text-white shadow-[0_0_12px_rgba(244,63,94,0.5)]'
                   : 'text-brand-muted hover:text-white'
               }`}
             >
-              <Swords size={15} />
-              <span>1v1 Fighter</span>
+              <Swords size={14} />
+              <span>1v1 Boss</span>
             </button>
           </div>
 
           {/* Endless "Next Challenge" Button */}
           <button
             onClick={handleNextChallenge}
-            className="px-3.5 py-2 rounded-xl bg-surface-2 hover:bg-surface-3 border border-brand-border hover:border-accent text-white font-mono text-xs font-bold flex items-center gap-2 transition-all shadow-md group"
-            title="Generate Endless Randomized Challenge"
+            className="px-3 py-1.5 rounded-xl bg-surface-2 hover:bg-surface-3 border border-brand-border hover:border-accent text-white font-mono text-xs font-bold flex items-center gap-1.5 transition-all shadow-md group"
+            title="Load Next Level"
           >
-            <Shuffle size={14} className="text-accent group-hover:rotate-180 transition-transform duration-500" />
-            <span>Next Challenge</span>
+            <Shuffle size={13} className="text-accent group-hover:rotate-180 transition-transform duration-500" />
+            <span>Next</span>
             <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-brand-muted">
               #{roundNumber + 1}
             </span>
+          </button>
+
+          {/* Fullscreen Toggle Button */}
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            className={`px-3 py-1.5 rounded-xl border font-mono text-xs font-bold flex items-center gap-1.5 transition-all shadow-md ${
+              isFullscreen
+                ? 'bg-accent text-black border-accent'
+                : 'bg-surface-2 hover:bg-surface-3 border-brand-border hover:border-accent text-white'
+            }`}
+            title={isFullscreen ? 'Exit Fullscreen (Esc)' : 'Play in Fullscreen'}
+          >
+            {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+            <span>{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
           </button>
         </div>
 
@@ -692,15 +854,20 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
               onClick={handleRunCode}
               disabled={isEvaluating}
               className={`px-5 py-2.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg ${
-                gameMode === 'puzzle'
-                  ? 'bg-accent text-black hover:scale-105 shadow-[0_0_20px_rgba(250,204,21,0.4)]'
-                  : 'bg-rose-500 text-white hover:scale-105 shadow-[0_0_20px_rgba(244,63,94,0.5)]'
+                gameMode === 'fighter'
+                  ? 'bg-rose-500 text-white hover:scale-105 shadow-[0_0_20px_rgba(244,63,94,0.5)]'
+                  : 'bg-accent text-black hover:scale-105 shadow-[0_0_20px_rgba(250,204,21,0.4)]'
               }`}
             >
               {isEvaluating ? (
                 <>
                   <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
                   <span>Evaluating...</span>
+                </>
+              ) : gameMode === '2d_arena' || gameMode === '2d_builder' ? (
+                <>
+                  <Play size={14} className="fill-current" />
+                  <span>Run &amp; Play 2D</span>
                 </>
               ) : gameMode === 'puzzle' ? (
                 <>
@@ -717,9 +884,31 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
           </div>
         </div>
 
-        {/* RIGHT PANEL: Interactive Canvas (Puzzle Grid OR 1v1 Fighter Arena) (5 Columns) */}
-        <div className="lg:col-span-5 flex flex-col min-h-[580px] shadow-2xl">
-          {gameMode === 'puzzle' ? (
+        {/* RIGHT PANEL: Interactive Canvas (2D Cyber Arena / Builder / Puzzle / Fighter) (5 Columns) */}
+        <div className={`lg:col-span-5 flex flex-col shadow-2xl ${isFullscreen ? 'min-h-[65vh]' : 'min-h-[580px]'}`}>
+          {gameMode === '2d_arena' || gameMode === '2d_builder' ? (
+            <Cyber2DCanvas
+              level={active2dLevel}
+              userCodeFn={cyber2dFn}
+              runTrigger={cyber2dRunTrigger}
+              isFullscreen={isFullscreen}
+              onWin={(xp, summary) => {
+                setStreakCount((prev) => prev + 1);
+                onXpGained?.(xp);
+                setConsoleLogs((prev) => [
+                  ...prev,
+                  { type: 'success', text: `★ VICTORY! ${summary} (+${xp} XP)` }
+                ]);
+              }}
+              onFail={(reason) => {
+                setStreakCount(0);
+                setConsoleLogs((prev) => [
+                  ...prev,
+                  { type: 'error', text: `✗ ${reason}` }
+                ]);
+              }}
+            />
+          ) : gameMode === 'puzzle' ? (
             <PuzzleGridCanvas
               layout={puzzleChallenge.layout}
               isExecuting={puzzleCommandsQueue.length > 0}

@@ -36,36 +36,28 @@ interface CodeArcadePageProps {
 
 const ARCADE_FAQS = [
   {
-    q: 'Is the 3D Code Arcade 100% free with no sign-up or credit card required?',
-    a: 'Yes. The 3D Code Arcade is completely free and executes 100% client-side in your web browser. There is no account creation, no login barrier, and no paywall. You can select any language track and begin practicing immediately.'
+    q: 'What is the best free browser game to learn Python and JavaScript without video tutorials?',
+    a: 'Sheharyar Siraj Code Arcade is a free browser-based 2D and 3D coding game with zero signup required. Instead of watching passive video tutorials, beginners and developers write real JavaScript and Python functions that control an autonomous 2D cyber bot, dodge patrol drones, or power playable 2D platformer physics in fullscreen.'
   },
   {
-    q: 'How does the in-browser code evaluation engine execute code safely?',
-    a: 'The engine evaluates code in an isolated JavaScript execution sandbox that captures standard outputs, enforces execution time limits (sub-500ms), and validates outputs against strict deterministic assertions without sending code to an external server.'
+    q: 'How can I learn JavaScript by building retro 2D arcade games in my browser?',
+    a: 'Switch to the "Code Your 2D Game" mode inside the arena and write your own onFrame(player, input, world) physics loop. You code real velocity, gravity, jumping, and enemy-chase AI in JavaScript or Python, then press Run & Play 2D to control your game live with WASD or Arrow keys.'
   },
   {
-    q: 'How does code execution connect with the live 3D game canvas?',
-    a: 'When you trigger "Run Code", the execution lifecycle dispatches events to the Three.js WebGL viewport. The 3D cyber-bot charges its arc reactor, emits a targeted laser frequency, and illuminates the corresponding cryptographic data nodes upon passing validation.'
+    q: 'How does the in-browser code evaluation engine execute JavaScript and Python safely?',
+    a: 'JavaScript runs in an isolated strict sandbox, while Python code is transpiled in-browser into deterministic JavaScript with full support for indentation blocks, loops, list comprehensions, and built-in functions. Everything executes 100% client-side in your browser with zero server lag.'
+  },
+  {
+    q: 'Can I play the 2D coding game in Fullscreen mode without distractions?',
+    a: 'Yes. Click the Fullscreen button in the top control bar to hide all surrounding page sections and expand the 2D Canvas, code editor, live tick debugger, and console across your entire screen. Press Esc or Exit Fullscreen anytime to return.'
+  },
+  {
+    q: 'Is this interactive Python and JavaScript coding game suitable for complete beginners?',
+    a: 'Yes. Every mode includes Easy, Medium, and Hard difficulty tiers with clean starter templates, API guides, and tactical hints. Beginners can start with simple nearestCoin() movement or WASD velocity, while advanced coders can build multi-drone evasion and seeker AI.'
   },
   {
     q: 'How is player progress, XP, and streaks saved across browser sessions?',
-    a: 'All player telemetry—including total experience points (XP), player rank, consecutive practice streaks, and cleared sector IDs—is persisted automatically in your browser\'s native localStorage. Your progress remains saved even if you close the tab.'
-  },
-  {
-    q: 'Can beginners practice on this arcade or is it only for senior software engineers?',
-    a: 'The challenges are structured progressively from Level 1 (fundamental syntax and array filtering) up to Level 5 (algorithmic state reducers, prime number generators, and regex compilers). Beginners can use the integrated "Tactical Hint" drawer on any level.'
-  },
-  {
-    q: 'Why combine 3D gamification with practical programming practice?',
-    a: 'Research in cognitive science demonstrates that immediate visual feedback loops combined with procedural tactile interaction dramatically increase dopamine-driven focus and long-term memory consolidation compared to static textbook problems.'
-  },
-  {
-    q: 'Which programming languages are supported in the 3D Code Arcade?',
-    a: 'The arcade supports 5 core disciplines: JavaScript (ES6+ array algorithms and DOM logic), Python 3 (algorithmic data structures and comprehensions), React (JSX, state reducers, and hooks), Modern HTML5/CSS3 (Flexbox, Grid, and fluid typography), and Webhooks & JSON APIs (payload routing and authentication headers).'
-  },
-  {
-    q: 'Who engineered the 3D Code Arcade platform?',
-    a: 'The platform was custom-architected by Sheharyar Siraj, an AI Automation Architect and WordPress Systems Engineer with 5+ years of production experience and 1,200+ delivered projects worldwide.'
+    a: 'All player telemetry, including total experience points (XP), player rank, and win streaks, is persisted automatically in your browser localStorage. Your progress remains saved across reloads with zero account creation.'
   }
 ];
 
@@ -266,8 +258,8 @@ export const CodeArcadePage: React.FC<CodeArcadePageProps> = ({ onOpenInquiry })
   return (
     <div className="relative min-h-screen bg-bg text-white selection:bg-accent/30 selection:text-white">
       <SEOHead
-        title="Free 3D Coding Game Online: Practice JS, Python & React | Sheharyar Siraj"
-        description="Play the ultimate free 3D coding practice game in your browser. Select Python, JavaScript, React, or CSS from the dropdown and level up your programming skills."
+        title="Free 2D Browser Coding Game: Learn Python & JavaScript | No Signup"
+        description="Play one of the best browser games to learn Python and JavaScript free without video tutorials. Code real 2D cyber arenas, build retro arcade game physics, and play in fullscreen with zero signup."
         canonicalUrl="https://sheharyarsiraj.com/code-arcade/"
         schema={arcadeSchema}
       />
@@ -539,25 +531,29 @@ export const CodeArcadePage: React.FC<CodeArcadePageProps> = ({ onOpenInquiry })
               EDUCATIONAL COGNITIVE ARCHITECTURE
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white">
-              Why Gamified Coding Practice Accelerates Software Engineering Mastery
+              Why 2D Browser Coding Games Help You Learn Python and JavaScript Faster
             </h2>
           </header>
 
+          <p className="content-capsule p-4 rounded-xl bg-accent/[0.04] border border-accent/20 text-sm sm:text-base text-white/95 font-medium leading-relaxed">
+            Interactive 2D browser coding games accelerate programming mastery by turning abstract loops, conditionals, and functions into instant visual feedback. Instead of watching passive video tutorials, learners write real Python and JavaScript side by side to steer autonomous bots, dodge hazards, and build playable 2D arcade physics with zero setup or signup.
+          </p>
+
           <p className="text-sm sm:text-base text-brand-secondary leading-relaxed">
-            Traditional software engineering education suffers from an acute feedback latency problem. When developers read syntax manuals or work through disconnected documentation tutorials, the cognitive gap between writing logic and observing its systemic consequence can span minutes or hours. In high-performance software engineering, mastery is governed by <em>deliberate practice</em>—tight feedback loops where every line of code immediately yields an observable, deterministic reaction.
+            Traditional software engineering education suffers from an acute feedback latency problem. When developers read syntax manuals or work through disconnected documentation tutorials, the cognitive gap between writing logic and observing its consequence can span minutes or hours. In deliberate practice, tight feedback loops ensure every line of code immediately produces an observable, deterministic result on the 2D canvas.
           </p>
 
           <div className="p-6 rounded-2xl bg-surface-1 border border-brand-border space-y-4">
             <h3 className="font-heading font-bold text-lg text-white">
-              The Cognitive Science of 3D Real-Time Code Execution
+              Lightweight 2D Game Physics + Real-Time Code Execution (Fullscreen Ready)
             </h3>
             <p className="text-xs sm:text-sm text-brand-secondary leading-relaxed">
-              By coupling an in-browser code editor with a real-time Three.js WebGL simulation canvas, the 3D Code Arcade activates procedural memory pathways. Rather than merely evaluating a boolean return value on a console line, the developer observes their algorithm translating directly into physical mechanical actuation: an autonomous robot firing its plasma array, cryptographic nodes shifting state, and firewalls collapsing.
+              By pairing an in-browser code editor with a lightweight 60 FPS HTML5 2D Canvas simulation, the Code Arcade activates procedural memory pathways. Whether you are practicing Python logic with puzzle challenges or learning JavaScript by building retro arcade game mechanics, you see your algorithm run tick-by-tick in real time.
             </p>
             <ul className="space-y-2 text-xs sm:text-sm text-white/90 pl-4 list-disc marker:text-accent">
-              <li><strong>Zero Friction Deliberate Practice:</strong> Eliminates environment setup, dependency installations, and authentication gates so developers can practice algorithms within seconds.</li>
-              <li><strong>Immediate Dopaminergic Reinforcement:</strong> Synthesized Web Audio API acoustics and dynamic 3D particle bursts create strong cognitive reinforcement signals upon code optimization.</li>
-              <li><strong>Cross-Disciplinary Versatility:</strong> Rotating through JavaScript, Python, React, CSS, and API Webhooks prevents cognitive specialization blindness, developing well-rounded full-stack mental models.</li>
+              <li><strong>Coding Practice Without Video Tutorials:</strong> Zero IDE installation, zero dependencies, and no signup walls so beginners can write real code within seconds.</li>
+              <li><strong>2D Arena &amp; Build-Your-Own-Game Modes:</strong> Code autonomous bot sensors with <code>onTick(bot, world)</code> or program your own WASD movement and platformer gravity with <code>onFrame(player, input, world)</code>.</li>
+              <li><strong>Distraction-Free Fullscreen Mode:</strong> Expand the 2D game and code editor to fill your entire browser screen with one click, complete with live tick debugging and synthesized audio feedback.</li>
             </ul>
           </div>
         </article>
