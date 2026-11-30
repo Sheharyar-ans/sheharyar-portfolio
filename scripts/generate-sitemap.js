@@ -71,6 +71,7 @@ const SITEMAP_CONFIG = [
 
   // Engineering Blog & Deep Technical Pillar Guides (Newest to Oldest)
   { url: '/blog/', priority: '0.9', changefreq: 'weekly' },
+  { url: '/blog/best-browser-coding-games-learn-python-javascript-2d-arena/', priority: '0.85', changefreq: 'monthly' },
   { url: '/blog/rag-architecture-for-voice-ordering-systems/', priority: '0.85', changefreq: 'monthly' },
   { url: '/blog/mcp-enabled-voice-ai-telephony-agent-architecture/', priority: '0.9', changefreq: 'monthly' },
   { url: '/blog/production-model-context-protocol-mcp-servers-agentic-ai-architecture/', priority: '0.85', changefreq: 'monthly' },
@@ -87,8 +88,15 @@ const SITEMAP_CONFIG = [
   { url: '/blog/eliminating-wordpress-database-bloat-autoload-optimization-security/', priority: '0.85', changefreq: 'monthly' },
   { url: '/blog/automating-b2b-executive-intelligence-event-driven-etl-pipelines-bi/', priority: '0.85', changefreq: 'monthly' },
 
-  // Interactive 3D Code Arcade Gaming Arena
+  // Interactive 2D & 3D Code Arcade Gaming Arena & Individual Game Pages
   { url: '/code-arcade/', priority: '0.9', changefreq: 'weekly' },
+  { url: '/code-arcade/2d-cyber-arena/', priority: '0.85', changefreq: 'weekly' },
+  { url: '/code-arcade/build-your-2d-game/', priority: '0.85', changefreq: 'weekly' },
+  { url: '/code-arcade/data-analytics-sql-excel-powerbi/', priority: '0.85', changefreq: 'weekly' },
+  { url: '/code-arcade/data-pipeline-simulator/', priority: '0.85', changefreq: 'weekly' },
+  { url: '/code-arcade/agentic-ai-simulator/', priority: '0.85', changefreq: 'weekly' },
+  { url: '/code-arcade/data-science-pandas-lab/', priority: '0.85', changefreq: 'weekly' },
+  { url: '/code-arcade/algorithmic-puzzle-boss-arena/', priority: '0.85', changefreq: 'weekly' },
 
   { url: '/about/', priority: '0.7', changefreq: 'monthly' },
   { url: '/contact/', priority: '0.7', changefreq: 'monthly' },

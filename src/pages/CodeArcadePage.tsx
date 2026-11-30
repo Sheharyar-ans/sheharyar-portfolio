@@ -20,8 +20,10 @@ import {
   Star,
   RefreshCw
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SEOHead } from '../components/seo/SEOHead';
 import { ARCADE_TRACKS, LanguageKey, ArcadeLevel } from '../data/arcadeGameData';
+import { ARCADE_GAMES_CATALOG } from '../data/arcadeGamesCatalog';
 import { ArcadeHero } from '../components/arcade/ArcadeHero';
 import { Arcade3DViewport } from '../components/arcade/Arcade3DViewport';
 import { ArcadeEditor } from '../components/arcade/ArcadeEditor';
@@ -270,33 +272,80 @@ export const CodeArcadePage: React.FC<CodeArcadePageProps> = ({ onOpenInquiry })
         onScrollToArena={handleScrollToArena}
       />
 
-      {/* ================= SECTION 2: THE INTERACTIVE GAME ARENA ================= */}
+      {/* ================= SECTION 2: ALL INTERACTIVE CODING & DATA GAMES DIRECTORY ================= */}
       <section
         ref={arenaRef}
         id="arcade-arena"
         className="pt-8 pb-20 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-24"
       >
-        <InteractiveGameArena
-          onXpGained={(xp) => {
-            setPlayerStats((prev) => {
-              const nextXp = prev.totalXp + xp;
-              const nextSolved = prev.solvedCount + 1;
-              const nextLevel = Math.max(1, Math.floor(nextXp / 500) + 1);
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 border-b border-brand-border/60 pb-6">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-accent font-bold uppercase tracking-wider mb-2">
+              <Gamepad2 size={14} />
+              <span>7 FREE BROWSER GAMES • NO SIGNUP REQUIRED</span>
+            </span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white">
+              Choose Your Interactive Coding, Data &amp; AI Game
+            </h2>
+            <p className="text-xs sm:text-sm text-brand-secondary mt-2 max-w-2xl">
+              Select any game below to launch its dedicated fullscreen coding arena. Practice Python, JavaScript, SQL, Excel, Power BI DAX, ETL pipelines, and Agentic AI hands-on.
+            </p>
+          </div>
+          <Link
+            to="/blog/best-browser-coding-games-learn-python-javascript-2d-arena/"
+            className="text-xs font-mono text-accent hover:text-white inline-flex items-center gap-1 shrink-0"
+          >
+            <span>Read: How 2D Coding Games Work</span>
+            <ArrowRight size={13} />
+          </Link>
+        </div>
 
-              if (typeof window !== 'undefined') {
-                localStorage.setItem('sheharyar_arcade_xp', String(nextXp));
-                localStorage.setItem('sheharyar_arcade_solved', String(nextSolved));
-              }
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {ARCADE_GAMES_CATALOG.map((game) => (
+            <Link
+              key={game.slug}
+              to={`/code-arcade/${game.slug}/`}
+              className="p-6 rounded-2xl bg-surface-1 border border-brand-border/80 hover:border-accent transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-xl"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border ${game.accentClass}`}>
+                    {game.badge}
+                  </span>
+                  <span className="text-[10px] font-mono text-brand-muted uppercase">
+                    {game.phase}
+                  </span>
+                </div>
 
-              return {
-                ...prev,
-                totalXp: nextXp,
-                solvedCount: nextSolved,
-                playerLevel: nextLevel
-              };
-            });
-          }}
-        />
+                <h3 className="font-heading text-lg sm:text-xl font-bold text-white group-hover:text-accent transition-colors mb-2.5 leading-snug">
+                  {game.title}
+                </h3>
+
+                <p className="text-xs sm:text-sm text-brand-secondary font-body leading-relaxed mb-5">
+                  {game.shortDesc}
+                </p>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap gap-1.5 mb-5 pt-3 border-t border-brand-border/40">
+                  {game.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-2 text-zinc-300 border border-brand-border/50"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="w-full py-2.5 px-4 rounded-xl bg-surface-2 group-hover:bg-accent group-hover:text-black text-white font-mono text-xs font-bold flex items-center justify-between transition-all border border-brand-border group-hover:border-accent">
+                  <span>PLAY GAME IN FULLSCREEN</span>
+                  <ArrowRight size={14} />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* ================= VICTORY CELEBRATION MODAL ================= */}

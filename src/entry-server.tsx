@@ -6,6 +6,7 @@ import { SUB_SERVICES, WHITE_LABEL_PORTALS, REGIONAL_LOCATIONS } from './data/ta
 import { TOOLS_TAXONOMY } from './data/toolsData';
 import { BLOG_POSTS } from './data/blogData';
 import { ARCHITECTURE_GUIDES } from './data/architectureData';
+import { ARCADE_GAMES_CATALOG } from './data/arcadeGamesCatalog';
 import { generateSchemaGraph } from './utils/schemaGenerator';
 
 export const ROUTES = [
@@ -79,6 +80,7 @@ export const ROUTES = [
   '/blog/automating-b2b-executive-intelligence-event-driven-etl-pipelines-bi/',
   '/blog/php2shell-core-vulnerability-wordpress-hardening-guide/',
   '/code-arcade/',
+  ...ARCADE_GAMES_CATALOG.map((g) => `/code-arcade/${g.slug}/`),
   '/about/',
   '/certifications/',
   '/contact/',
@@ -407,11 +409,24 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/code-arcade') {
     return {
-      title: 'Free 3D Coding Game Online: Practice JS, Python & React | Sheharyar Siraj',
-      description: 'Play the ultimate free 3D coding practice game in your browser. Select Python, JavaScript, React, or CSS from the dropdown and level up your programming skills.',
+      title: 'Free 2D Browser Coding Game: Learn Python, JavaScript, SQL & AI | Sheharyar Siraj',
+      description: 'Play 7 free interactive coding, SQL, Excel, Power BI DAX, Data Science, and Agentic AI games in your browser with fullscreen mode and zero signup.',
       canonical: 'https://sheharyarsiraj.com/code-arcade/',
       schema
     };
+  }
+
+  if (cleanUrl.startsWith('/code-arcade/')) {
+    const slug = cleanUrl.replace('/code-arcade/', '');
+    const game = ARCADE_GAMES_CATALOG.find((g) => g.slug === slug);
+    if (game) {
+      return {
+        title: game.metaTitle,
+        description: game.metaDescription,
+        canonical: `https://sheharyarsiraj.com/code-arcade/${game.slug}/`,
+        schema
+      };
+    }
   }
 
   return {

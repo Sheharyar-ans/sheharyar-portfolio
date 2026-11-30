@@ -31,6 +31,7 @@ import { N8nErrorHandlerPage } from './pages/N8nErrorHandlerPage';
 import { LlmSeoMetaGeneratorPage } from './pages/LlmSeoMetaGeneratorPage';
 import { WooCommerceSkuAuditorPage } from './pages/WooCommerceSkuAuditorPage';
 import { AboutPage } from './pages/AboutPage';
+import { IndividualGamePage } from './pages/IndividualGamePage';
 import { CertificationsPage } from './pages/CertificationsPage';
 import { ContactPage } from './pages/ContactPage';
 import { FreelancerInPakistanPage } from './pages/FreelancerInPakistanPage';
@@ -422,7 +423,7 @@ export const App: React.FC = () => {
             element={<ArchitectureGuidePage onOpenInquiry={() => setIsConnectOpen(true)} />}
           />
 
-          {/* 3D Code Arcade Practice Game */}
+          {/* 3D & 2D Code Arcade Hub & Individual Games */}
           <Route
             path="/code-arcade"
             element={<CodeArcadePage onOpenInquiry={() => setIsConnectOpen(true)} />}
@@ -430,6 +431,14 @@ export const App: React.FC = () => {
           <Route
             path="/code-arcade/"
             element={<CodeArcadePage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+          <Route
+            path="/code-arcade/:gameSlug"
+            element={<IndividualGamePage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+          <Route
+            path="/code-arcade/:gameSlug/"
+            element={<IndividualGamePage onOpenInquiry={() => setIsConnectOpen(true)} />}
           />
 
           {/* Prevent routing duplicates / canonical aliases */}
