@@ -64,6 +64,7 @@ export const ROUTES = [
   '/tools/agentic-ai-schema-validator/',
   '/blog/',
   '/blog/rag-architecture-for-voice-ordering-systems/',
+  '/blog/best-browser-coding-games-learn-python-javascript-2d-arena/',
   '/blog/ai-search-agentic-discovery-llms-txt-seo-aeo-geo-aio-wordpress-2026/',
   '/blog/mcp-enabled-voice-ai-telephony-agent-architecture/',
   '/blog/production-model-context-protocol-mcp-servers-agentic-ai-architecture/',
