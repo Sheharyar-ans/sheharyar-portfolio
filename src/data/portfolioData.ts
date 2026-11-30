@@ -429,6 +429,20 @@ export const CASE_STUDIES: CaseStudy[] = [
     tags: ['Meta API', 'LinkedIn API', 'Python', 'SciPy'],
     githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-social-media-analytics',
   },
+  {
+    id: 'cs-10',
+    category: 'RANDOM FOREST × GRADIENT BOOSTING × LMS ML',
+    title: 'LMS Learner Churn Prediction & Personalized Retention Engine',
+    problem: 'EdTech platforms often detect learner disengagement only after drop-off has already happened, while generic reminder emails fail to address why individual interns fall behind.',
+    system: 'Built an end-to-end Python ML pipeline analyzing 1,200 LMS activity logs (login frequency, inactivity gaps, completion, missed assignments, mentor touches), benchmarking Random Forest and Gradient Boosting with 5-fold CV and routing flagged learners to driver-specific personalized support.',
+    architecture: 'LMS Activity Logs → Behavioral Feature Pipeline → Random Forest / Gradient Boosting → Risk Tiers & Personalized Support Playbook',
+    tech: 'Python, Scikit-Learn, Random Forest, Gradient Boosting, Pandas, SciPy, Joblib, Pytest',
+    outcome: '0.964 holdout ROC-AUC (90.4% recall) with severity-ranked personalized outreach projecting a 36.9% relative churn drop (39.2% to 24.7%).',
+    role: 'Machine Learning & Retention Analytics Engineer (Internee.pk)',
+    projectType: 'Production Benchmark',
+    tags: ['Random Forest', 'Gradient Boosting', 'Churn ML', 'Python'],
+    githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-lms-churn-prediction',
+  },
 ];
 
 export const TECH_CATEGORIES: TechCategory[] = [

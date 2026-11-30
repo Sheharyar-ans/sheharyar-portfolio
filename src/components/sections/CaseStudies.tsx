@@ -34,7 +34,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ onSelectCaseStudy }) =
             </p>
           </div>
           <span className="text-xs font-mono text-brand-muted uppercase tracking-widest shrink-0">
-            0{CASE_STUDIES.length} DOCUMENTED BUILDS
+            {String(CASE_STUDIES.length).padStart(2, '0')} DOCUMENTED BUILDS
           </span>
         </motion.div>
 

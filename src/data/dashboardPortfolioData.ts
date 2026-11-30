@@ -22,6 +22,38 @@ export interface DashboardProject {
 
 export const DASHBOARD_PROJECTS: DashboardProject[] = [
   {
+    id: 'dash-internee-lms-churn',
+    title: 'LMS Learner Churn Prediction & Personalized Retention Engine',
+    client: 'Internee.pk Virtual Internship (Predictive ML)',
+    category: 'Python & Machine Learning',
+    badge: 'RANDOM FOREST & GRADIENT BOOSTING',
+    tool: 'Python, Scikit-learn, Pandas & SciPy',
+    tools: ['Python', 'Random Forest', 'Gradient Boosting', 'Scikit-learn', 'Pandas', 'Joblib'],
+    image: '/assets/images/dashboards/dashboard-internee-lms-churn.webp',
+    githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-lms-churn-prediction',
+    shortDesc: 'End-to-end machine learning pipeline analyzing LMS login frequency, course progress, and missed assignments across 1,200 learners to predict churn and trigger personalized support.',
+    fullDesc: 'Built a supervised churn prediction and personalized intervention system for Internee.pk LMS activity logs. Engineered behavioral indicators (composite engagement index, 14-day login momentum, assignment completion rate, support friction), benchmarked Random Forest (0.964 ROC-AUC, 90.4% recall), Gradient Boosting (0.963 ROC-AUC, 92.5% recall), and Logistic Regression via 5-fold CV, and built a severity-ranked support playbook projecting a 36.9% relative churn drop.',
+    metrics: {
+      kpi: '0.964 Test ROC-AUC',
+      secondaryKpi: '1,200 LMS Learners',
+      impact: '-36.9% Projected Churn'
+    },
+    chartsIncluded: [
+      'Behavioral Density Profiles (Login Frequency, Inactivity Gap, Completion, Missed Tasks)',
+      'Holdout ROC & Precision-Recall Curves (Random Forest vs. Gradient Boosting vs. Baseline)',
+      'Tuned-Threshold Confusion Matrix & Multi-Metric Model Benchmark',
+      'Top 12 Churn Predictors via Holdout Permutation Feature Importance',
+      '4-Tier Learner Risk Stratification & Track x Cohort Churn Heatmap',
+      'Personalized Support Trigger Queue & Projected Churn Rate Reduction (39.2% -> 24.7%)'
+    ],
+    deliverables: [
+      'Behavioral Feature Engineering & Leak-Free ColumnTransformer Pipeline',
+      'Serialized Random Forest / Gradient Boosting Production Artifact (.joblib)',
+      'Individualized Churn Driver Diagnosis & Priority Intervention Queue CSV',
+      'Automated Executive Report, 6 Charts, Pytest Suite & LinkedIn Carousel PDF'
+    ]
+  },
+  {
     id: 'dash-internee-resume-screening',
     title: 'Automated Intern Resume Filtering & Job Matching Engine',
     client: 'Internee.pk Virtual Internship (NLP & ML)',
