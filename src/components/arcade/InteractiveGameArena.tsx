@@ -11,7 +11,10 @@ import {
 import { PuzzleGridCanvas } from './PuzzleGridCanvas';
 import { FighterArenaCanvas } from './FighterArenaCanvas';
 import { Cyber2DCanvas, Cyber2DLevel } from './Cyber2DCanvas';
+import { DataAnalyticsCanvas, AnalyticsEvaluationResult } from './DataAnalyticsCanvas';
 import { CYBER_2D_LEVELS } from '../../data/cyber2dLevels';
+import { DATA_ANALYTICS_LEVELS, DataAnalyticsLevel } from '../../data/dataAnalyticsLevels';
+import { AnalyticsTool, evaluateSqlQuery, evaluateExcelFormula, evaluateDaxFormula } from '../../utils/dataQueryEngine';
 import { arcadeAudio } from '../../utils/arcadeAudio';
 import { executePythonWithBot, transpilePythonFunction } from '../../utils/pythonTranspiler';
 import { 
@@ -32,7 +35,8 @@ import {
   Shuffle, 
   Layers,
   Maximize2,
-  Minimize2
+  Minimize2,
+  Database
 } from 'lucide-react';
 
 interface InteractiveGameArenaProps {
@@ -53,7 +57,13 @@ const DIFFICULTIES: Array<{ id: DifficultyLevel; name: string; color: string }> 
   { id: 'hard', name: 'Hard', color: 'text-rose-400 border-rose-500/30' }
 ];
 
-type ArenaMode = GameMode | '2d_arena' | '2d_builder';
+type ArenaMode = GameMode | '2d_arena' | '2d_builder' | 'data_analytics';
+
+const ANALYTICS_TOOLS: Array<{ id: AnalyticsTool; name: string; icon: string; badge: string }> = [
+  { id: 'sql', name: 'SQL Queries', icon: '🗄️', badge: 'SELECT / GROUP' },
+  { id: 'excel', name: 'Excel Formulas', icon: '📊', badge: 'SUMIFS / XLOOKUP' },
+  { id: 'dax', name: 'Power BI DAX', icon: '📈', badge: 'CALCULATE / KPI' }
+];
 
 export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXpGained }) => {
   // Top Bar Controls State
@@ -66,6 +76,11 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [cyber2dFn, setCyber2dFn] = useState<((...args: any[]) => any) | null>(null);
   const [cyber2dRunTrigger, setCyber2dRunTrigger] = useState<number>(0);
+  const [selectedAnalyticsTool, setSelectedAnalyticsTool] = useState<AnalyticsTool>('sql');
+  const [analyticsEval, setAnalyticsEval] = useState<AnalyticsEvaluationResult>({
+    status: 'idle',
+    message: 'Write your query or formula and click Run Query.'
+  });
   const arenaWrapperRef = useRef<HTMLDivElement>(null);
 
   const active2dLevel: Cyber2DLevel = React.useMemo(() => {
@@ -73,6 +88,13 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
     const matching = CYBER_2D_LEVELS.filter((l) => l.mode === modeFilter && l.difficulty === selectedDifficulty);
     return matching[roundNumber % matching.length] || CYBER_2D_LEVELS[0];
   }, [gameMode, selectedDifficulty, roundNumber]);
+
+  const activeAnalyticsLevel: DataAnalyticsLevel = React.useMemo(() => {
+    const matching = DATA_ANALYTICS_LEVELS.filter(
+      (l) => l.tool === selectedAnalyticsTool && l.difficulty === selectedDifficulty
+    );
+    return matching[roundNumber % matching.length] || DATA_ANALYTICS_LEVELS[0];
+  }, [selectedAnalyticsTool, selectedDifficulty, roundNumber]);
 
   // Active Challenge Data
   const [puzzleChallenge, setPuzzleChallenge] = useState<PuzzleChallenge>(() => 
@@ -144,7 +166,10 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
   useEffect(() => {
     setCyber2dFn(null);
     setCyber2dRunTrigger(0);
-    if (gameMode === '2d_arena' || gameMode === '2d_builder') {
+    setAnalyticsEval({ status: 'idle', message: 'Write your query or formula and click Run Query.' });
+    if (gameMode === 'data_analytics') {
+      setUserCode(activeAnalyticsLevel.starterCode);
+    } else if (gameMode === '2d_arena' || gameMode === '2d_builder') {
       const codeTemplate =
         selectedLanguage === 'python'
           ? active2dLevel.starterCode.python
@@ -161,11 +186,11 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
     }
     setShowHint(false);
     setConsoleLogs([
-      { type: 'info', text: `Loaded ${gameMode.replace('_', ' ').toUpperCase()} in ${selectedLanguage.toUpperCase()} (${selectedDifficulty.toUpperCase()}). Write your code below to play.` }
+      { type: 'info', text: `Loaded ${gameMode.replace('_', ' ').toUpperCase()} (${selectedDifficulty.toUpperCase()}). Write your solution below.` }
     ]);
     setPuzzleCommandsQueue([]);
     setFighterAttackState({ isAttacking: false, success: null, damage: 45 });
-  }, [gameMode, selectedLanguage, selectedDifficulty, roundNumber, active2dLevel]);
+  }, [gameMode, selectedLanguage, selectedDifficulty, selectedAnalyticsTool, roundNumber, active2dLevel, activeAnalyticsLevel]);
 
   // Handle Mode Toggle
   const handleModeChange = (mode: ArenaMode) => {
@@ -204,7 +229,10 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
   // Reset Editor to Blank
   const handleResetEditor = () => {
     arcadeAudio.playClick();
-    if (gameMode === '2d_arena' || gameMode === '2d_builder') {
+    if (gameMode === 'data_analytics') {
+      setUserCode(activeAnalyticsLevel.starterCode);
+      setAnalyticsEval({ status: 'idle', message: 'Reset to starter formula/query.' });
+    } else if (gameMode === '2d_arena' || gameMode === '2d_builder') {
       setUserCode(selectedLanguage === 'python' ? active2dLevel.starterCode.python : active2dLevel.starterCode.javascript);
       setCyber2dFn(null);
       setCyber2dRunTrigger(0);
@@ -213,6 +241,73 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
       setUserCode(comment);
     }
     setConsoleLogs([{ type: 'info', text: 'Code editor reset to starter state.' }]);
+  };
+
+  // Evaluate SQL, Excel, or Power BI DAX
+  const evaluateDataAnalyticsCode = (rawInput: string) => {
+    try {
+      const lvl = activeAnalyticsLevel;
+      let passed = false;
+      let evalState: AnalyticsEvaluationResult;
+
+      if (lvl.tool === 'sql') {
+        const res = evaluateSqlQuery(rawInput, lvl.table);
+        const expected = lvl.expectedRows || [];
+        passed = JSON.stringify(res.rows) === JSON.stringify(expected);
+        evalState = {
+          status: passed ? 'passed' : 'failed',
+          tableResult: res,
+          message: passed
+            ? `Query matched all ${expected.length} expected rows!`
+            : `Returned ${res.rows.length} rows, expected ${expected.length} exact rows.`
+        };
+      } else if (lvl.tool === 'excel') {
+        const val = evaluateExcelFormula(rawInput, lvl.table);
+        passed = String(val).toLowerCase() === String(lvl.expectedValue).toLowerCase() || Number(val) === Number(lvl.expectedValue);
+        evalState = {
+          status: passed ? 'passed' : 'failed',
+          scalarResult: val,
+          message: passed
+            ? `Formula output ${val} matches expected target!`
+            : `Got ${val}, expected ${lvl.expectedValue}.`
+        };
+      } else {
+        const val = evaluateDaxFormula(rawInput, lvl.table);
+        passed = Math.abs(Number(val) - Number(lvl.expectedValue)) < 0.001;
+        evalState = {
+          status: passed ? 'passed' : 'failed',
+          scalarResult: val,
+          message: passed
+            ? `DAX Measure ${val} matches expected KPI!`
+            : `Got ${val}, expected ${lvl.expectedValue}.`
+        };
+      }
+
+      setAnalyticsEval(evalState);
+      setIsEvaluating(false);
+
+      if (passed) {
+        arcadeAudio.playLevelUp();
+        setStreakCount((prev) => prev + 1);
+        const xp = selectedDifficulty === 'hard' ? 350 : selectedDifficulty === 'medium' ? 220 : 120;
+        onXpGained?.(xp);
+        setConsoleLogs([
+          { type: 'success', text: `★ ${evalState.message} (+${xp} XP)` }
+        ]);
+      } else {
+        arcadeAudio.playError();
+        setStreakCount(0);
+        setConsoleLogs([
+          { type: 'error', text: `✗ ${evalState.message}` }
+        ]);
+      }
+    } catch (err: any) {
+      arcadeAudio.playError();
+      setIsEvaluating(false);
+      setStreakCount(0);
+      setAnalyticsEval({ status: 'failed', message: err.message });
+      setConsoleLogs([{ type: 'error', text: `Syntax Error: ${err.message}` }]);
+    }
   };
 
   // Evaluate 2D Real-Coding Canvas Function (onTick / onFrame)
@@ -265,7 +360,7 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
     const cleanCode = userCode
       .split('\n')
       .map(line => line.trim())
-      .filter(line => line.length > 0 && !line.startsWith('//') && !line.startsWith('#') && !line.startsWith('/*'))
+      .filter(line => line.length > 0 && !line.startsWith('//') && !line.startsWith('#') && !line.startsWith('--') && !line.startsWith('/*'))
       .join('\n');
 
     if (!cleanCode || cleanCode.trim().length === 0) {
@@ -284,7 +379,9 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
       return;
     }
 
-    if (gameMode === '2d_arena' || gameMode === '2d_builder') {
+    if (gameMode === 'data_analytics') {
+      evaluateDataAnalyticsCode(cleanCode);
+    } else if (gameMode === '2d_arena' || gameMode === '2d_builder') {
       evaluate2DCanvasCode(cleanCode);
     } else if (gameMode === 'puzzle') {
       evaluatePuzzleCode(cleanCode);
@@ -501,25 +598,33 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
   };
 
   const currentChallengeTitle =
-    gameMode === '2d_arena' || gameMode === '2d_builder'
+    gameMode === 'data_analytics'
+      ? activeAnalyticsLevel.title
+      : gameMode === '2d_arena' || gameMode === '2d_builder'
       ? active2dLevel.title
       : gameMode === 'puzzle'
       ? puzzleChallenge.title
       : fighterChallenge.title;
   const currentInstructions =
-    gameMode === '2d_arena' || gameMode === '2d_builder'
+    gameMode === 'data_analytics'
+      ? `${activeAnalyticsLevel.scenario} ${activeAnalyticsLevel.task}`
+      : gameMode === '2d_arena' || gameMode === '2d_builder'
       ? active2dLevel.instructions
       : gameMode === 'puzzle'
       ? puzzleChallenge.instructions
       : fighterChallenge.story;
   const currentSyntax =
-    gameMode === '2d_arena' || gameMode === '2d_builder'
+    gameMode === 'data_analytics'
+      ? activeAnalyticsLevel.syntaxGuide
+      : gameMode === '2d_arena' || gameMode === '2d_builder'
       ? active2dLevel.apiGuide
       : gameMode === 'puzzle'
       ? puzzleChallenge.syntaxGuide
       : `Task: ${fighterChallenge.task}`;
   const currentHint =
-    gameMode === '2d_arena' || gameMode === '2d_builder'
+    gameMode === 'data_analytics'
+      ? activeAnalyticsLevel.hint
+      : gameMode === '2d_arena' || gameMode === '2d_builder'
       ? active2dLevel.hint
       : gameMode === 'puzzle'
       ? puzzleChallenge.hint
@@ -561,6 +666,17 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
             >
               <Sparkles size={14} />
               <span>Code Your 2D Game</span>
+            </button>
+            <button
+              onClick={() => handleModeChange('data_analytics')}
+              className={`px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-all ${
+                gameMode === 'data_analytics'
+                  ? 'bg-indigo-400 text-black shadow-[0_0_12px_rgba(129,140,248,0.45)]'
+                  : 'text-brand-muted hover:text-white'
+              }`}
+            >
+              <Database size={14} />
+              <span>Data Analytics</span>
             </button>
             <button
               onClick={() => handleModeChange('puzzle')}
@@ -617,15 +733,24 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
 
         {/* Right: Language Dropdown, Difficulty Selector & Audio Toggle */}
         <div className="flex flex-wrap items-center justify-end gap-3 w-full lg:w-auto">
-          {/* Language Dropdown */}
+          {/* Language / Tool Dropdown */}
           <div className="relative">
             <button
               onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
               className="px-3.5 py-2 rounded-xl bg-surface-2 border border-brand-border/80 hover:border-accent text-white font-mono text-xs font-bold flex items-center gap-2.5 transition-colors shadow-md min-w-[170px] justify-between"
             >
               <div className="flex items-center gap-2">
-                <span>{LANGUAGES.find(l => l.id === selectedLanguage)?.icon}</span>
-                <span>{LANGUAGES.find(l => l.id === selectedLanguage)?.name}</span>
+                {gameMode === 'data_analytics' ? (
+                  <>
+                    <span>{ANALYTICS_TOOLS.find(t => t.id === selectedAnalyticsTool)?.icon}</span>
+                    <span>{ANALYTICS_TOOLS.find(t => t.id === selectedAnalyticsTool)?.name}</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{LANGUAGES.find(l => l.id === selectedLanguage)?.icon}</span>
+                    <span>{LANGUAGES.find(l => l.id === selectedLanguage)?.name}</span>
+                  </>
+                )}
               </div>
               <ChevronDown
                 size={14}
@@ -637,23 +762,46 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
 
             {isLangDropdownOpen && (
               <div className="absolute top-full right-0 mt-2 w-56 rounded-xl bg-surface-2/95 border border-brand-border shadow-2xl backdrop-blur-xl z-30 p-1.5 space-y-1 font-mono text-xs animate-fade-in">
-                {LANGUAGES.map((lang) => (
-                  <button
-                    key={lang.id}
-                    onClick={() => handleLanguageChange(lang.id)}
-                    className={`w-full p-2.5 rounded-lg flex items-center justify-between transition-colors ${
-                      selectedLanguage === lang.id
-                        ? 'bg-accent text-black font-bold'
-                        : 'hover:bg-surface-3 text-white'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span>{lang.icon}</span>
-                      <span>{lang.name}</span>
-                    </div>
-                    <span className="text-[9px] opacity-75">{lang.badge}</span>
-                  </button>
-                ))}
+                {gameMode === 'data_analytics'
+                  ? ANALYTICS_TOOLS.map((tool) => (
+                      <button
+                        key={tool.id}
+                        onClick={() => {
+                          arcadeAudio.playClick();
+                          setSelectedAnalyticsTool(tool.id);
+                          setIsLangDropdownOpen(false);
+                          setRoundNumber(0);
+                        }}
+                        className={`w-full p-2.5 rounded-lg flex items-center justify-between transition-colors ${
+                          selectedAnalyticsTool === tool.id
+                            ? 'bg-accent text-black font-bold'
+                            : 'hover:bg-surface-3 text-white'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <span>{tool.icon}</span>
+                          <span>{tool.name}</span>
+                        </div>
+                        <span className="text-[9px] opacity-75">{tool.badge}</span>
+                      </button>
+                    ))
+                  : LANGUAGES.map((lang) => (
+                      <button
+                        key={lang.id}
+                        onClick={() => handleLanguageChange(lang.id)}
+                        className={`w-full p-2.5 rounded-lg flex items-center justify-between transition-colors ${
+                          selectedLanguage === lang.id
+                            ? 'bg-accent text-black font-bold'
+                            : 'hover:bg-surface-3 text-white'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <span>{lang.icon}</span>
+                          <span>{lang.name}</span>
+                        </div>
+                        <span className="text-[9px] opacity-75">{lang.badge}</span>
+                      </button>
+                    ))}
               </div>
             )}
           </div>
@@ -864,6 +1012,11 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
                   <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
                   <span>Evaluating...</span>
                 </>
+              ) : gameMode === 'data_analytics' ? (
+                <>
+                  <Play size={14} className="fill-current" />
+                  <span>Run Query</span>
+                </>
               ) : gameMode === '2d_arena' || gameMode === '2d_builder' ? (
                 <>
                   <Play size={14} className="fill-current" />
@@ -884,9 +1037,11 @@ export const InteractiveGameArena: React.FC<InteractiveGameArenaProps> = ({ onXp
           </div>
         </div>
 
-        {/* RIGHT PANEL: Interactive Canvas (2D Cyber Arena / Builder / Puzzle / Fighter) (5 Columns) */}
+        {/* RIGHT PANEL: Interactive Canvas (Data Analytics / 2D Cyber Arena / Builder / Puzzle / Fighter) (5 Columns) */}
         <div className={`lg:col-span-5 flex flex-col shadow-2xl ${isFullscreen ? 'min-h-[65vh]' : 'min-h-[580px]'}`}>
-          {gameMode === '2d_arena' || gameMode === '2d_builder' ? (
+          {gameMode === 'data_analytics' ? (
+            <DataAnalyticsCanvas level={activeAnalyticsLevel} evaluation={analyticsEval} />
+          ) : gameMode === '2d_arena' || gameMode === '2d_builder' ? (
             <Cyber2DCanvas
               level={active2dLevel}
               userCodeFn={cyber2dFn}
