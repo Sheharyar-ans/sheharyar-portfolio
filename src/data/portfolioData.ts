@@ -443,6 +443,20 @@ export const CASE_STUDIES: CaseStudy[] = [
     tags: ['Random Forest', 'Gradient Boosting', 'Churn ML', 'Python'],
     githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-lms-churn-prediction',
   },
+  {
+    id: 'cs-11',
+    category: 'WEB SCRAPING × PRICING STRATEGY × MARKET BI',
+    title: 'Competitor Pricing, Offerings & Market Intelligence Pipeline',
+    problem: 'Mixed PKR/USD pricing structures, free tiers, and uneven service bundles across local and global EdTech competitors made it difficult to spot under-monetization or high-value Pro tier gaps.',
+    system: 'Engineered a robots.txt-compliant BeautifulSoup4 and JSON-LD scraper benchmarking 8 virtual internship platforms across pricing tiers, 10 capabilities, ratings, and completion metrics, paired with a 3-tier Good-Better-Best cohort revenue simulator.',
+    architecture: 'Competitor HTML / JSON-LD → BeautifulSoup4 Scraper → Currency & Feature Matrix → Value-for-Money & 3-Tier Pricing Simulator',
+    tech: 'Python, BeautifulSoup4, Requests, JSON-LD, Pandas, Seaborn, Matplotlib, Pytest',
+    outcome: 'Identified 80% capability coverage at 57% below local paid peer pricing and modeled a 3-tier ladder projecting +148.7% cohort ARPU lift (PKR 875 to PKR 2,176).',
+    role: 'Market Intelligence & Pricing Analyst (Internee.pk)',
+    projectType: 'Production Benchmark',
+    tags: ['BeautifulSoup4', 'Pricing BI', 'Web Scraping', 'Python'],
+    githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-competitor-pricing',
+  },
 ];
 
 export const TECH_CATEGORIES: TechCategory[] = [

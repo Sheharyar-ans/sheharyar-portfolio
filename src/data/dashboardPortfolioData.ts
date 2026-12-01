@@ -22,6 +22,38 @@ export interface DashboardProject {
 
 export const DASHBOARD_PROJECTS: DashboardProject[] = [
   {
+    id: 'dash-internee-competitor-pricing',
+    title: 'Competitor Pricing, Offerings & Market Intelligence Pipeline',
+    client: 'Internee.pk Virtual Internship (Scraping & BI)',
+    category: 'Data Analytics & SEO',
+    badge: 'BEAUTIFULSOUP4 & PRICING BI',
+    tool: 'Python, BeautifulSoup4, Pandas & Seaborn',
+    tools: ['Python', 'BeautifulSoup4', 'JSON-LD', 'Pandas', 'Pricing Strategy', 'Seaborn'],
+    image: '/assets/images/dashboards/dashboard-internee-competitor-pricing.webp',
+    githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-competitor-pricing',
+    shortDesc: 'Ethical web scraping and competitive benchmarking pipeline analyzing pricing tiers, 10 service capabilities, and learner engagement across 8 EdTech and virtual internship platforms.',
+    fullDesc: 'Architected a robots.txt-compliant BeautifulSoup4 and JSON-LD scraping pipeline comparing Internee.pk against 7 local Pakistani, South Asian, and global virtual internship platforms. Normalizes USD and PKR tiers, maps 10 core service capabilities, computes Value-for-Money scores and 4-quadrant market positioning, and models a 3-tier Good-Better-Best pricing ladder projecting +148.7% cohort ARPU lift.',
+    metrics: {
+      kpi: '+148.7% ARPU Lift',
+      secondaryKpi: '8 Platforms Scraped',
+      impact: '80% Feature Coverage'
+    },
+    chartsIncluded: [
+      'Competitor Pricing Architecture — Standard vs. Pro Tier (PKR Normalized)',
+      '10-Capability Service & Feature Coverage Heatmap Across 8 Platforms',
+      'Competitive Positioning Map (Standard Price vs. Feature Completeness vs. Rating)',
+      'Learner Satisfaction, Review Volume, Completion & Community Engagement Benchmark',
+      'Normalized Value-for-Money Index Ranked Across Pakistan & Global Peers',
+      'Recommended 3-Tier Good-Better-Best Pricing Ladder & Cohort Revenue Simulation'
+    ],
+    deliverables: [
+      'robots.txt-Compliant BeautifulSoup4 + JSON-LD HTML Scraper',
+      'Multi-Currency Normalization (USD/PKR) & Capability Gap Diagnostics',
+      '3-Tier Cohort Revenue & ARPU Pricing Simulator',
+      'Automated Strategy Report, 6 Charts, Pytest Suite & LinkedIn Carousel PDF'
+    ]
+  },
+  {
     id: 'dash-internee-lms-churn',
     title: 'LMS Learner Churn Prediction & Personalized Retention Engine',
     client: 'Internee.pk Virtual Internship (Predictive ML)',
