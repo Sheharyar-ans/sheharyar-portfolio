@@ -22,6 +22,38 @@ export interface DashboardProject {
 
 export const DASHBOARD_PROJECTS: DashboardProject[] = [
   {
+    id: 'dash-internee-homepage-ab-testing',
+    title: 'Homepage UX A/B/n Testing & GA4 Experimentation Readout',
+    client: 'Internee.pk Virtual Internship (CRO & UX Analytics)',
+    category: 'Data Analytics & SEO',
+    badge: 'GA4 A/B TESTING & BAYESIAN CRO',
+    tool: 'Python, SciPy, GA4 Telemetry & Seaborn',
+    tools: ['Python', 'A/B Testing', 'Bayesian Stats', 'GA4', 'SciPy', 'CRO'],
+    image: '/assets/images/dashboards/dashboard-internee-homepage-ab-testing.webp',
+    githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-homepage-ab-testing',
+    shortDesc: '28-day randomized homepage A/B/n experiment across 24,000 GA4 sessions using SRM checks, Bonferroni Z-tests, Bayesian posteriors, and mobile speed guardrails.',
+    fullDesc: 'Designed and analyzed a 3-arm homepage UX experiment for Internee.pk comparing Classic Hero (Control A), Social Proof + Interactive Track Finder (Variant B), and Autoplay Video + Countdown (Variant C). Passed SRM randomization checks (p = 0.252) and power targets (7,112/arm), proved Variant B lifted conversion by +53.7% (6.71% -> 10.31%) while cutting bounce by 7.6 pts, and blocked Variant C after mobile latency exceeded the 2,400 ms guardrail.',
+    metrics: {
+      kpi: '+53.7% Conv. Lift',
+      secondaryKpi: '24,000 GA4 Sessions',
+      impact: '+1,621 Apps / Month'
+    },
+    chartsIncluded: [
+      'Conversion Rate & Bounce Rate Comparison with 95% Wilson Confidence Intervals',
+      'Full Homepage UX Funnel (Engaged -> CTA Click -> Application) & Scroll Depth',
+      'Bayesian Beta-Binomial Posterior Density Distributions (40,000 Draws)',
+      '28-Day Cumulative Convergence Curves (Week 1 No-Peeking Window)',
+      'Device (Mobile/Desktop/Tablet) & 5-Channel Conversion Lift Segmentation',
+      'Mobile Page Load Guardrail Check (2,400 ms Limit) & Monthly Rollout Impact'
+    ],
+    deliverables: [
+      'Pre-Test Statistical Power & MDE Sample Size Calculator',
+      'SRM Chi-Square Integrity Check & Bonferroni-Adjusted Hypothesis Tests',
+      'Bayesian Posterior Simulation & Guardrail Telemetry Engine',
+      'Executive Readout Report, 6 Charts, Pytest Suite & 9-Slide 4:5 Portrait Carousel PDF'
+    ]
+  },
+  {
     id: 'dash-internee-competitor-pricing',
     title: 'Competitor Pricing, Offerings & Market Intelligence Pipeline',
     client: 'Internee.pk Virtual Internship (Scraping & BI)',

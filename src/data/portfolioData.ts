@@ -457,6 +457,20 @@ export const CASE_STUDIES: CaseStudy[] = [
     tags: ['BeautifulSoup4', 'Pricing BI', 'Web Scraping', 'Python'],
     githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-competitor-pricing',
   },
+  {
+    id: 'cs-12',
+    category: 'GA4 A/B TESTING × BAYESIAN CRO × UX ANALYTICS',
+    title: 'Homepage UX A/B/n Testing & Statistical Readout Pipeline',
+    problem: 'Redesigning a high-traffic homepage without rigorous randomization checks, multiple-testing corrections, or mobile speed guardrails risks shipping designs that hurt mobile conversion.',
+    system: 'Built an end-to-end Python experimentation suite analyzing 24,000 28-day GA4 sessions across 3 homepage variants using pre-test power analysis, SRM Chi-Square checks, Bonferroni Z-tests, 40,000-draw Bayesian posteriors, and a 2,400 ms mobile load guardrail.',
+    architecture: 'GA4 Session Telemetry → Power Plan & SRM Check → Frequentist + Bayesian Engine → Device Guardrails & Rollout Decision',
+    tech: 'Python, SciPy, Pandas, NumPy, Bayesian Beta-Binomial, GA4 Telemetry, Seaborn, Pytest',
+    outcome: 'Identified Variant B as winner (+53.7% relative conversion lift, -7.6 pts bounce drop, +1,621 projected apps/mo) while catching Variant C mobile latency failure (2,779 ms).',
+    role: 'Product & Experimentation Analyst (Internee.pk)',
+    projectType: 'Production Benchmark',
+    tags: ['A/B Testing', 'Bayesian CRO', 'GA4', 'Python'],
+    githubUrl: 'https://github.com/Sheharyar-ans/internee-pk-homepage-ab-testing',
+  },
 ];
 
 export const TECH_CATEGORIES: TechCategory[] = [
