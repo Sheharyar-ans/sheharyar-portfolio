@@ -27,7 +27,7 @@ import {
 import { SEOHead } from '../components/seo/SEOHead';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { AeoDirectAnswer } from '../components/seo/AeoDirectAnswer';
-import { TOOLS_TAXONOMY, TOOLS_LIST, ToolItem } from '../data/toolsData';
+import { TOOLS_TAXONOMY, TOOLS_LIST, NOINDEX_TOOL_SLUGS, ToolItem } from '../data/toolsData';
 import { generateSchemaGraph } from '../utils/schemaGenerator';
 
 interface ToolDetailPageProps {
@@ -58,6 +58,7 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({ onOpenInquiry })
   }
 
   const tool = TOOLS_TAXONOMY[toolSlug];
+  const isNoindexAlias = NOINDEX_TOOL_SLUGS.has(toolSlug);
   const pageSchema = generateSchemaGraph(`/tools/${tool.slug}/`);
 
   const handleCopyCode = (text: string) => {
@@ -116,6 +117,7 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({ onOpenInquiry })
         description={tool.shortDescription}
         canonicalUrl={`https://sheharyarsiraj.com/tools/${tool.slug}/`}
         schema={pageSchema}
+        noindex={isNoindexAlias}
       />
 
       <Breadcrumbs

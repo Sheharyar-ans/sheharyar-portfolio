@@ -214,7 +214,7 @@ export const PRIMARY_SERVICES: Service[] = [
     title: 'DATA ANALYTICS & DATA SCIENCE SOLUTIONS',
     desc: 'Transform raw data into automated business intelligence with interactive executive dashboards, predictive machine learning models, and automated web data extraction.',
     tags: [
-      'Power BI & Tableau',
+      'Power BI & SQL Reporting',
       'Advanced Excel & KPI Models',
       'SQL & PostgreSQL',
       'Python Data Science',
@@ -226,7 +226,7 @@ export const PRIMARY_SERVICES: Service[] = [
       'Executive Dashboards',
     ],
     secondaryTitle: 'ANALYTICS & BI ENGINE',
-    secondaryTags: ['Power BI', 'Tableau', 'Excel Dashboards', 'SQL', 'Python', 'ScrapeGraphAI', 'ETL Pipelines'],
+    secondaryTags: ['Power BI', 'Excel Dashboards', 'SQL', 'Python', 'ScrapeGraphAI', 'ETL Pipelines'],
   },
 ];
 
@@ -632,10 +632,10 @@ export const TIMELINE: TimelineItem[] = [
   {
     year: 'April 2021 - Present',
     title: 'Senior AI Automation Engineer & Lead WordPress Developer',
-    company: 'Ansari Web Agency',
+    company: 'Independent Systems Practice (Sheharyar Siraj)',
     role: 'Senior AI Automation Engineer (n8n / Vapi) & Lead WordPress Developer',
-    location: 'Karachi, Sindh, Pakistan (Serving USA, UK, UAE, Ireland & Europe)',
-    desc: 'Working remotely within a full-service digital agency team, architecting custom web platforms and AI systems for global clients across the USA, UK, UAE, Ireland, and Europe.',
+    location: 'Karachi, Sindh, Pakistan (Serving USA, UK, UAE, Saudi Arabia & Europe)',
+    desc: 'Operating as a senior remote AI automation and WordPress systems architect, delivering custom web platforms and AI workflows for global businesses and partner agencies.',
     highlights: [
       'AI Voice Agents & Chatbots: Engineered 24/7 AI voice receptionists and chat agents using OpenAI, Vapi AI, and ElevenLabs for automated customer support and instant lead qualification',
       'n8n & Make.com Workflow Automation: Designed and deployed complex multi-step automations connecting CRMs, webhooks, and APIs, reducing manual client labor by 30–60%',

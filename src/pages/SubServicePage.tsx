@@ -14,6 +14,177 @@ interface SubServicePageProps {
   onOpenInquiry: () => void;
 }
 
+const SERVICE_SUPPORTING_GUIDES: Record<string, { label: string; to: string }[]> = {
+  'custom-wordpress-development': [
+    {
+      label: 'Decoupled Custom WordPress VIP & PHP 8.2 Architecture',
+      to: '/blog/decoupled-custom-wordpress-php-vip-architecture/'
+    },
+    {
+      label: 'Eliminating WordPress Database Bloat & Autoload Drag',
+      to: '/blog/eliminating-wordpress-database-bloat-autoload-optimization-security/'
+    },
+    {
+      label: 'WordPress Hardening & Vulnerability Defense Guide',
+      to: '/blog/php2shell-core-vulnerability-wordpress-hardening-guide/'
+    }
+  ],
+  'woocommerce-systems-architecture': [
+    {
+      label: 'Scaling WooCommerce HPOS Beyond 10,000 Daily Orders',
+      to: '/blog/scaling-woocommerce-hpos-10000-daily-orders-architecture/'
+    },
+    {
+      label: 'Eliminating WordPress Database Bloat & Autoload Drag',
+      to: '/blog/eliminating-wordpress-database-bloat-autoload-optimization-security/'
+    },
+    {
+      label: 'Decoupled Custom WordPress VIP & PHP 8.2 Architecture',
+      to: '/blog/decoupled-custom-wordpress-php-vip-architecture/'
+    }
+  ],
+  'ai-voice-agents': [
+    {
+      label: 'Sub-500ms Voice AI, STT & SIP Telephony Blueprint',
+      to: '/architecture/sub-500ms-voice-ai-sip-telephony/'
+    },
+    {
+      label: 'RAG Architecture for Voice Ordering Systems',
+      to: '/blog/rag-architecture-for-voice-ordering-systems/'
+    },
+    {
+      label: 'MCP-Enabled Voice AI Telephony Agent Architecture',
+      to: '/blog/mcp-enabled-voice-ai-telephony-agent-architecture/'
+    }
+  ],
+  'ai-chatbots-rag': [
+    {
+      label: 'Production RAG: Zero-Hallucination Hybrid Search Architecture',
+      to: '/blog/production-rag-zero-hallucination-vector-architecture-hybrid-search/'
+    },
+    {
+      label: 'RAG Architecture for Voice Ordering Systems',
+      to: '/blog/rag-architecture-for-voice-ordering-systems/'
+    },
+    {
+      label: 'AI Search, GEO Schema & LLMs.txt Discovery Guide',
+      to: '/blog/ai-search-agentic-discovery-llms-txt-seo-aeo-geo-aio-wordpress-2026/'
+    }
+  ],
+  'workflow-automation-n8n': [
+    {
+      label: 'Self-Hosted n8n Docker Clusters vs Zapier Architecture',
+      to: '/blog/self-hosted-n8n-production-clusters-vs-zapier-enterprise-automation/'
+    },
+    {
+      label: 'Automating B2B Executive Intelligence & Event-Driven ETL',
+      to: '/blog/automating-b2b-executive-intelligence-event-driven-etl-pipelines-bi/'
+    },
+    {
+      label: 'Production MCP Servers & Agentic Automation Architecture',
+      to: '/blog/production-model-context-protocol-mcp-servers-agentic-ai-architecture/'
+    }
+  ],
+  'agentic-ai-applications': [
+    {
+      label: 'Deterministic AI Agent Runtimes & State Machines',
+      to: '/architecture/deterministic-ai-agent-runtimes/'
+    },
+    {
+      label: 'Deterministic Agentic AI Multi-Agent Workflows in LangGraph',
+      to: '/blog/deterministic-agentic-ai-multi-agent-workflows-langgraph-python/'
+    },
+    {
+      label: 'Production MCP Servers for Agentic AI Architecture',
+      to: '/blog/production-model-context-protocol-mcp-servers-agentic-ai-architecture/'
+    }
+  ],
+  'data-science-analytics': [
+    {
+      label: 'Practical Power BI Dashboard Design, DAX & Star Schema Guide',
+      to: '/blog/practical-power-bi-dashboard-design-guide-dax-data-modeling/'
+    },
+    {
+      label: 'SQL for Data Analysts: Joins, CTEs & Window Functions',
+      to: '/blog/sql-for-data-analysts-joins-window-functions-real-examples/'
+    },
+    {
+      label: 'Learn SQL in Your Browser: Interactive Query Drills',
+      to: '/blog/learn-sql-in-browser-interactive-sql-games-and-query-drills/'
+    }
+  ],
+  'data-analytics-data-science': [
+    {
+      label: 'Practical Power BI Dashboard Design, DAX & Star Schema Guide',
+      to: '/blog/practical-power-bi-dashboard-design-guide-dax-data-modeling/'
+    },
+    {
+      label: 'SQL for Data Analysts: Joins, CTEs & Window Functions',
+      to: '/blog/sql-for-data-analysts-joins-window-functions-real-examples/'
+    },
+    {
+      label: 'Automating B2B Executive Intelligence & Event-Driven ETL',
+      to: '/blog/automating-b2b-executive-intelligence-event-driven-etl-pipelines-bi/'
+    }
+  ],
+  'vibe-coding-engineering': [
+    {
+      label: 'Deterministic Agentic AI Multi-Agent Workflows in LangGraph',
+      to: '/blog/deterministic-agentic-ai-multi-agent-workflows-langgraph-python/'
+    },
+    {
+      label: 'Learn Python & JavaScript Logic in Browser Coding Challenges',
+      to: '/blog/learn-python-and-javascript-logic-browser-coding-challenges/'
+    },
+    {
+      label: 'Best Browser Coding Games to Practice Python & JavaScript',
+      to: '/blog/best-browser-coding-games-learn-python-javascript-2d-arena/'
+    }
+  ],
+  'custom-saas-mvp-development': [
+    {
+      label: 'Deterministic AI Agent Runtimes & State Machines',
+      to: '/architecture/deterministic-ai-agent-runtimes/'
+    },
+    {
+      label: 'Self-Hosted n8n Docker Clusters vs Zapier Architecture',
+      to: '/blog/self-hosted-n8n-production-clusters-vs-zapier-enterprise-automation/'
+    },
+    {
+      label: 'SQL for Data Analysts: Joins, CTEs & Window Functions',
+      to: '/blog/sql-for-data-analysts-joins-window-functions-real-examples/'
+    }
+  ],
+  'ai-video-ads-ugc': [
+    {
+      label: 'Generative Engine Optimization (GEO) & AI Search Visibility',
+      to: '/blog/generative-engine-optimization-geo-schema-knowledge-graphs-ai-search/'
+    },
+    {
+      label: 'AI Search & Agentic Discovery: LLMs.txt, SEO, AEO & GEO',
+      to: '/blog/ai-search-agentic-discovery-llms-txt-seo-aeo-geo-aio-wordpress-2026/'
+    },
+    {
+      label: 'How Digital Agencies Scale Engineering with a Technical Partner',
+      to: '/blog/the-invisible-technical-partner-how-digital-agencies-scale-development/'
+    }
+  ],
+  'white-label-agency-automation': [
+    {
+      label: 'How Digital Agencies Scale Engineering with a Technical Partner',
+      to: '/blog/the-invisible-technical-partner-how-digital-agencies-scale-development/'
+    },
+    {
+      label: 'Self-Hosted n8n Docker Clusters vs Zapier Architecture',
+      to: '/blog/self-hosted-n8n-production-clusters-vs-zapier-enterprise-automation/'
+    },
+    {
+      label: 'Generative Engine Optimization (GEO) & AI Search Visibility',
+      to: '/blog/generative-engine-optimization-geo-schema-knowledge-graphs-ai-search/'
+    }
+  ]
+};
+
 export const SubServicePage: React.FC<SubServicePageProps> = ({ onOpenInquiry }) => {
   const { serviceSlug } = useParams<{ serviceSlug: string }>();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -394,7 +565,7 @@ export const SubServicePage: React.FC<SubServicePageProps> = ({ onOpenInquiry })
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs font-mono">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs font-mono">
           {/* Related Free Diagnostic Tools */}
           <div className="space-y-3">
             <div className="text-white font-bold tracking-wider uppercase flex items-center gap-1.5 text-brand-muted">
@@ -408,23 +579,45 @@ export const SubServicePage: React.FC<SubServicePageProps> = ({ onOpenInquiry })
                 </Link>
               </li>
               <li>
-                <Link to="/tools/llm-seo-meta-generator/" className="hover:text-accent transition-colors block">
-                  • LLM SEO Meta Generator
+                <Link to="/tools/rag-context-token-calculator/" className="hover:text-accent transition-colors block">
+                  • RAG Context &amp; Token Estimator
                 </Link>
               </li>
               <li>
-                <Link to="/tools/local-schema-generator/" className="hover:text-accent transition-colors block">
-                  • Local Business Schema Architect
+                <Link to="/tools/local-seo-nap-auditor/" className="hover:text-accent transition-colors block">
+                  • Local SEO NAP Schema Auditor
                 </Link>
               </li>
               <li>
-                <Link to="/tools/wordpress-database-bloat-estimator/" className="hover:text-accent transition-colors block">
-                  • WP Database Bloat Estimator
+                <Link to="/tools/wordpress-plugin-boilerplate-generator/" className="hover:text-accent transition-colors block">
+                  • WP Plugin Boilerplate Generator
                 </Link>
               </li>
               <li>
                 <Link to="/tools/" className="text-accent hover:underline block pt-1 font-bold">
-                  → View All 10 Systems Tools
+                  → View All Systems Tools
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Supporting Architecture Guides & Deep Dives */}
+          <div className="space-y-3">
+            <div className="text-white font-bold tracking-wider uppercase flex items-center gap-1.5 text-brand-muted">
+              <Layers size={13} className="text-accent" />
+              <span>Technical Guides</span>
+            </div>
+            <ul className="space-y-2 text-brand-secondary">
+              {(SERVICE_SUPPORTING_GUIDES[data.slug] || SERVICE_SUPPORTING_GUIDES['custom-wordpress-development']).map((guide) => (
+                <li key={guide.to}>
+                  <Link to={guide.to} className="hover:text-accent transition-colors block leading-relaxed">
+                    • {guide.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/blog/" className="text-accent hover:underline block pt-1 font-bold">
+                  → Read All Engineering Guides
                 </Link>
               </li>
             </ul>
@@ -477,7 +670,10 @@ export const SubServicePage: React.FC<SubServicePageProps> = ({ onOpenInquiry })
                 🇩🇪 Germany & DACH
               </Link>
               <Link to="/locations/uae/" className="hover:text-accent transition-colors">
-                🇦🇪 Dubai & UAE
+                🇦🇪 Dubai &amp; UAE
+              </Link>
+              <Link to="/locations/saudi-arabia/" className="hover:text-accent transition-colors">
+                🇸🇦 Saudi Arabia
               </Link>
               <Link to="/locations/netherlands/" className="hover:text-accent transition-colors">
                 🇳🇱 Netherlands

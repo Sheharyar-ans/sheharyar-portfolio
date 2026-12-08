@@ -7,6 +7,7 @@ export interface SEOHeadProps {
   keywords?: string;
   schema?: object;
   type?: string;
+  noindex?: boolean;
 }
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
@@ -15,7 +16,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   canonicalUrl,
   keywords,
   schema,
-  type = 'website'
+  type = 'website',
+  noindex = false
 }) => {
   useEffect(() => {
     // Dynamically update document title
@@ -78,6 +80,15 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     setTwitterMeta('twitter:description', description);
     setTwitterMeta('twitter:url', normalizedCanonical);
 
+    // Update robots meta directive
+    let metaRobots = document.querySelector('meta[name="robots"]');
+    if (!metaRobots) {
+      metaRobots = document.createElement('meta');
+      metaRobots.setAttribute('name', 'robots');
+      document.head.appendChild(metaRobots);
+    }
+    metaRobots.setAttribute('content', noindex ? 'noindex, follow' : 'index, follow');
+
     // Update or insert route-specific JSON-LD Schema
     const existingRouteSchema = document.getElementById('route-schema-ld');
     if (existingRouteSchema) {
@@ -96,7 +107,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       const s = document.getElementById('route-schema-ld');
       if (s) s.remove();
     };
-  }, [title, description, canonicalUrl, keywords, schema, type]);
+  }, [title, description, canonicalUrl, keywords, schema, type, noindex]);
 
   return null;
 };

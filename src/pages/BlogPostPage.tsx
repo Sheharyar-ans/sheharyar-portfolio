@@ -169,6 +169,42 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ onOpenInquiry }) => 
     keywords: post.tags.join(', ')
   };
 
+  const pageSchema =
+    post.faqs && post.faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'BlogPosting',
+              '@id': blogPostingSchema['@id'],
+              url: blogPostingSchema.url,
+              headline: blogPostingSchema.headline,
+              description: blogPostingSchema.description,
+              datePublished: blogPostingSchema.datePublished,
+              dateModified: blogPostingSchema.dateModified,
+              inLanguage: blogPostingSchema.inLanguage,
+              mainEntityOfPage: blogPostingSchema.mainEntityOfPage,
+              image: blogPostingSchema.image,
+              author: blogPostingSchema.author,
+              publisher: blogPostingSchema.publisher,
+              keywords: blogPostingSchema.keywords
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': `https://sheharyarsiraj.com/blog/${post.slug}/#faq`,
+              mainEntity: post.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer
+                }
+              }))
+            }
+          ]
+        }
+      : blogPostingSchema;
+
   return (
     <div className="pt-24 pb-20">
       {/* Top Reading Progress Bar */}
@@ -182,7 +218,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ onOpenInquiry }) => 
           title={post.seoTitle}
           description={post.metaDescription}
           canonicalUrl={`https://sheharyarsiraj.com/blog/${post.slug}/`}
-          schema={blogPostingSchema}
+          schema={pageSchema}
         />
 
         <Breadcrumbs

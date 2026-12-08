@@ -27,6 +27,7 @@ const SITEMAP_CONFIG = [
   { url: '/services/vibe-coding-engineering/', priority: '0.9', changefreq: 'weekly' },
   { url: '/services/custom-saas-mvp-development/', priority: '0.9', changefreq: 'weekly' },
   { url: '/services/ai-video-ads-ugc/', priority: '0.9', changefreq: 'weekly' },
+  { url: '/services/white-label-agency-automation/', priority: '0.9', changefreq: 'weekly' },
   
   // Agency White-Label Portals
   { url: '/white-label/marketing-agencies/', priority: '0.9', changefreq: 'weekly' },
@@ -44,34 +45,36 @@ const SITEMAP_CONFIG = [
   { url: '/locations/australia/', priority: '0.8', changefreq: 'weekly' },
   { url: '/locations/netherlands/', priority: '0.8', changefreq: 'weekly' },
   
-  // High-Trust Supporting Pages
+  // High-Trust Supporting Pages & Architecture Blueprints
   { url: '/case-studies/', priority: '0.7', changefreq: 'weekly' },
+  { url: '/architecture/sub-500ms-voice-ai-sip-telephony/', priority: '0.9', changefreq: 'weekly' },
+  { url: '/architecture/deterministic-ai-agent-runtimes/', priority: '0.85', changefreq: 'weekly' },
+  { url: '/freelancer-in-pakistan/', priority: '0.8', changefreq: 'monthly' },
+  { url: '/certifications/', priority: '0.75', changefreq: 'monthly' },
 
   // Systems & Utility Tools Suite
   { url: '/tools/', priority: '0.85', changefreq: 'weekly' },
   { url: '/tools/local-schema-generator/', priority: '0.85', changefreq: 'weekly' },
   { url: '/tools/wordpress-database-bloat-estimator/', priority: '0.85', changefreq: 'weekly' },
   { url: '/tools/wordpress-cpt-code-exporter/', priority: '0.85', changefreq: 'weekly' },
+  { url: '/tools/wordpress-plugin-boilerplate-generator/', priority: '0.85', changefreq: 'weekly' },
   { url: '/tools/voice-agent-roi-calculator/', priority: '0.85', changefreq: 'weekly' },
   { url: '/tools/ai-voice-prompt-designer/', priority: '0.85', changefreq: 'weekly' },
   { url: '/tools/webhook-payload-tester/', priority: '0.85', changefreq: 'weekly' },
   { url: '/tools/n8n-error-handler-generator/', priority: '0.85', changefreq: 'weekly' },
   { url: '/tools/llm-seo-meta-generator/', priority: '0.85', changefreq: 'weekly' },
   { url: '/tools/woocommerce-seo-sku-auditor/', priority: '0.85', changefreq: 'weekly' },
-  { url: '/tools/wp-schema-jsonld-architect/', priority: '0.8', changefreq: 'weekly' },
-  { url: '/tools/ai-voice-agent-flow-builder/', priority: '0.8', changefreq: 'weekly' },
-  { url: '/tools/wp-database-query-profiler/', priority: '0.8', changefreq: 'weekly' },
-  { url: '/tools/n8n-webhook-pipeline-simulator/', priority: '0.8', changefreq: 'weekly' },
-  { url: '/tools/woocommerce-checkout-stress-engine/', priority: '0.8', changefreq: 'weekly' },
-  { url: '/tools/rag-context-token-calculator/', priority: '0.8', changefreq: 'weekly' },
-  { url: '/tools/php-hook-filter-conflict-matrix/', priority: '0.8', changefreq: 'weekly' },
-  { url: '/tools/local-seo-nap-auditor/', priority: '0.8', changefreq: 'weekly' },
-  { url: '/tools/tailwind-cwv-purge-analyzer/', priority: '0.8', changefreq: 'weekly' },
-  { url: '/tools/agentic-ai-schema-validator/', priority: '0.8', changefreq: 'weekly' },
+  { url: '/tools/rag-context-token-calculator/', priority: '0.85', changefreq: 'weekly' },
+  { url: '/tools/local-seo-nap-auditor/', priority: '0.85', changefreq: 'weekly' },
 
   // Engineering Blog & Deep Technical Pillar Guides (Newest to Oldest)
   { url: '/blog/', priority: '0.9', changefreq: 'weekly' },
   { url: '/blog/best-browser-coding-games-learn-python-javascript-2d-arena/', priority: '0.85', changefreq: 'monthly' },
+  { url: '/blog/sql-for-data-analysts-joins-window-functions-real-examples/', priority: '0.85', changefreq: 'monthly' },
+  { url: '/blog/practical-power-bi-dashboard-design-guide-dax-data-modeling/', priority: '0.85', changefreq: 'monthly' },
+  { url: '/blog/learn-python-and-javascript-logic-browser-coding-challenges/', priority: '0.85', changefreq: 'monthly' },
+  { url: '/blog/learn-sql-in-browser-interactive-sql-games-and-query-drills/', priority: '0.85', changefreq: 'monthly' },
+  { url: '/blog/ai-search-agentic-discovery-llms-txt-seo-aeo-geo-aio-wordpress-2026/', priority: '0.85', changefreq: 'monthly' },
   { url: '/blog/rag-architecture-for-voice-ordering-systems/', priority: '0.85', changefreq: 'monthly' },
   { url: '/blog/mcp-enabled-voice-ai-telephony-agent-architecture/', priority: '0.9', changefreq: 'monthly' },
   { url: '/blog/production-model-context-protocol-mcp-servers-agentic-ai-architecture/', priority: '0.85', changefreq: 'monthly' },

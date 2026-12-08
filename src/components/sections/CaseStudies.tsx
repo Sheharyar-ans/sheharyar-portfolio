@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CASE_STUDIES, CaseStudy } from '../../data/portfolioData';
 import { ArrowUpRight, CheckCircle2, GitBranch } from 'lucide-react';
@@ -6,9 +7,16 @@ import { SpotlightCard } from '../visuals/SpotlightCard';
 
 interface CaseStudiesProps {
   onSelectCaseStudy: (study: CaseStudy) => void;
+  maxItems?: number;
+  viewAllHref?: string;
 }
 
-export const CaseStudies: React.FC<CaseStudiesProps> = ({ onSelectCaseStudy }) => {
+export const CaseStudies: React.FC<CaseStudiesProps> = ({
+  onSelectCaseStudy,
+  maxItems,
+  viewAllHref,
+}) => {
+  const displayedStudies = maxItems ? CASE_STUDIES.slice(0, maxItems) : CASE_STUDIES;
   return (
     <section id="work" className="py-14 md:py-20 bg-[#080808] relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
@@ -40,7 +48,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ onSelectCaseStudy }) =
 
         {/* Case Studies Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {CASE_STUDIES.map((study, index) => (
+          {displayedStudies.map((study, index) => (
             <motion.article
               key={study.id}
               initial={{ opacity: 0, y: 26 }}
@@ -136,6 +144,18 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({ onSelectCaseStudy }) =
             </motion.article>
           ))}
         </div>
+
+        {viewAllHref && maxItems && CASE_STUDIES.length > maxItems && (
+          <div className="mt-8 text-center">
+            <Link
+              to={viewAllHref}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface-1 border border-white/[0.12] hover:border-accent text-xs font-mono font-bold text-accent hover:text-white transition-all"
+            >
+              <span>VIEW ALL {CASE_STUDIES.length} DOCUMENTED CASE STUDIES</span>
+              <ArrowUpRight size={14} />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

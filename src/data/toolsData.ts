@@ -24,6 +24,17 @@ export interface ToolItem {
   }[];
 }
 
+export const NOINDEX_TOOL_SLUGS = new Set<string>([
+  'wp-schema-jsonld-architect',
+  'ai-voice-agent-flow-builder',
+  'wp-database-query-profiler',
+  'n8n-webhook-pipeline-simulator',
+  'woocommerce-checkout-stress-engine',
+  'php-hook-filter-conflict-matrix',
+  'tailwind-cwv-purge-analyzer',
+  'agentic-ai-schema-validator'
+]);
+
 export const TOOLS_TAXONOMY: Record<string, ToolItem> = {
   'local-schema-generator': {
     id: 'tool-01',
@@ -651,25 +662,68 @@ HAVING occurrences > 1;`,
   },
   'rag-context-token-calculator': {
     id: 'tool-09',
-    slug: 'llm-seo-meta-generator',
+    slug: 'rag-context-token-calculator',
     name: 'Enterprise RAG Context & Token Estimator',
-    category: 'Local SEO',
-    categoryBadge: 'AI & Meta SEO',
-    shortDescription: 'Generates high-converting SEO meta titles, meta descriptions, and Article JSON-LD graphs.',
-    fullDescription: 'Combines search intent analysis with strict character bounds.',
-    problemStatement: 'Truncated search snippets suffer from low CTR.',
-    solutionArchitecture: 'Calculates pixel widths and outputs structured Article schemas.',
-    ctaText: 'OPTIMIZE SEO META',
-    targetUrl: '/tools/llm-seo-meta-generator/',
-    techStack: ['Google SERP Pixel Sizer'],
-    metric: '100% SERP Viewport Fit',
-    metricLabel: 'Zero Title Truncation',
-    statusBadge: 'Search Optimization',
-    interactiveType: 'schema-builder',
-    features: ['Real-time Google SERP pixel width calculator'],
-    codeSnippet: `<script type="application/ld+json">{}</script>`,
-    codeLanguage: 'html',
-    faqs: []
+    category: 'AI & Voice',
+    categoryBadge: 'RAG & Context Economics',
+    shortDescription: 'Calculate document chunk counts, vector embedding token volume, prompt context window fill, and monthly inference budgets for production RAG architectures.',
+    fullDescription: 'Before indexing technical manuals, product catalogs, or policy PDFs into a vector store, engineering teams need realistic token volume and context-window math. This estimator models document count, chunk token size, top-k retrieval payload per turn, and embedding volume so your Retrieval-Augmented Generation pipeline avoids context truncation and unpredictable LLM spend.',
+    problemStatement: 'Unplanned chunking strategies inflate vector storage, push system prompts past model latency sweet spots, and drive silent hallucination when retrieved passages exceed coherent context budgets.',
+    solutionArchitecture: 'Models document-to-chunk expansion (word-to-token conversion, fixed chunk sizing, and overlap overhead) alongside per-query retrieved passage budgets for hybrid search and LangGraph agent workflows.',
+    ctaText: 'CALCULATE RAG TOKEN BUDGET',
+    targetUrl: '/tools/rag-context-token-calculator/',
+    techStack: ['LangGraph', 'Hybrid Search', 'Vector Embeddings', 'Python', 'RAG Architecture'],
+    metric: 'Token Budget Control',
+    metricLabel: 'Predictable Context & Spend',
+    statusBadge: 'RAG Systems Utility',
+    interactiveType: 'token-budget',
+    features: [
+      'Document corpus word-to-token estimation before batch vector ingestion',
+      'Chunk size sensitivity modeling (256, 512, 1024 tokens) for semantic vs keyword retrieval',
+      'Top-k retrieved context payload projection for low-latency voice and chat turns',
+      'Predictable monthly inference sizing for customer support and internal knowledge assistants',
+      'Drop-in Python token and overlapping chunk estimator helper ready for ingestion pipelines'
+    ],
+    codeSnippet: `from typing import List
+
+def chunk_by_approx_tokens(text: str, max_tokens: int = 512, overlap_tokens: int = 64) -> List[str]:
+    """Split source text into predictable token-sized windows for vector ingestion."""
+    words = text.split()
+    words_per_chunk = max(1, int(max_tokens / 1.33))
+    overlap_words = max(0, int(overlap_tokens / 1.33))
+    step = max(1, words_per_chunk - overlap_words)
+
+    chunks: List[str] = []
+    for start in range(0, len(words), step):
+        slice_words = words[start:start + words_per_chunk]
+        if slice_words:
+            chunks.append(" ".join(slice_words))
+        if start + words_per_chunk >= len(words):
+            break
+    return chunks`,
+    codeLanguage: 'python',
+    faqs: [
+      {
+        question: 'How does chunk size affect RAG accuracy and voice AI latency?',
+        answer: 'Smaller chunks (around 256 to 512 tokens) return tighter, more focused passages that reduce time-to-first-token during live LLM generation, especially in voice telephony where every extra thousand input tokens delays speech synthesis. Larger chunks (768 to 1024 tokens) preserve broader surrounding context for complex policy or technical documentation.'
+      },
+      {
+        question: 'Why estimate tokens before running vector embeddings on a knowledge base?',
+        answer: 'Calculating total words multiplied by average token density lets teams forecast initial indexing costs, size vector collections properly, and catch duplicate HTML boilerplate or uncleaned exports before paying to embed noisy text.'
+      },
+      {
+        question: 'What chunk overlap ratio works cleanly for technical documentation and SOPs?',
+        answer: 'A 10% to 15% overlap (for example 50 to 75 overlap tokens on a 512-token chunk) keeps sentences and heading context intact across split boundaries without inflating total vector index storage.'
+      },
+      {
+        question: 'How many retrieved chunks (top-k) should be injected into each prompt?',
+        answer: 'Production RAG pipelines typically inject the top 3 to 5 reranked chunks rather than stuffing 20 raw matches. Combining BM25 keyword search with dense vector similarity and a reranker keeps retrieved context concise and reduces factual drift.'
+      },
+      {
+        question: 'How does this RAG token estimator pair with custom LangGraph or n8n workflows?',
+        answer: 'Once your corpus size and chunk budget are defined here, we implement the exact chunking pipeline in Python or n8n, attach metadata filters (category, product SKU, permission scope), and connect grounded citations directly into your chatbot or AI voice system.'
+      }
+    ]
   },
   'php-hook-filter-conflict-matrix': {
     id: 'tool-03',
@@ -696,24 +750,76 @@ HAVING occurrences > 1;`,
   'local-seo-nap-auditor': {
     id: 'tool-01',
     slug: 'local-seo-nap-auditor',
-    name: 'Local SEO NAP & Schema Consistency Auditor',
+    name: 'Local SEO NAP Schema & Entity Consistency Auditor',
     category: 'Local SEO',
     categoryBadge: 'Local SEO & GEO',
-    shortDescription: 'Checks NAP schema consistency: your business name, address and phone across your website, LocalBusiness schema and local listings.',
-    fullDescription: 'Finds NAP mismatches that confuse Google and local customers.',
-    problemStatement: 'Inconsistent name, address or phone details across the web weaken local rankings and trust.',
-    solutionArchitecture: 'Compares your website details, LocalBusiness schema and listing data side by side and flags every mismatch.',
-    ctaText: 'LAUNCH NAP AUDITOR',
+    shortDescription: 'Audit NAP schema consistency across your website footer, LocalBusiness JSON-LD graph, and business citations to prevent entity mismatches in local search and AI engines.',
+    fullDescription: 'Inconsistent Name, Address, and Phone (NAP) strings between visible HTML, structured LocalBusiness JSON-LD, and external citations weaken entity confidence in Google local search and AI answer engines. This utility helps validate exact formatting parity and generates clean WordPress PHP JSON-LD markup ready for staging deployment.',
+    problemStatement: 'Even minor differences such as abbreviated street suffixes, mismatched tracking phone numbers, or outdated suite numbers between footer text and JSON-LD schema confuse entity resolution systems.',
+    solutionArchitecture: 'Standardizes canonical business name, formatted street or service-area address, E.164/local telephone string, and sameAs authority profile links inside a single connected LocalBusiness JSON-LD graph.',
+    ctaText: 'LAUNCH NAP SCHEMA AUDITOR',
     targetUrl: '/tools/local-seo-nap-auditor/',
-    techStack: ['Schema.org v26'],
-    metric: 'NAP Consistency',
-    metricLabel: 'Local Ranking Signal',
+    techStack: ['Schema.org', 'LocalBusiness JSON-LD', 'WordPress PHP', 'Entity SEO', 'GEO'],
+    metric: '100% NAP Parity',
+    metricLabel: 'Visible Copy <-> JSON-LD Match',
     statusBadge: 'Production Utility',
     interactiveType: 'schema-builder',
-    features: ['NAP mismatch detection across listings', 'NAP schema validation against LocalBusiness markup'],
-    codeSnippet: `add_action('wp_head', function(): void {});`,
+    features: [
+      'Exact visible Name, Address, and Phone parity check against LocalBusiness JSON-LD',
+      'Clean E.164 international and local telephone formatting helper',
+      'Entity disambiguation via persistent @id and sameAs profile linking',
+      'Honest service-area modeling without fabricating physical branch storefronts',
+      'Copy-ready WordPress wp_head PHP JSON-LD implementation with zero plugin bloat'
+    ],
+    codeSnippet: `add_action('wp_head', function(): void {
+    if (!is_front_page()) {
+        return;
+    }
+
+    $nap_schema = [
+        '@context'  => 'https://schema.org',
+        '@type'     => 'ProfessionalService',
+        '@id'       => home_url('/#organization'),
+        'name'      => 'Your Verified Business Name',
+        'url'       => home_url('/'),
+        'telephone' => '+44-20-7946-0000',
+        'address'   => [
+            '@type'           => 'PostalAddress',
+            'streetAddress'   => '123 High Street',
+            'addressLocality' => 'London',
+            'postalCode'      => 'EC1A 1BB',
+            'addressCountry'  => 'GB',
+        ],
+        'sameAs'    => [
+            'https://www.linkedin.com/company/your-brand/',
+        ],
+    ];
+
+    echo '<script type="application/ld+json">' . wp_json_encode($nap_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+});`,
     codeLanguage: 'php',
-    faqs: []
+    faqs: [
+      {
+        question: 'What is NAP schema and why does consistency matter for local SEO and GEO?',
+        answer: 'NAP stands for Name, Address, and Phone number. Publishing identical NAP values in visible page copy and inside your LocalBusiness JSON-LD script confirms to search crawlers and AI answer engines that your site, directories, and business profiles describe the exact same legal entity.'
+      },
+      {
+        question: 'Should NAP details in JSON-LD schema match visible footer text character for character?',
+        answer: 'Yes. Avoid putting a tracking number in visible HTML while keeping an older office number in JSON-LD, or writing hidden schema properties that contradict the page footer. Keeping visible NAP text and structured JSON-LD synchronized prevents structured data trust warnings.'
+      },
+      {
+        question: 'How should remote or service-area businesses handle PostalAddress in NAP schema?',
+        answer: 'If you serve regions remotely without a public walk-in storefront, represent your verified headquarters city/country honestly in PostalAddress and use areaServed (Country or AdministrativeArea) for target markets rather than inventing virtual local street addresses.'
+      },
+      {
+        question: 'Where should sameAs links point inside a LocalBusiness NAP graph?',
+        answer: 'Include canonical URLs to verified third-party profiles you control, such as LinkedIn, GitHub, Clutch, or an official Google Business Profile link. Consistent @id plus sameAs references help disambiguate your brand across AI search indexes.'
+      },
+      {
+        question: 'How can WordPress sites deploy clean NAP schema without heavy SEO plugins?',
+        answer: 'A concise wp_head PHP hook using wp_json_encode outputs valid, cache-friendly JSON-LD in under 1 KB with zero admin database queries or extra frontend JavaScript bundles.'
+      }
+    ]
   },
   'tailwind-cwv-purge-analyzer': {
     id: 'tool-04',

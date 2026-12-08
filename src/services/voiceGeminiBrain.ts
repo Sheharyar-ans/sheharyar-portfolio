@@ -768,7 +768,6 @@ export function runAutonomousSolutionsBrain(
     clean.includes('excel') ||
     clean.includes('sheet') ||
     clean.includes('power bi') ||
-    clean.includes('tableau') ||
     clean.includes('pivot table') ||
     clean.includes('data analytics') ||
     clean.includes('reporting') ||

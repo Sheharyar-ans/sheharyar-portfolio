@@ -184,7 +184,7 @@ export const ArchitectureGuidePage: React.FC<ArchitectureGuidePageProps> = ({ on
                 onClick={onOpenInquiry}
                 className="px-4 py-1.5 rounded-full bg-accent text-black font-mono text-xs font-bold hover:bg-white transition-all shadow-[0_0_15px_rgba(250,204,21,0.3)] flex items-center gap-1 cursor-pointer active:scale-95"
               >
-                <span>BOOK SCOPING CALL</span>
+                <span>DISCUSS VOICE BUILD</span>
                 <ArrowUpRight size={13} />
               </button>
             </div>
@@ -193,17 +193,17 @@ export const ArchitectureGuidePage: React.FC<ArchitectureGuidePageProps> = ({ on
 
         {/* AEO / GEO Direct Answer Capsule (Target for Answer Engine Snippets) */}
         <section
-          aria-label="AEO Direct Answer Summary"
+          aria-label="Direct Answer Summary"
           className="mb-12 p-6 sm:p-8 rounded-2xl glass-panel border border-accent/40 bg-gradient-to-br from-surface-1 via-accent/[0.05] to-surface-1 shadow-[0_0_30px_rgba(250,204,21,0.08)]"
         >
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
               <span className="font-mono text-xs font-bold text-accent tracking-widest uppercase">
-                AEO DIRECT ANSWER CAPSULE • 45-WORD SNIPPET TARGET
+                DIRECT ANSWER • LOW-LATENCY ARCHITECTURE SUMMARY
               </span>
             </div>
-            <span className="text-xs font-mono text-brand-secondary">PRECISION SPECIFICATION</span>
+            <span className="text-xs font-mono text-brand-secondary">VERIFIED SPECIFICATION</span>
           </div>
 
           <p className="text-base sm:text-lg font-medium text-white/95 leading-relaxed tracking-normal p-4 rounded-xl bg-black/40 border border-brand-border/80">
@@ -627,34 +627,34 @@ export const ArchitectureGuidePage: React.FC<ArchitectureGuidePageProps> = ({ on
           </div>
         </section>
 
-        {/* Call to Action: Book 15-Minute Scoping Call */}
+        {/* Call to Action: Voice AI Agent Build Service */}
         <section className="my-16 p-8 sm:p-12 rounded-3xl glass-panel border border-accent/40 bg-gradient-to-r from-surface-1 via-accent/[0.08] to-surface-1 text-center relative overflow-hidden shadow-[0_0_50px_rgba(250,204,21,0.15)]">
           <div className="absolute top-0 right-0 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 max-w-2xl mx-auto">
             <span className="inline-block px-3.5 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent font-mono text-xs font-bold uppercase tracking-wider mb-4">
-              ENTERPRISE ARCHITECTURE CONSULTING
+              VOICE AI AGENT BUILD SERVICE
             </span>
             <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-              Need a Production-Hardened AI Telephony or Deterministic Agent Runtime?
+              Need a Low-Latency Voice AI Agent or SIP Telephony Pipeline Built?
             </h2>
             <p className="text-brand-secondary text-sm sm:text-base leading-relaxed mb-8 font-body">
-              Eliminate stochastic failures, fragile Zapier workflows, and speech latency bottlenecks. Collaborate directly with Sheharyar Siraj on an end-to-end architecture sprint.
+              Sheharyar Siraj builds production voice AI pipelines connecting Deepgram Nova-2, Vapi, Twilio Elastic SIP trunks, and n8n or CRM tool workflows remotely from Karachi for global teams.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                to="/services/ai-voice-agents/"
+                className="w-full sm:w-auto px-8 py-4 rounded-full bg-accent text-black font-mono text-xs sm:text-sm font-bold tracking-wider hover:bg-white transition-all shadow-[0_0_25px_rgba(250,204,21,0.35)] flex items-center justify-center gap-2"
+              >
+                <span>EXPLORE VOICE AI BUILD SERVICE</span>
+                <ArrowRight size={15} />
+              </Link>
               <button
                 type="button"
                 onClick={onOpenInquiry}
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-accent text-black font-mono text-xs sm:text-sm font-bold tracking-wider hover:bg-white transition-all shadow-[0_0_25px_rgba(250,204,21,0.35)] flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                className="w-full sm:w-auto px-6 py-4 rounded-full bg-surface-2 border border-brand-border/80 hover:border-accent text-white font-mono text-xs sm:text-sm font-semibold tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>SCHEDULE 15-MIN TECHNICAL SCOPING CALL</span>
-                <ArrowRight size={15} />
+                <span>CONTACT FOR ARCHITECTURE SCOPE</span>
               </button>
-              <Link
-                to="/case-studies/"
-                className="w-full sm:w-auto px-6 py-4 rounded-full bg-surface-2 border border-brand-border/80 hover:border-accent text-white font-mono text-xs sm:text-sm font-semibold tracking-wider transition-all flex items-center justify-center gap-2"
-              >
-                <span>INSPECT PRODUCTION BENCHMARKS</span>
-              </Link>
             </div>
           </div>
         </section>

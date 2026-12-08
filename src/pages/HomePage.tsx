@@ -42,11 +42,11 @@ export const HomePage: React.FC<HomePageProps> = ({
         maxItems={4}
         viewAllHref="/case-studies/"
       />
-      <DashboardShowcase onOpenInquiry={onOpenInquiry} />
+      <DashboardShowcase onOpenInquiry={onOpenInquiry} maxItems={3} viewAllHref="/case-studies/" />
       <TrustMetrics />
       <Services onOpenInquiry={onOpenInquiry} />
       <SystemFlow />
-      <CaseStudies onSelectCaseStudy={onSelectCaseStudy} />
+      <CaseStudies onSelectCaseStudy={onSelectCaseStudy} maxItems={3} viewAllHref="/case-studies/" />
       <WordPressFoundation />
       <Process />
       <TechStack />

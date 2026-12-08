@@ -53,7 +53,7 @@ export const LocationPage: React.FC<LocationPageProps> = ({ onOpenInquiry }) => 
         </h1>
 
         <p className="text-brand-secondary text-base sm:text-xl max-w-3xl leading-relaxed font-body">
-          Specialized B2B engineering and AI systems calibrated for enterprises and digital agencies in {data.country}. Combining international quality standards with regional compliance and timezone overlap.
+          {data.regionalIntro || `Remote B2B engineering and AI automation delivered from Karachi for businesses and digital agencies in ${data.country}, combining clean code with regional compliance and daily timezone overlap.`}
         </p>
       </div>
 
@@ -379,19 +379,28 @@ export const LocationPage: React.FC<LocationPageProps> = ({ onOpenInquiry }) => 
       {/* Inquiry Trigger */}
       <div className="rounded-3xl glass-panel p-8 sm:p-12 border border-accent/30 text-center bg-gradient-to-b from-surface-1 to-surface-2">
         <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white mb-3">
-          How do organizations in {data.country} initiate a regional technical engagement with Sheharyar Siraj?
+          How do organizations in {data.country} start a project with Sheharyar Siraj?
         </h2>
         <p className="content-capsule text-sm sm:text-base text-white/95 font-medium leading-relaxed max-w-2xl mx-auto mb-8 p-4 rounded-xl bg-accent/[0.04] border border-accent/20">
-          Organizations in {data.country} initiate direct technical engagements with Sheharyar Siraj by scheduling a confidential architecture scoping session, receiving localized technical proposals within 24 hours, guaranteed regional regulatory compliance, and direct collaboration synchronized across {data.country} business hours.
+          Organizations in {data.country} work directly with Sheharyar Siraj remotely from Karachi by sharing their project requirements via the contact page or direct inquiry box, with daily timezone overlap aligned to {data.country} business hours.
         </p>
-        <button
-          onClick={onOpenInquiry}
-          type="button"
-          className="px-8 py-3.5 rounded-full bg-accent text-black font-mono text-xs font-bold tracking-wider hover:bg-white transition-all shadow-[0_0_25px_rgba(250,204,21,0.3)] inline-flex items-center gap-2"
-        >
-          <span>INITIATE REGIONAL INQUIRY</span>
-          <ArrowUpRight size={15} />
-        </button>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            onClick={onOpenInquiry}
+            type="button"
+            className="px-8 py-3.5 rounded-full bg-accent text-black font-mono text-xs font-bold tracking-wider hover:bg-white transition-all shadow-[0_0_25px_rgba(250,204,21,0.3)] inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span>INITIATE REGIONAL INQUIRY</span>
+            <ArrowUpRight size={15} />
+          </button>
+          <Link
+            to="/contact/"
+            className="px-7 py-3.5 rounded-full bg-surface-2 border border-brand-border/80 hover:border-accent text-white font-mono text-xs font-bold tracking-wider transition-all inline-flex items-center gap-2"
+          >
+            <span>GO TO CONTACT FORM</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
       </div>
     </div>
   );

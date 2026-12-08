@@ -180,18 +180,25 @@ export const IndividualGamePage: React.FC<IndividualGamePageProps> = ({ onOpenIn
 
         <div className="mt-6 pt-4 border-t border-brand-border/40 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
           <span className="text-brand-secondary">
-            Need a production system built with these skills?
+            Built by <Link to="/about/" className="text-white hover:text-accent font-semibold">Sheharyar Siraj</Link>, independent engineer for{' '}
+            <Link to={game.relatedService.href} className="text-accent hover:underline font-semibold">
+              {game.relatedService.label}
+            </Link>{' '}
+            and{' '}
+            <Link to="/services/white-label-agency-automation/" className="text-accent hover:underline font-semibold">
+              white-label agency development
+            </Link>.
           </span>
           <div className="flex items-center gap-4">
-            <Link to={game.relatedService.href} className="text-accent hover:underline font-bold">
-              {game.relatedService.label} →
+            <Link to="/services/" className="text-brand-secondary hover:text-accent">
+              All Services →
             </Link>
             <button
               type="button"
               onClick={onOpenInquiry}
-              className="px-4 py-1.5 rounded-lg bg-accent text-black font-bold hover:bg-white transition-colors"
+              className="px-4 py-1.5 rounded-lg bg-surface-2 border border-accent/40 text-accent font-bold hover:bg-accent hover:text-black transition-colors"
             >
-              Hire Sheharyar
+              Discuss a Project
             </button>
           </div>
         </div>

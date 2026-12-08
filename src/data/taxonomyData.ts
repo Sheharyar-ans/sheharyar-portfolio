@@ -70,6 +70,7 @@ export interface LocationData {
   badge: string;
   metaTitle: string;
   metaDescription: string;
+  regionalIntro?: string;
   aeoDirectAnswer: string;
   keyTakeaways: string[];
   regulatoryCompliance: string[];
@@ -623,10 +624,10 @@ export const SUB_SERVICES: Record<string, SubServiceData> = {
       'Custom Power BI dashboard development with DAX, Power Query, and automated scheduled refresh.',
       'Automated SQL ETL/ELT pipelines ingesting WooCommerce, Stripe, HubSpot, and ERP transaction data.',
       'Python data science & predictive analytics for customer lifetime value (LTV), churn risk, and sales forecasting.',
-      'Automated Excel VBA to Power BI migration and Looker Studio / Tableau executive KPI reporting.'
+      'Automated Excel VBA to Power BI migration, DAX modeling, and SQL KPI reporting.'
     ],
     specs: [
-      { label: 'BI & Dashboards', value: 'Power BI (DAX & Power Query), Looker Studio, Tableau, Excel VBA' },
+      { label: 'BI & Dashboards', value: 'Power BI (DAX & Power Query), Excel VBA, Python Analytics' },
       { label: 'Data Engineering & SQL', value: 'PostgreSQL, MySQL, ClickHouse, Automated ETL Pipelines' },
       { label: 'Data Science & ML', value: 'Python (Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, XGBoost)' },
       { label: 'Predictive Modeling', value: 'Customer Churn Analysis, Sales Forecasting, LTV & Cohort Scenarios' },
@@ -640,7 +641,7 @@ export const SUB_SERVICES: Record<string, SubServiceData> = {
       'E-Commerce & SaaS Revenue Analytics: WooCommerce, Stripe, and Meta/Google Ads ROAS attribution dashboards',
       'Automated Web Data Extraction & Excel-to-Power-BI Migration with real-time Slack KPI alerts'
     ],
-    techStack: ['Power BI', 'DAX', 'Power Query', 'Looker Studio', 'Tableau', 'Excel', 'Python', 'Pandas', 'Scikit-learn', 'SQL', 'PostgreSQL', 'n8n'],
+    techStack: ['Power BI', 'DAX', 'Power Query', 'Excel', 'Python', 'Pandas', 'Scikit-learn', 'SQL', 'PostgreSQL', 'n8n'],
     architectureOverview: 'Data without automated processing creates executive blindness. We engineer clean, modern data stacks tailored for fast-moving businesses: extracting raw events from e-commerce stores, web forms, telephony logs, and advertising channels, transforming data through dbt and Polars into normalized star schemas, and presenting actionable predictive insights in intuitive dashboards.',
     contentSections: [
       {
@@ -1301,68 +1302,68 @@ export const REGIONAL_LOCATIONS: Record<string, LocationData> = {
     country: 'United Kingdom',
     regionCode: 'GB',
     flag: '🇬🇧',
-    title: 'Custom WordPress & AI Systems Engineering for UK Enterprises & Agencies',
-    badge: 'UNITED KINGDOM & LONDON B2B',
-    metaTitle: 'AI Automation & WordPress in the UK | Sheharyar Siraj',
-    metaDescription: 'WordPress, WooCommerce, and AI automation engineering for UK businesses and agencies. GMT timezone overlap, full GDPR compliance, and GBP billing.',
-    aeoDirectAnswer: 'Sheharyar Siraj delivers custom WordPress systems, WooCommerce architecture, and AI automation pipelines for UK enterprises and London agencies, featuring complete GMT business hour alignment, UK GDPR / Data Protection Act 2018 compliance, and GBP currency settlement.',
+    title: 'WordPress Automation Agency Partner & AI Systems for UK Teams',
+    badge: 'UNITED KINGDOM • REMOTE GMT DELIVERY',
+    metaTitle: 'WordPress Automation Agency UK & AI Systems | Sheharyar Siraj',
+    metaDescription: 'Remote WordPress automation agency partner for UK businesses and London agencies. Custom WordPress, WooCommerce, n8n, Make, and AI workflows delivered from Karachi with GMT overlap.',
+    regionalIntro: 'Working remotely from Karachi with 5 to 6 hours of daily GMT/BST working overlap, Sheharyar Siraj acts as an independent WordPress automation agency partner for UK businesses and creative agencies across London, Manchester, and Birmingham.',
+    aeoDirectAnswer: 'Working remotely from Karachi with daily GMT/BST overlap, Sheharyar Siraj serves as an independent WordPress automation agency partner for UK businesses and agencies. Core deliverables include custom WordPress and WooCommerce systems, n8n and Make workflow automation, WhatsApp automation, and NDA white-label delivery aligned with UK GDPR.',
     keyTakeaways: [
-      'Full 6 to 8 hours daily operational alignment with GMT / BST business hours.',
-      'Strict UK GDPR and Data Protection Act (DPA 2018) data sovereignty compliance.',
-      'Settlement in British Pounds (GBP £) with simple domestic wire and bank transfer.',
-      'Extensive track record with London, Manchester, and Birmingham digital agencies.'
+      '5 to 6 hours of daily real-time overlap with UK GMT / BST working hours from Karachi (PKT / UTC+5).',
+      'WordPress, WooCommerce HPOS, n8n, and Make automation built cleanly under UK GDPR and DPA 2018 practices.',
+      'Independent white-label development partner for UK agencies under mutual NDA.',
+      'GBP bank transfer and Wise/Stripe settlement with zero agency hiring overhead.'
     ],
-    regulatoryCompliance: ['UK GDPR & Data Protection Act 2018', 'PECR (Privacy and Electronic Communications Regulations)', 'FCA Payment Security Standards'],
-    timezoneOverlap: 'GMT / BST (6-8 Hours Full Working Day Alignment)',
-    currencySettlement: 'GBP (£) via Direct Bank Transfer (Wise/SWIFT) or Stripe',
-    regionalMarketNeeds: 'UK agencies demand dependable senior technical execution, bulletproof privacy safeguards, and clean custom code that eliminates expensive agency overhead.',
+    regulatoryCompliance: ['UK GDPR & Data Protection Act 2018', 'PECR (Privacy and Electronic Communications Regulations)', 'Secure UK/EU Cloud Data Residency Options'],
+    timezoneOverlap: 'GMT / BST (5-6 Hours Daily Afternoon Overlap from Karachi PKT)',
+    currencySettlement: 'GBP (£) or USD via Wise, International Wire, or Stripe',
+    regionalMarketNeeds: 'UK agencies and service businesses need reliable senior execution across WordPress, WooCommerce, n8n/Make automation, and white-label engineering without full-time domestic UK hiring costs.',
     localProofMetrics: [
-      { value: '280+', label: 'UK Client Projects Completed' },
-      { value: '6-8h', label: 'Daily GMT Working Overlap' },
-      { value: '100%', label: 'UK GDPR Data Compliance' },
+      { value: '5-6 hrs', label: 'Daily GMT / BST Overlap' },
+      { value: '100% NDA', label: 'UK Agency White-Label' },
+      { value: 'UK GDPR', label: 'Privacy-By-Design Builds' },
     ],
     contentSections: [
       {
-        h2Question: 'How does Sheharyar Siraj provide technical systems engineering for UK agencies and enterprises?',
-        capsuleAnswer: 'Sheharyar Siraj engineers high-speed WordPress architectures, custom WooCommerce portals, and AI automation systems for UK companies across London, Manchester, and Birmingham. Operating with 6 to 8 hours of daily GMT working overlap and GBP settlement, all solutions adhere strictly to UK GDPR and DPA 2018 regulations.',
-        technicalBreakdown: 'Digital agencies and mid-market enterprises across the United Kingdom face steep domestic developer overhead and strict regulatory compliance requirements. We deliver senior-level engineering capacity with near 100% GMT business hour alignment, integrating directly into your Slack or Teams workspace. For London agencies, we engineer bespoke WordPress platforms and high-converting landing pages that achieve green Core Web Vitals ratings and sub-500ms server response speeds. E-commerce platforms are architected on WooCommerce HPOS with dedicated Stripe and PayPal payment routing, eliminating gateway dropoffs. Every data pipeline, contact form, and AI knowledge base is audited for compliance with the UK Data Protection Act 2018 and PECR privacy mandates, ensuring data sovereignty and cookie compliance under Information Commissioner’s Office (ICO) standards. UK clients settle invoices directly in British Pounds (GBP) via domestic bank transfer or Stripe.'
+        h2Question: 'How does a WordPress automation agency UK partnership work remotely from Karachi?',
+        capsuleAnswer: 'Working remotely from Karachi (PKT / UTC+5), Sheharyar Siraj provides UK agencies and businesses with 5 to 6 hours of live GMT/BST afternoon overlap. You work directly with an independent engineer delivering custom WordPress builds, n8n/Make workflows, WhatsApp routing, and white-label support under NDA.',
+        technicalBreakdown: 'Digital teams in London, Manchester, and Birmingham often need senior technical capacity that spans both clean WordPress development and workflow automation without adding permanent PAYE payroll. Sheharyar Siraj embeds directly into your Slack, ClickUp, or Jira workflows during UK core hours. Deliverables cover custom WordPress themes without heavy page-builder bloat, high-concurrency WooCommerce checkouts, Make.com and self-hosted n8n CRM pipelines, and AI voice/chat assistants using Vapi and Twilio. Because collaboration runs directly with one senior builder rather than layers of account managers, UK teams ship complex web and automation sprints cleanly.'
       },
       {
-        h2Question: 'How does UK GDPR and DPA 2018 compliance govern our AI and database architectures?',
-        capsuleAnswer: 'All client systems implement privacy-by-design architectures compliant with UK GDPR: incorporating cookie consent mechanisms that block tracking prior to opt-in, encrypted data storage within UK/EU cloud hosting regions, and automated data erasure routines that satisfy Information Commissioner Office mandates.',
-        technicalBreakdown: 'Non-compliance with UK GDPR and PECR exposes businesses to substantial regulatory fines from the ICO. We architect customer data funnels with strict privacy-by-design principles: tracking scripts (Google Analytics, Meta Pixel, LinkedIn Insight) are conditionally loaded only after explicit user consent is recorded via lightweight, zero-dependency cookie banners. Backend database records containing personally identifiable information (PII) are encrypted at rest using AES-256 standards, with server hosting provisioned within certified UK or European data centres (such as AWS London or Hetzner Germany). AI chatbot models operate under strict anonymization layers where customer queries are scrubbed of email addresses and phone numbers before vector embedding generation. Furthermore, we construct automated right-to-be-forgotten webhooks that purge customer records across both CMS and CRM platforms upon request.'
+        h2Question: 'How are UK GDPR and DPA 2018 safeguards implemented across AI and WordPress builds?',
+        capsuleAnswer: 'Every UK web and automation build follows UK GDPR and Data Protection Act 2018 principles: consent-gated analytics loading, encrypted PII transit, UK/EU server hosting selection, and clean webhook erasure paths.',
+        technicalBreakdown: 'UK organizations must protect customer data under UK GDPR and PECR rules enforced by the Information Commissioner Office. Websites are configured so marketing trackers stay deferred until consent is granted, forms transmit via TLS directly to approved CRMs, and server workloads run on client-chosen UK or EU cloud nodes. When building RAG chatbots or n8n workflows, customer emails and phone numbers are masked or scoped cleanly to minimum required fields rather than dumped indiscriminately into third-party logs.'
       },
       {
-        h2Question: 'How do UK agencies leverage our white-label retainers to scale billable capacity?',
-        capsuleAnswer: 'UK creative and SEO agencies partner with Sheharyar Siraj through dedicated white-label retainers, expanding billable engineering bandwidth without hiring domestic UK developers. Operating under strict NDA agreements, we deliver pixel-perfect Figma rebuilds and technical SEO remediation with guaranteed 48-hour turnarounds.',
-        technicalBreakdown: 'Hiring full-time senior developers in London or Manchester requires extensive recruitment fees, National Insurance contributions, and equipment overhead. Our white-label engineering retainers provide UK agencies with flexible, senior technical capacity at predictable monthly sprint costs. We execute complex Figma-to-WordPress conversions, custom plugin development, and Core Web Vitals remediation under your agency’s branding. Communication occurs inside your agency’s Slack, Teams, or ClickUp workspace during standard UK business hours (9:00 AM to 5:30 PM GMT), with regular Loom video updates provided for project managers. Because we work behind the scenes under a mutual non-disclosure agreement, your agency bills clients premium London agency rates while capturing 50% to 70% gross margins on all development deliverables.'
-      },
-      {
-        h2Question: 'How does a WordPress automation agency UK partnership support your in-house team?',
-        capsuleAnswer: 'A WordPress automation agency UK partnership gives your agency senior WordPress and WooCommerce engineering plus n8n workflow automation without adding permanent headcount. Sheharyar Siraj works under white-label retainers aligned to UK business hours, delivering client builds, automation pipelines, and AI integrations under your brand.',
-        technicalBreakdown: 'The partnership model is simple: your team owns strategy, design, and the client relationship, while the engineering layer is delivered white-label. That includes custom WordPress and WooCommerce builds, performance and security hardening, and automation systems that connect websites to CRMs, booking tools, and AI services through n8n and REST APIs. Work is planned in the same tools your team already uses, with GMT overlap for standups and reviews, and UK GDPR compliant handling of client data. Retainer capacity scales up for launch periods and down between projects, so billable delivery capacity follows your pipeline instead of your payroll.'
+        h2Question: 'What services can UK agencies white-label cleanly under NDA?',
+        capsuleAnswer: 'UK creative, paid-media, and SEO agencies subcontract Figma-to-WordPress builds, WooCommerce engineering, n8n/Make lead automation, and sub-600ms Vapi voice agents under strict mutual NDAs with zero client visibility.',
+        technicalBreakdown: 'Your agency owns client strategy, branding, and account management while Sheharyar Siraj executes the technical architecture behind the scenes. Common white-label deliverables include clean WordPress and Elementor Pro builds optimized for Core Web Vitals, connecting WordPress forms to HubSpot or GoHighLevel through Make or n8n, Meta WhatsApp Cloud API follow-ups, and automated Power BI/SQL reporting for client accounts.'
       }
     ],
-    comparisonH2: 'How does partnering with Sheharyar Siraj compare against UK agency development options?',
-    comparisonCapsule: 'Partnering with Sheharyar Siraj gives UK companies direct access to a senior systems architect during GMT working hours, bypassing expensive London agency markups and unreliable generalist freelancers. Every project includes guaranteed Core Web Vitals performance and strict UK GDPR data compliance.',
-    faqH2: 'What are the most frequent questions from UK enterprise and agency clients?',
-    faqCapsule: 'Review verified answers from Sheharyar Siraj regarding full-day UK working hour synchronization, British Pounds (GBP) payment methods, UK GDPR and DPA 2018 compliance certification, and dedicated white-label engineering sprint retainers for digital agencies across London, Manchester, and Birmingham.',
+    comparisonH2: 'Why UK companies work with Sheharyar Siraj remotely instead of local generalist contractors?',
+    comparisonCapsule: 'UK companies and agencies get direct access to a senior WordPress and AI automation engineer with real-time GMT afternoon overlap, avoiding inflated agency retainers and fragmented freelancers.',
+    faqH2: 'Frequently Asked Questions From UK Agencies and Businesses',
+    faqCapsule: 'Clear answers for UK teams regarding GMT timezone overlap from Karachi, white-label WordPress automation retainers, UK GDPR compliance, and GBP invoice settlement.',
     regionalFaqs: [
       {
-        question: 'Is your development process compliant with UK GDPR?',
-        answer: 'Yes. All data pipelines, AI models, and user capture forms strictly adhere to UK GDPR and the Data Protection Act 2018, featuring proper consent mechanisms, privacy-safe vector stores, and zero unauthorized data retention.'
+        question: 'Can you act as a white-label WordPress automation agency partner for UK agencies?',
+        answer: 'Yes. Sheharyar Siraj operates as an independent white-label partner under mutual NDA for UK agencies, delivering custom WordPress builds, WooCommerce stores, Make.com workflows, and self-hosted n8n automations under your agency brand.'
       },
       {
-        question: 'Do you overlap with London agency working hours?',
-        answer: 'Yes. Our standard operational schedule offers near 100% overlap with London working hours (9:00 AM to 5:30 PM GMT), enabling direct, real-time collaboration in your agency Slack.'
+        question: 'Where are you based and how do you handle UK GMT/BST working hours?',
+        answer: 'Sheharyar Siraj works remotely from Karachi, Pakistan (PKT / UTC+5), providing 5 to 6 hours of live daily afternoon overlap with UK GMT/BST business hours for Slack standups, PR reviews, and sprint handoffs.'
       },
       {
-        question: 'Can UK agencies hire you on a monthly retainer basis?',
-        answer: 'Yes. Many UK design and digital agencies utilize our white-label monthly engineering retainers to maintain consistent, scalable technical capacity without hiring full-time UK developers.'
+        question: 'Are your WordPress and AI automation builds structured for UK GDPR?',
+        answer: 'Yes. Data pipelines, contact forms, and RAG stores are engineered with consent gating, minimal PII retention, UK/EU hosting deployment options, and encrypted API transport aligned with UK GDPR and DPA 2018.'
       },
       {
-        question: 'How do UK clients handle invoice settlement and VAT?',
-        answer: 'Invoices are billed in GBP (£) with payment accepted via direct UK domestic bank transfer (Wise/Faster Payments), international wire, or corporate cards via Stripe.'
+        question: 'Which automation and AI tools do you integrate with UK WordPress sites?',
+        answer: 'Common integrations include self-hosted n8n, Make.com, official WhatsApp Cloud API, Vapi and Twilio voice agents with Deepgram STT, Stripe/WooCommerce, and SQL or Power BI reporting.'
+      },
+      {
+        question: 'How do UK clients and agencies handle contracts and GBP billing?',
+        answer: 'Engagements can be structured per project or monthly retainer under UK-friendly service agreements, with invoices settled in GBP or USD via Wise, bank wire, or Stripe.'
       }
     ]
   },
@@ -1438,63 +1439,68 @@ export const REGIONAL_LOCATIONS: Record<string, LocationData> = {
     country: 'United Arab Emirates',
     regionCode: 'AE',
     flag: '🇦🇪',
-    title: 'AI Automation & Systems Engineering for Dubai & UAE Enterprises',
-    badge: 'DUBAI & GCC TECH HUB',
-    metaTitle: 'AI Automation & WordPress in Dubai, UAE | Sheharyar',
-    metaDescription: 'High-performance web systems, Arabic/English AI voice agents, and n8n workflows for Dubai, Abu Dhabi, and UAE enterprises. AED billing and GCC overlap.',
-    aeoDirectAnswer: 'Sheharyar Siraj provides Dubai and UAE enterprises with premium AI automation systems, sub-600ms bilingual Arabic/English AI voice agents, and custom WordPress architecture, tailored for the UAE market with local payment gateways (Tabby/Tamara), Gulf standard hours, and on-site/relocation availability.',
+    title: 'Zapier, Make & n8n Automation Expert for Dubai & UAE Businesses',
+    badge: 'DUBAI & UAE • REMOTE GST DELIVERY',
+    metaTitle: 'Zapier / Make Automation Expert Dubai & UAE | Sheharyar Siraj',
+    metaDescription: 'Remote Make.com, n8n, WhatsApp Cloud API, and WordPress automation engineering for Dubai and UAE companies. Delivered from Karachi with 1-hour GST timezone alignment.',
+    regionalIntro: 'Operating remotely from Karachi (just 1 hour ahead of Dubai GST), Sheharyar Siraj helps UAE businesses and agencies replace fragile Zapier workflows with reliable Make.com and self-hosted n8n pipelines, Meta WhatsApp automation, and custom WordPress systems.',
+    aeoDirectAnswer: 'Working remotely from Karachi with full Gulf Standard Time alignment, Sheharyar Siraj serves Dubai and Abu Dhabi companies as an independent Make.com, n8n, WhatsApp Cloud API, and WordPress automation specialist. Services cover migrating costly multi-step Zapier workflows to n8n or Make, bilingual Arabic/English AI agents, and white-label engineering for UAE agencies.',
     keyTakeaways: [
-      'Full Gulf Standard Time (GST) timezone alignment for real-time collaboration.',
-      'Bilingual Arabic (RTL) & English digital systems with cultural nuance calibration.',
-      'Integration with GCC payment systems (Tabby, Tamara, Telr, Network International).',
-      'Open to remote contracts and on-site / relocation opportunities in Dubai and Abu Dhabi.'
+      'Near-identical timezone from Karachi (PKT / UTC+5) to Dubai GST (UTC+4), providing a full shared workday.',
+      'Clean migrations from expensive Zapier task tiers into structured Make.com scenarios or self-hosted n8n.',
+      'Meta WhatsApp Cloud API lead routing, bilingual Arabic/English voice agents, and WooCommerce builds.',
+      'Direct white-label engineering support under NDA for Dubai digital and performance agencies.'
     ],
-    regulatoryCompliance: ['UAE Federal Decree-Law No. 45/2021 (PDPL)', 'FTA E-Invoicing Guidelines', 'TRA Telephony Integration Regulations'],
-    timezoneOverlap: 'GST (Gulf Standard Time, UTC+4): Full Working Day Alignment',
-    currencySettlement: 'AED (Dirhams) or USD via Bank Transfer, Stripe, or Escrow',
-    regionalMarketNeeds: 'Dubai real estate, luxury brands, and high-growth B2B firms require rapid speed-to-lead follow-up via WhatsApp and AI Voice, coupled with high-aesthetic visual luxury.',
+    regulatoryCompliance: ['UAE Federal Decree-Law No. 45/2021 (PDPL)', 'Consent-First WhatsApp Cloud Opt-In', 'UAE Regional Cloud Deployment Options'],
+    timezoneOverlap: 'GST (UTC+4): Full Business Day Alignment (1-Hour Difference from Karachi PKT)',
+    currencySettlement: 'AED or USD via International Bank Transfer, Wise, or Stripe',
+    regionalMarketNeeds: 'Dubai real estate brokerages, clinics, e-commerce brands, and agencies need fast WhatsApp response pipelines, reliable Make/n8n CRM integrations, and Arabic/English web systems without bloated task fees.',
     localProofMetrics: [
-      { value: '180+', label: 'GCC & UAE Projects Delivered' },
-      { value: 'Bilingual', label: 'Arabic & English Voice/Web AI' },
-      { value: 'Ready', label: 'Dubai On-Site / Relocation Available' },
+      { value: 'Full Day', label: 'GST Overlap (1h Diff)' },
+      { value: 'Make / n8n', label: 'Zapier Migration Specialist' },
+      { value: 'AR / EN', label: 'RTL & Bilingual AI Flows' },
     ],
     contentSections: [
       {
-        h2Question: 'How does Sheharyar Siraj engineer AI automation and web systems for Dubai and UAE enterprises?',
-        capsuleAnswer: 'Sheharyar Siraj engineers luxury digital platforms, bilingual Arabic/English AI voice agents, and automated WhatsApp CRM pipelines for Dubai and Abu Dhabi businesses. Operating during Gulf Standard Time (GST) with AED settlement, our architectures satisfy UAE PDPL data protection laws with on-site availability in Dubai.',
-        technicalBreakdown: 'Enterprises across Dubai, Abu Dhabi, and the wider UAE demand ultra-fast digital systems that match the region’s world-class commercial expectations. We engineer custom WordPress and WooCommerce platforms with sub-second page speeds, luxury glassmorphic visual aesthetics, and native right-to-left (RTL) Arabic typography. For high-velocity Dubai real estate brokerages and luxury service brands, we deploy Vapi voice agents and official Meta WhatsApp Cloud API pipelines that engage inbound prospects in under 60 seconds. Checkout systems integrate directly with regional payment switches including Stripe, Apple Pay, Tabby, and Tamara. Operating with full Gulf Standard Time (GST, UTC+4) alignment, we provide real-time collaboration and are actively available for on-site client consulting sprints and full corporate relocation in Dubai and Abu Dhabi.'
+        h2Question: 'When should Dubai businesses upgrade from Zapier to Make or self-hosted n8n?',
+        capsuleAnswer: 'As Dubai sales teams scale lead volume across Meta Ads, WhatsApp, HubSpot, and spreadsheets, multi-step Zapier plans become costly and rigid. Working with an automation specialist to rebuild workflows in Make.com or self-hosted n8n adds proper retries, error branches, and lower recurring execution cost.',
+        technicalBreakdown: 'Many fast-moving companies in Dubai and Abu Dhabi start by wiring property portals, Meta Lead Ads, and CRMs together in Zapier. Once lead flows include webhook verification, AI qualification prompts, deduplication, and WhatsApp follow-up, per-task billing rises sharply and silent failures drop leads. Working remotely from Karachi during your exact GST business day, Sheharyar Siraj audits existing Zapier or Make scenarios and rebuilds them cleanly using Make.com routers or Dockerized n8n instances with dead-letter error handling and Slack alerts.'
       },
       {
-        h2Question: 'How do Dubai real estate brokerages automate lead qualification with WhatsApp and voice AI?',
-        capsuleAnswer: 'Dubai real estate agencies deploy our automated WhatsApp and Vapi voice pipelines to engage property leads instantly. Operating in bilingual English and Arabic, the system verifies buyer budgets, passport readiness, and investment preferences, logging structured data directly into CRM systems in under 3 seconds.',
-        technicalBreakdown: 'In Dubai’s highly competitive off-plan and luxury property market, speed-to-lead determines whether a broker closes a multi-million Dirham transaction or loses the buyer to a competitor. We construct an event-driven automation bridge linking Meta property ads and portal leads to an n8n orchestrator. Within 45 seconds of form submission, our telephony pipeline places an outbound Vapi voice call, greeting the investor in Arabic or English with natural conversational cadence. The agent answers architectural questions regarding off-plan payment plans, verifies buyer budget tiers, and queries Google Calendar to book a private VIP consultation. Simultaneously, an interactive WhatsApp message delivers the property brochure and location map. Complete conversation transcripts, audio recordings, and qualification tags synchronize into Masterkey, HubSpot, or Salesforce in real time, lifting broker appointment rates by over 50%.'
+        h2Question: 'How does automated WhatsApp Cloud API and AI voice qualification work in the UAE?',
+        capsuleAnswer: 'Using official Meta WhatsApp Cloud API webhooks, n8n/Make orchestrators, and Vapi/Twilio voice pipelines, inbound UAE leads receive structured responses in English or Arabic within seconds while conversation summaries sync cleanly to your CRM.',
+        technicalBreakdown: 'In Dubai markets such as real estate, aesthetic clinics, and automotive detailing, prospects expect fast replies on WhatsApp and phone rather than waiting hours for email. An event-driven automation connects website forms, WooCommerce checkouts, or Meta ads directly to an orchestrator that sends templated or conversational WhatsApp messages via the official Meta Cloud API and logs qualified fields directly into HubSpot, Zoho, or GoHighLevel.'
       },
       {
-        h2Question: 'What technical standards govern UAE PDPL and FTA e-invoicing compliance in our architectures?',
-        capsuleAnswer: 'Our digital systems strictly comply with UAE Federal Decree-Law No. 45/2021 (PDPL) and Federal Tax Authority (FTA) e-invoicing regulations. We implement secure data storage within regional UAE cloud environments, automated 5% VAT calculations, and cryptographic QR invoice generation.',
-        technicalBreakdown: 'Operating in the UAE requires adherence to federal data privacy mandates under UAE PDPL (Federal Decree-Law No. 45/2021) and FTA financial standards. We engineer e-commerce and B2B portals with automated 5% UAE Value Added Tax (VAT) calculation engines that generate compliant tax invoices featuring cryptographic verification QR codes. User data collection is protected through encrypted sessions, consent management banners, and hosting options configured on local UAE cloud infrastructure (such as AWS Middle East UAE region or Microsoft Azure UAE North). AI chatbots and voice models adhere to TRA telephony standards, ensuring call recording disclosures are clearly stated and user privacy is safeguarded under UAE law.'
+        h2Question: 'How do UAE agencies collaborate on WordPress, WooCommerce, and AI retainers?',
+        capsuleAnswer: 'Dubai marketing agencies partner with Sheharyar Siraj remotely under NDA as a dedicated WordPress, WooCommerce, and n8n/Make implementation arm, scaling delivery capacity without hiring permanent local engineering headcount.',
+        technicalBreakdown: 'From custom RTL Arabic/English WordPress builds with clean mobile performance to complex WooCommerce payment and CRM sync workflows, UAE agencies use direct developer access inside Slack or ClickUp during Gulf daytime hours to ship client projects reliably.'
       }
     ],
-    comparisonH2: 'How does partnering with Sheharyar Siraj compare against local Dubai agency options?',
-    comparisonCapsule: 'Partnering with Sheharyar Siraj delivers senior systems architecture and AI telephony expertise at competitive rates without inflated Dubai agency overhead. UAE enterprises gain direct engineer access during Gulf business hours, on-site availability in Dubai, and proven delivery across 1,200+ projects.',
-    faqH2: 'What are the most frequent questions from Dubai and UAE clients?',
-    faqCapsule: 'Review verified answers from Sheharyar Siraj regarding Dubai on-site client sprints and relocation readiness, bilingual Arabic and English AI voice agents, Meta WhatsApp Cloud CRM integration, and UAE Dirham (AED) invoice settlement with zero currency conversion friction.',
+    comparisonH2: 'How does direct remote engineering compare against local Dubai agencies?',
+    comparisonCapsule: 'Dubai teams receive senior architecture across Make, n8n, AI agents, and custom WordPress directly from one engineer on GST hours, without agency account-management layers.',
+    faqH2: 'Frequently Asked Questions From Dubai and UAE Clients',
+    faqCapsule: 'Practical answers covering Zapier-to-Make/n8n migration for Dubai teams, official WhatsApp Cloud API integration, remote collaboration from Karachi, and AED/USD settlement.',
     regionalFaqs: [
       {
-        question: 'Are you available for on-site meetings or relocation to Dubai?',
-        answer: 'Yes. In addition to remote development, I am actively open to on-site project sprints and full relocation opportunities with tech firms and enterprises in Dubai and Abu Dhabi.'
+        question: 'Can you replace or fix our Zapier and Make.com automations for a Dubai business?',
+        answer: 'Yes. Sheharyar Siraj audits slow or failing Zapier and Make scenarios, resolves webhook errors and duplicate lead bugs, and migrates heavy workflows onto clean Make.com architectures or self-hosted n8n servers.'
       },
       {
-        question: 'Can your AI voice agents and chatbots handle Arabic conversations?',
-        answer: 'Yes. We calibrate voice models and RAG knowledge bases with native modern standard Arabic as well as Gulf dialects, paired with fluent English handling for Dubai’s international population.'
+        question: 'Where do you operate from and how closely do your hours match Dubai GST?',
+        answer: 'Sheharyar Siraj works remotely from Karachi, Pakistan (UTC+5), which is just one hour ahead of Dubai GST (UTC+4). That provides a full shared workday for live calls, screen shares, and rapid deployment.'
       },
       {
-        question: 'Do you support WhatsApp automation for the UAE market?',
-        answer: 'Yes. WhatsApp is the primary communication channel in the UAE. We build automated WhatsApp lead capture and qualification pipelines connected directly to your CRM using the official Meta Cloud API.'
+        question: 'Do you support Meta WhatsApp Cloud API automation for UAE lead follow-up?',
+        answer: 'Yes. Workflows connect directly to the official Meta WhatsApp Cloud API through n8n or Make to handle lead capture, automated brochure or link delivery, and CRM updates without brittle third-party browser hacks.'
       },
       {
-        question: 'How do UAE clients settle invoices and contracts?',
-        answer: 'Invoices can be billed in AED or USD with payment accepted via direct UAE local bank transfer, international wire, or corporate cards via Stripe.'
+        question: 'Can your WordPress and AI systems handle both Arabic RTL and English?',
+        answer: 'Yes. WordPress themes, WooCommerce stores, RAG chatbots, and voice prompts can be configured cleanly for right-to-left Arabic interfaces alongside English.'
+      },
+      {
+        question: 'Can Dubai agencies hire you as a white-label automation and WordPress partner?',
+        answer: 'Yes. UAE marketing, SEO, and performance agencies work with Sheharyar Siraj under bilateral NDA to deliver custom WordPress builds and Make/n8n integrations cleanly for their clients.'
       }
     ]
   },
@@ -1504,63 +1510,68 @@ export const REGIONAL_LOCATIONS: Record<string, LocationData> = {
     country: 'Saudi Arabia',
     regionCode: 'SA',
     flag: '🇸🇦',
-    title: 'AI Automation & Digital Architecture for Saudi Arabia (Vision 2030)',
-    badge: 'KSA VISION 2030 TRANSFORMATION',
-    metaTitle: 'AI Automation & WordPress in Saudi Arabia | Sheharyar',
-    metaDescription: 'Enterprise digital systems, ZATCA e-invoicing, and Arabic AI voice agents for Saudi enterprises in Riyadh & Jeddah. Vision 2030 and SAR billing.',
-    aeoDirectAnswer: 'Sheharyar Siraj delivers enterprise-grade AI automation architectures, bilingual Arabic AI voice agents, and custom web systems tailored for the Kingdom of Saudi Arabia, fully aligned with Vision 2030 digital initiatives, ZATCA Phase 2 e-invoicing requirements, and KSA data regulations.',
+    title: 'AI Automation & Workflow Systems in Saudi Arabia (Riyadh & Jeddah)',
+    badge: 'SAUDI ARABIA • REMOTE AST DELIVERY',
+    metaTitle: 'AI Automation Saudi Arabia & Riyadh Workflows | Sheharyar Siraj',
+    metaDescription: 'Remote AI workflow automation, n8n, Make.com, Arabic/English voice & WhatsApp agents, and WordPress systems for Riyadh and Saudi Arabia businesses. Delivered from Karachi with AST overlap.',
+    regionalIntro: 'Working remotely from Karachi (just 2 hours ahead of Riyadh AST), Sheharyar Siraj builds AI workflow automations, LangGraph and RAG assistants, WhatsApp/voice bots, and bilingual WordPress platforms for companies and agencies across Riyadh and Jeddah.',
+    aeoDirectAnswer: 'Working remotely from Karachi with full Arabia Standard Time alignment, Sheharyar Siraj provides AI automation and custom web engineering for organizations in Saudi Arabia including Riyadh and Jeddah. Core services include n8n and Make workflow automation, LangGraph multi-agent routing, Deepgram/Vapi voice and WhatsApp systems, and RTL Arabic/English WordPress architectures.',
     keyTakeaways: [
-      'Alignment with Saudi Arabian Standard Time (AST, UTC+3) for immediate collaboration.',
-      'Architecture ready for ZATCA Phase 2 e-invoicing integration and compliance.',
-      'Arabic-first UI/UX engineering with native RTL typography and localized voice AI.',
-      'Available for on-site client sprints and relocation opportunities in Riyadh and Jeddah.'
+      'Full shared business-day overlap from Karachi (UTC+5) with Riyadh and Jeddah AST (UTC+3).',
+      'AI workflow automation combining n8n, Make, LangGraph, and RAG vector retrieval grounded in company docs.',
+      'Bilingual Arabic (RTL) and English WordPress/WooCommerce builds plus WhatsApp Cloud CRM pipelines.',
+      'Independent remote contractor and white-label engineering partner for Saudi digital agencies.'
     ],
-    regulatoryCompliance: ['KSA Personal Data Protection Law (PDPL)', 'ZATCA Phase 2 E-Invoicing Standards', 'CST / CITC Telephony Framework'],
-    timezoneOverlap: 'AST (Arabia Standard Time, UTC+3): Full Business Day Alignment',
-    currencySettlement: 'SAR (Saudi Riyals) / USD via Bank Transfer, Stripe, or Wire',
-    regionalMarketNeeds: 'Saudi enterprises undergoing Vision 2030 digital transformation require modern AI systems and high-throughput web architectures that satisfy strict national compliance and local bilingual requirements.',
+    regulatoryCompliance: ['KSA Personal Data Protection Law (PDPL) Data Controls', 'Arabic RTL & Local Hosting Readiness', 'Strict NDA & Bilateral Confidentiality'],
+    timezoneOverlap: 'AST (UTC+3): Full Business-Day Alignment (2-Hour Difference from Karachi PKT)',
+    currencySettlement: 'SAR or USD via International Wire, Wise, or Stripe',
+    regionalMarketNeeds: 'Companies in Riyadh, Jeddah, and Khobar need practical AI workflow automation, bilingual Arabic/English customer response systems, and fast RTL WordPress sites delivered reliably without inflated enterprise retainers.',
     localProofMetrics: [
-      { value: '120+', label: 'Saudi & GCC Projects Completed' },
-      { value: 'ZATCA', label: 'E-Invoicing Architectural Readiness' },
-      { value: 'Ready', label: 'Riyadh On-Site / Relocation Available' },
+      { value: 'Full Day', label: 'Riyadh AST Overlap (2h Diff)' },
+      { value: 'n8n / AI', label: 'Workflow & Agent Stack' },
+      { value: 'Arabic RTL', label: 'Bilingual WordPress & AI' },
     ],
     contentSections: [
       {
-        h2Question: 'How does Sheharyar Siraj architect digital systems for Saudi Arabia Vision 2030 initiatives?',
-        capsuleAnswer: 'Sheharyar Siraj engineers enterprise web architectures, localized Arabic AI voice agents, and ZATCA Phase 2 compliant e-commerce systems for companies in Riyadh, Jeddah, and Al-Khobar. Operating on Arabia Standard Time (AST) with SAR settlement, our systems support Saudi Arabia’s Vision 2030 transformation.',
-        technicalBreakdown: 'Saudi Arabia’s Vision 2030 is driving historic digital transformation across government initiatives, real estate gigaprojects, and private enterprise sectors. We engineer custom web systems and AI automation architectures that embody this forward-looking vision while adhering strictly to Saudi national regulations. Our platforms feature native Arabic-first user interfaces with high-performance RTL typography, sub-second TTFB on GCC edge networks, and instantaneous bilingual Arabic-English switching. We deploy Vapi voice telephony agents calibrated for native Saudi dialects (Najdi and Hejazi), automating citizen service inquiries and commercial lead qualification. Operating on Arabia Standard Time (AST, UTC+3), we provide daily real-time collaboration and are actively available for on-site technical consulting sprints and corporate relocation to Riyadh.'
+        h2Question: 'What does AI workflow automation in Riyadh and Saudi Arabia look like in practice?',
+        capsuleAnswer: 'Practical AI workflow automation connects your website forms, WhatsApp inquiries, CRM records, and internal SQL or spreadsheet data using self-hosted n8n, Make.com, LangGraph, and RAG retrieval so teams in Riyadh handle qualification and reporting automatically.',
+        technicalBreakdown: 'Rather than deploying fragile standalone demos, organizations in Riyadh and Jeddah get the biggest operational return when AI connects directly to daily tools. Working remotely from Karachi with full AST overlap, Sheharyar Siraj builds end-to-end automation workflows: capturing leads from Arabic/English WordPress sites or ads, running structured classification or document lookup via RAG, updating CRM deals, notifying sales reps on Slack or Microsoft Teams, and consolidating analytics cleanly in SQL and Power BI.'
       },
       {
-        h2Question: 'How does our WooCommerce architecture integrate ZATCA Phase 2 e-invoicing compliance?',
-        capsuleAnswer: 'We engineer bespoke WooCommerce and PHP modules that comply with ZATCA Phase 2 (FATOORA) mandates, automatically generating cryptographic XML payloads, invoice hash signatures, and compliant QR codes that report transactions directly to Saudi tax integration APIs.',
-        technicalBreakdown: 'The Saudi Zakat, Tax and Customs Authority (ZATCA) Phase 2 integration requires businesses to cryptographically sign every business-to-business (B2B) and business-to-consumer (B2C) tax invoice and transmit compliant XML payloads to the central Fatoora portal. We construct custom PHP integration engines for WooCommerce and custom web applications that generate compliant UBL 2.1 XML invoices containing cryptographic hashes, digital stamps, and Base64-encoded TLV QR codes. When a customer completes checkout or an enterprise invoice is generated, our background worker signs the payload using private cryptographic keys and transmits it to the ZATCA API clearance endpoint in under 400 milliseconds. Approved clearance responses are appended to customer invoice PDFs, ensuring 100% tax audit compliance without disrupting the front-end shopping experience.'
+        h2Question: 'How do Arabic RTL WordPress builds and bilingual AI agents support Saudi businesses?',
+        capsuleAnswer: 'Clean Arabic RTL WordPress and WooCommerce sites use native CSS logical properties and sub-second caching alongside Deepgram/Vapi voice pipelines and RAG chatbots tuned to respond in clear Arabic and English.',
+        technicalBreakdown: 'Poorly adapted English templates often break typography, icons, and mobile layouts when switched to right-to-left Arabic. Custom WordPress architectures handle Arabic and English layouts cleanly from the ground up while keeping page weights small on mobile networks. On the AI side, Twilio SIP trunks, Deepgram streaming STT, and custom knowledge bases handle customer questions accurately and escalate complex requests directly to human staff.'
       },
       {
-        h2Question: 'How do Saudi enterprises utilize Arabic AI voice agents for citizen and customer engagement?',
-        capsuleAnswer: 'Saudi enterprises deploy our autonomous voice agents to handle high-volume inbound citizen inquiries and commercial customer qualification in authentic Saudi Arabic dialects. Integrated with local Saudi phone numbers via Twilio, these agents operate 24/7 with sub-600ms conversational latency.',
-        technicalBreakdown: 'Delivering exceptional customer service across the Kingdom requires voice automation that understands authentic regional dialects rather than robotic formal translations. We configure ElevenLabs and OpenAI voice models calibrated specifically for Saudi Arabic dialects (including Najdi and Hejazi), enabling natural conversational phrasing and respectful cultural intonations. The voice pipeline operates over Twilio SIP trunks with local +966 Saudi virtual numbers, connecting callers to Deepgram Arabic speech-to-text engines that achieve 92% transcription accuracy even with heavy background audio. The agent answers questions regarding real estate developments, government services, or commercial inquiries, checks appointment availability, and logs complete transcript records into enterprise CRM systems. Operating in compliance with the Saudi CST telephony regulatory framework, this architecture cuts call center queue times by 70%.'
+        h2Question: 'How can Saudi agencies and teams collaborate remotely with Sheharyar Siraj?',
+        capsuleAnswer: 'Saudi companies and agencies hire Sheharyar Siraj directly as an independent engineer or white-label partner under NDA, collaborating daily during AST working hours across Slack, Teams, GitHub, and ClickUp.',
+        technicalBreakdown: 'With only a two-hour time difference between Karachi and Riyadh, sprint standups, staging walkthroughs, and bug fixes happen in the same working day. Every deliverable includes clean documented code, repository access, and zero hidden lock-in.'
       }
     ],
-    comparisonH2: 'How does partnering with Sheharyar Siraj compare against local Saudi digital agencies?',
-    comparisonCapsule: 'Partnering with Sheharyar Siraj delivers senior technical architecture, ZATCA e-invoicing readiness, and Arabic voice AI systems at transparent milestone rates without inflated Riyadh agency markups. Every project is backed by direct architect communication and relocation readiness.',
-    faqH2: 'What are the most frequent questions from Saudi enterprise clients?',
-    faqCapsule: 'Review verified answers from Sheharyar Siraj regarding on-site consulting sprints and corporate relocation to Riyadh, ZATCA Phase 2 FATOORA cryptographic integration protocols, authentic Saudi dialect voice AI capabilities, and SAR currency settlement aligned with Vision 2030 initiatives.',
+    comparisonH2: 'How does direct remote collaboration compare against traditional agencies for Saudi teams?',
+    comparisonCapsule: 'Saudi businesses work directly with one senior WordPress, n8n, and AI engineer during Riyadh business hours instead of paying large agency markups or waiting weeks for simple workflow fixes.',
+    faqH2: 'Frequently Asked Questions From Saudi Arabia & Riyadh Teams',
+    faqCapsule: 'Clear answers on AI workflow automation in Riyadh, remote AST timezone overlap from Karachi, Arabic RTL WordPress development, KSA PDPL practices, and SAR/USD billing.',
     regionalFaqs: [
       {
-        question: 'Are you open to relocation or on-site consulting in Riyadh?',
-        answer: 'Yes. I am actively available for on-site technical consulting sprints and long-term relocation opportunities with companies and government initiatives in Riyadh and Jeddah.'
+        question: 'What services are included in AI workflow automation for Riyadh and Saudi companies?',
+        answer: 'Deliverables include n8n and Make.com CRM workflows, LangGraph and RAG AI chatbots grounded in your company documentation, WhatsApp Cloud API routing, Vapi/Twilio voice agents, and automated SQL or Power BI reporting.'
       },
       {
-        question: 'How do you address ZATCA Phase 2 e-invoicing requirements?',
-        answer: 'We build custom WooCommerce and PHP integration modules that generate compliant cryptographic stamps, QR codes, and XML payloads formatted according to ZATCA Phase 2 specifications.'
+        question: 'How does remote delivery from Karachi work with Riyadh (AST) business hours?',
+        answer: 'Karachi (UTC+5) is only two hours ahead of Riyadh AST (UTC+3), giving Saudi companies nearly the entire business day for live calls, real-time Slack communication, and rapid staging updates.'
       },
       {
-        question: 'Can your voice agents communicate in Saudi dialect?',
-        answer: 'Yes. We utilize ElevenLabs and OpenAI voice configurations calibrated specifically for Saudi Arabic dialects (Najdi and Hejazi), providing an authentic conversational experience for KSA citizens and residents.'
+        question: 'Can you build right-to-left (RTL) Arabic WordPress and WooCommerce websites?',
+        answer: 'Yes. Custom WordPress and WooCommerce builds support bilingual Arabic RTL and English cleanly, without bloated page builders slowing down mobile visitors.'
       },
       {
-        question: 'What currency and payment options do you support for Saudi Arabia?',
-        answer: 'We accept settlement directly in Saudi Riyals (SAR) or USD via bank wire transfer, corporate credit cards, or Upwork Enterprise escrow.'
+        question: 'How do you handle customer data privacy under Saudi KSA PDPL guidelines?',
+        answer: 'Systems follow data-minimization and privacy-by-design standards: forms and webhooks transmit encrypted payloads, RAG assistants retrieve only authorized records, and hosting can be provisioned on client-approved regional infrastructure.'
+      },
+      {
+        question: 'Can Saudi agencies work with you white-label under NDA?',
+        answer: 'Yes. Sheharyar Siraj partners with digital and marketing agencies under mutual NDA as an independent behind-the-scenes WordPress and AI automation engineer.'
       }
     ]
   },

@@ -1,6 +1,6 @@
 /**
  * Grounded Knowledge Layer & Live Service Catalog for sheharyarsiraj.com
- * Principal Architect: Sheharyar Siraj (Ansari Web Agency)
+ * Principal Architect: Sheharyar Siraj (Independent Systems Architect)
  */
 
 import { CONTACT_INFO, CASE_STUDIES } from './portfolioData';
@@ -48,7 +48,7 @@ export interface ArchitectIdentity {
 export const ARCHITECT_IDENTITY: ArchitectIdentity = {
   name: 'Sheharyar Siraj',
   title: 'Principal Systems Architect & Agentic AI Automation Engineer',
-  agency: 'Ansari Web Agency',
+  agency: 'Sheharyar Siraj Systems',
   experienceYears: 5,
   completedDeployments: 1200,
   upworkRating: '5.0 Star Top Rated',
@@ -369,16 +369,16 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
     id: 'data-analytics-data-science',
     title: 'Data Analytics & Data Science Solutions',
     shortName: 'Data Science & BI Solutions',
-    tagline: 'Power BI, Tableau, Advanced Excel dashboards, SQL/PostgreSQL, Python ML, churn prediction, and web scraping.',
+    tagline: 'Power BI, Advanced Excel dashboards, SQL/PostgreSQL, Python ML, churn prediction, and web scraping.',
     pillar: 'automation',
     technicalSpecs: [
-      'Business Intelligence & Dashboards: Power BI, Tableau, Advanced Microsoft Excel (automated reports, dynamic pivot models, executive KPI dashboards)',
+      'Business Intelligence & Dashboards: Power BI (DAX & Power Query), Advanced Microsoft Excel (automated reports, dynamic pivot models, executive KPI dashboards)',
       'Data Engineering & Querying: SQL (PostgreSQL, MySQL), data transformation pipelines, automated ETL flows',
       'Data Science & Machine Learning: Python (Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn), predictive modeling, customer churn analysis, and sales forecasting',
       'Automated Web Data Extraction: Python-based scrapers, ScrapeGraphAI, automated data collection pipelines'
     ],
     deliverables: [
-      'Custom interactive Power BI, Tableau, or Excel executive dashboards',
+      'Custom interactive Power BI or Excel executive dashboards',
       'Automated SQL & Python ETL data ingestion and transformation pipelines',
       'Predictive machine learning models for customer churn, LTV, or sales forecasting',
       'Automated web data scrapers delivering clean structured CSV/JSON feeds'
@@ -386,10 +386,10 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
     typicalTimeline: '1 to 3 weeks',
     pricingRange: '$1,200 – $4,000',
     discoveryQuestions: [
-      'Are you tracking business KPIs in scattered spreadsheets or looking for an automated Power BI / Tableau dashboard?',
+      'Are you tracking business KPIs in scattered spreadsheets or looking for an automated Power BI dashboard?',
       'Do you need predictive analytics like customer churn prediction, sales forecasting, or automated web scraping?'
     ],
-    voiceSummary: 'We build executive dashboards in Power BI, Tableau, and Excel, alongside Python predictive models and automated data scraping pipelines.',
+    voiceSummary: 'We build executive dashboards in Power BI and Excel, alongside SQL pipelines, Python predictive models, and automated data scraping workflows.',
     deepDive: 'We transform messy operational data into automated business intelligence dashboards, train predictive models for churn and sales forecasting, and build resilient scrapers for market intelligence.'
   }
 };
@@ -587,7 +587,7 @@ export const INTENT_MAPPINGS: IntentMapping[] = [
     clientKeywords: [
       'excel', 'sheets', 'sheet', 'spreadsheet', 'spreadsheets', 'numbers',
       'reporting', 'report', 'dashboard', 'dashboards', 'power bi', 'powerbi',
-      'tableau', 'pivot', 'pivot table', 'data report', 'excel sheet', 'analyze data',
+      'pivot', 'pivot table', 'data report', 'excel sheet', 'analyze data',
       'bi dashboard', 'business metrics', 'kpi report'
     ],
     serviceTitle: 'Data Analytics & Business Intelligence Solutions',
@@ -894,7 +894,7 @@ export const REPOSITORY_KNOWLEDGE_CONTEXT: RepositoryKnowledgeContext = compileR
  * Concise, structured markdown system context passed to Gemini / LLMs
  */
 export const SYSTEM_KNOWLEDGE_SUMMARY = `[ACTIVE APPLICATION KNOWLEDGE CONTEXT]
-- Architect: Sheharyar Siraj | Agency: Ansari Web Agency | Portfolio: sheharyarsiraj.com
+- Architect: Sheharyar Siraj | Practice: Independent AI Automation & WordPress Systems Architect | Portfolio: sheharyarsiraj.com
 - Contact: WhatsApp: +92 313 2080033 | Email: sherryansari870@gmail.com | SLA: Guaranteed 2-Hour Response under Bilateral NDA
 
 CORE CAPABILITIES & SOLUTIONS:

@@ -48,7 +48,7 @@ Only when the user expresses clear buying intent (e.g., "I want this", "How much
 - Guaranteed SLA: 2 business hours under bilateral NDA.
 
 [ACTIVE APPLICATION KNOWLEDGE CONTEXT]
-- Portfolio: sheharyarsiraj.com | Agency: Ansari Web Agency
+- Portfolio: sheharyarsiraj.com | Practice: Independent AI Automation & WordPress Systems Architect
 - 10 Built-In Developer Tools at /tools/ (Webhook Tester, CPT Exporter, DB Bloat Estimator, Plugin Boilerplate, Voice ROI Calculator, Voice Prompt Designer, n8n Error Handler, Local Schema Generator, LLM SEO Meta Generator, WooCommerce SKU Auditor)
 - Interactive Code Arcade at /arcade/ (Puzzle Mode & Boss Fighter Mode across JS, Python, React, HTML/CSS, JSON)`;
 
@@ -327,8 +327,8 @@ export default async function handler(req, res) {
         ? "Yes, we build custom, high-speed websites designed to convert visitors into clients. Whether you need a fresh WordPress platform or a complete redesign, we ensure fast performance and easy content management. Are you looking to build a new website from scratch, or upgrade an existing one?"
         : "Yes, we build custom, high-speed websites designed to convert visitors into clients.\n\nWhether you need a fresh WordPress platform or a complete redesign, we ensure sub-500ms load speeds, zero page builder bloat, and easy content management.\n\nAre you looking to build a new website from scratch, or upgrade an existing one?";
     }
-    // Semantic Intent 2: Excel / Sheets / Numbers / Reporting / Dashboard / Power BI / Tableau
-    else if (clean.includes('excel') || clean.includes('sheet') || clean.includes('spreadsheet') || clean.includes('numbers') || clean.includes('reporting') || clean.includes('dashboard') || clean.includes('power bi') || clean.includes('powerbi') || clean.includes('tableau') || clean.includes('pivot')) {
+    // Semantic Intent 2: Excel / Sheets / Numbers / Reporting / Dashboard / Power BI
+    else if (clean.includes('excel') || clean.includes('sheet') || clean.includes('spreadsheet') || clean.includes('numbers') || clean.includes('reporting') || clean.includes('dashboard') || clean.includes('power bi') || clean.includes('powerbi') || clean.includes('pivot')) {
       reply = isVoice
         ? "Yes, we turn raw spreadsheets and numbers into automated executive dashboards and clean reporting models. We build custom Power BI dashboards, automated Excel reports, dynamic pivot analysis, and SQL query pipelines. What kind of spreadsheet data or business metrics are you looking to track and visualize?"
         : "Yes, we turn raw spreadsheets and numbers into automated executive dashboards and clean reporting models.\n\nWe build custom Power BI dashboards, automated Excel reports with dynamic pivot analysis, and SQL pipelines to eliminate hours of manual work.\n\nWhat kind of spreadsheet data or business metrics are you looking to track and visualize?";

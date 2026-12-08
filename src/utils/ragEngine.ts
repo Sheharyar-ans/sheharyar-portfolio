@@ -642,7 +642,7 @@ function synthesizeConsultativeResponse(
         label: 'Chat on WhatsApp (+92 313 2080033)',
         url: 'https://wa.me/923132080033'
       },
-      sources: ['Ansari Web Agency Interactive Desk'],
+      sources: ['Sheharyar Siraj Systems Desk'],
       suggestedChips: DEFAULT_QUICK_CHIPS,
       isOutOfScope: false
     };

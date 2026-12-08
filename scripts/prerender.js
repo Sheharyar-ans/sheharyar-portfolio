@@ -95,9 +95,17 @@ async function prerender() {
         );
       }
 
-      // Inject JSON-LD Schema
+      // Support per-route robots noindex directive
+      if (meta.noindex) {
+        pageHtml = pageHtml.replace(
+          /<meta\s+name="robots"\s+content="[\s\S]*?"\s*\/?>/i,
+          `<meta name="robots" content="noindex, follow" />`
+        );
+      }
+
+      // Inject minified JSON-LD Schema
       if (meta.schema && Object.keys(meta.schema).length > 0) {
-        const schemaTag = `\n  <script type="application/ld+json" id="route-schema-ssg">\n${JSON.stringify(meta.schema, null, 2)}\n  </script>\n`;
+        const schemaTag = `\n  <script type="application/ld+json" id="route-schema-ssg">${JSON.stringify(meta.schema)}</script>\n`;
         pageHtml = pageHtml.replace('</head>', `${schemaTag}</head>`);
       }
 

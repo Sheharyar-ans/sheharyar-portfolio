@@ -5,8 +5,44 @@
     <link>https://sheharyarsiraj.com/blog/</link>
     <description>In-depth architectural guides on custom WordPress VIP engineering, low-latency AI voice telephony, WooCommerce HPOS scaling, and deterministic agentic AI.</description>
     <language>en-US</language>
-    <lastBuildDate>Fri, 04 Dec 2026 22:59:28 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 20:11:30 GMT</lastBuildDate>
     <atom:link href="https://sheharyarsiraj.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Learn SQL in Your Browser: Interactive SQL Games and Query Drills for Analysts</title>
+      <link>https://sheharyarsiraj.com/blog/learn-sql-in-browser-interactive-sql-games-and-query-drills/</link>
+      <guid isPermaLink="true">https://sheharyarsiraj.com/blog/learn-sql-in-browser-interactive-sql-games-and-query-drills/</guid>
+      <description>Skip heavy database installs. Learn how interactive browser SQL games train real query fluency across filtering, grouping, churn metrics, and join debugging with immediate visual results.</description>
+      <category>Data Pipelines & BI</category>
+      <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
+      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+    </item>
+    <item>
+      <title>Learn Python and JavaScript Logic Side by Side With Browser Coding Challenges</title>
+      <link>https://sheharyarsiraj.com/blog/learn-python-and-javascript-logic-browser-coding-challenges/</link>
+      <guid isPermaLink="true">https://sheharyarsiraj.com/blog/learn-python-and-javascript-logic-browser-coding-challenges/</guid>
+      <description>Stop memorizing isolated syntax. See how comparing Python and JavaScript side by side inside interactive 2D games and AI guardrail challenges builds real algorithmic intuition.</description>
+      <category>Agentic AI Systems</category>
+      <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
+      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+    </item>
+    <item>
+      <title>Practical Power BI Dashboard Guide: Star Schema Modeling, Power Query, and Core DAX</title>
+      <link>https://sheharyarsiraj.com/blog/practical-power-bi-dashboard-design-guide-dax-data-modeling/</link>
+      <guid isPermaLink="true">https://sheharyarsiraj.com/blog/practical-power-bi-dashboard-design-guide-dax-data-modeling/</guid>
+      <description>A practical engineering guide to building fast, accurate Power BI dashboards using Star Schema relationships, Power Query transformations, clean DAX measures, and readable visual hierarchy.</description>
+      <category>Data Pipelines & BI</category>
+      <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
+      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+    </item>
+    <item>
+      <title>SQL for Data Analysts: Joins, CTEs, and Window Functions With Real Examples</title>
+      <link>https://sheharyarsiraj.com/blog/sql-for-data-analysts-joins-window-functions-real-examples/</link>
+      <guid isPermaLink="true">https://sheharyarsiraj.com/blog/sql-for-data-analysts-joins-window-functions-real-examples/</guid>
+      <description>Master the SQL patterns analysts actually use every day: avoiding silent JOIN fan-out duplication, structuring readable CTE pipelines, and writing ROW_NUMBER, SUM OVER, and LAG window functions.</description>
+      <category>Data Pipelines & BI</category>
+      <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
+      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+    </item>
     <item>
       <title>How to Learn Python and JavaScript Fast with Lightweight 2D Browser Coding Games</title>
       <link>https://sheharyarsiraj.com/blog/best-browser-coding-games-learn-python-javascript-2d-arena/</link>

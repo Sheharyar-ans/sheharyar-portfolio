@@ -368,9 +368,9 @@ export const RAG_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     title: 'Work Experience History & Agency Roles',
     keywords: [
       'work experience', 'history', 'companies', 'jobs', 'upwork', 'fiverr', 
-      'ansari web agency', 'endeonline', 'umw media', 'digitizal', 'sintech', 'meer group'
+      'endeonline', 'umw media', 'digitizal', 'sintech', 'meer group'
     ],
-    content: 'Sheharyar Siraj\'s professional career trajectory spans over 5 years: (1) Upwork (March 2024 - Present): AI Automation Specialist & Senior WordPress Developer; (2) Fiverr (January 2022 - Present): Custom WordPress, Elementor Pro & Speed Optimization Specialist; (3) Ansari Web Agency (April 2021 - Present): Senior AI Automation Engineer & Lead WordPress Developer; (4) EndeOnline (January 2023 - October 2026): Senior Full-Stack WordPress Developer (Netherlands); (5) UMW Media (January 2023 - April 2024): Senior WordPress Developer; (6) Digitizal (February 2022 - January 2023): WordPress & Frontend Developer; (7) Sintech (March 2021 - January 2022): WordPress Developer; and (8) Meer Group (2024 - 2025): Business Coordinator & Digital Systems Optimizer (Dubai, UAE).',
+    content: 'Sheharyar Siraj\'s professional career trajectory spans over 5 years: (1) Upwork (March 2024 - Present): AI Automation Specialist & Senior WordPress Developer; (2) Fiverr (January 2022 - Present): Custom WordPress, Elementor Pro & Speed Optimization Specialist; (3) Independent Systems Architecture Practice (April 2021 - Present): Senior AI Automation Engineer & Lead WordPress Developer; (4) EndeOnline (January 2023 - October 2026): Senior Full-Stack WordPress Developer (Netherlands); (5) UMW Media (January 2023 - April 2024): Senior WordPress Developer; (6) Digitizal (February 2022 - January 2023): WordPress & Frontend Developer; (7) Sintech (March 2021 - January 2022): WordPress Developer; and (8) Meer Group (2024 - 2025): Business Coordinator & Digital Systems Optimizer (Dubai, UAE).',
     suggestedAction: {
       type: 'inquiry',
       label: 'Explore Complete Career Timeline'

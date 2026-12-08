@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   BarChart3, 
@@ -23,6 +24,8 @@ interface DashboardShowcaseProps {
   title?: string;
   subtitle?: string;
   filterCategory?: string;
+  maxItems?: number;
+  viewAllHref?: string;
 }
 
 const DashboardCard: React.FC<{
@@ -194,8 +197,10 @@ const DashboardCard: React.FC<{
 export const DashboardShowcase: React.FC<DashboardShowcaseProps> = ({
   onOpenInquiry,
   title = 'DATA ANALYTICS & BI DASHBOARDS',
-  subtitle = 'Production Power BI, Advanced Excel models, and enterprise telemetry systems built for executive decision intelligence.',
+  subtitle = 'Production Power BI, Advanced Excel models, and automated analytics pipelines built for executive decision clarity.',
   filterCategory,
+  maxItems,
+  viewAllHref,
 }) => {
   const [selectedProject, setSelectedProject] = useState<DashboardProject | null>(null);
   const [activeFilter, setActiveFilter] = useState<string>('ALL');
@@ -285,7 +290,10 @@ export const DashboardShowcase: React.FC<DashboardShowcaseProps> = ({
 
         {/* Responsive Grid of Dashboard Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 max-w-6xl mx-auto">
-          {filteredProjects.map((project, idx) => (
+          {(maxItems && !filterCategory && activeFilter === 'ALL'
+            ? filteredProjects.slice(0, maxItems)
+            : filteredProjects
+          ).map((project, idx) => (
             <DashboardCard
               key={project.id}
               project={project}
@@ -294,6 +302,18 @@ export const DashboardShowcase: React.FC<DashboardShowcaseProps> = ({
             />
           ))}
         </div>
+
+        {viewAllHref && maxItems && filteredProjects.length > maxItems && (
+          <div className="mt-8 text-center">
+            <Link
+              to={viewAllHref}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface-1 border border-brand-border/80 hover:border-accent text-xs font-mono font-bold text-accent hover:text-white transition-all"
+            >
+              <span>VIEW ALL {filteredProjects.length} ANALYTICS &amp; DATA BUILDS</span>
+              <ArrowUpRight size={14} />
+            </Link>
+          </div>
+        )}
 
         {/* Bottom Assurance Note */}
         <div className="mt-12 p-6 rounded-2xl bg-surface-1/60 border border-brand-border/60 flex flex-col sm:flex-row items-center justify-between gap-4">

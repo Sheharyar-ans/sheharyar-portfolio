@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { SUB_SERVICES, WHITE_LABEL_PORTALS, REGIONAL_LOCATIONS } from './data/taxonomyData';
-import { TOOLS_TAXONOMY } from './data/toolsData';
+import { TOOLS_TAXONOMY, NOINDEX_TOOL_SLUGS } from './data/toolsData';
 import { BLOG_POSTS } from './data/blogData';
 import { ARCHITECTURE_GUIDES } from './data/architectureData';
 import { ARCADE_GAMES_CATALOG } from './data/arcadeGamesCatalog';
@@ -65,6 +65,10 @@ export const ROUTES = [
   '/blog/',
   '/blog/rag-architecture-for-voice-ordering-systems/',
   '/blog/best-browser-coding-games-learn-python-javascript-2d-arena/',
+  '/blog/sql-for-data-analysts-joins-window-functions-real-examples/',
+  '/blog/practical-power-bi-dashboard-design-guide-dax-data-modeling/',
+  '/blog/learn-python-and-javascript-logic-browser-coding-challenges/',
+  '/blog/learn-sql-in-browser-interactive-sql-games-and-query-drills/',
   '/blog/ai-search-agentic-discovery-llms-txt-seo-aeo-geo-aio-wordpress-2026/',
   '/blog/mcp-enabled-voice-ai-telephony-agent-architecture/',
   '/blog/production-model-context-protocol-mcp-servers-agentic-ai-architecture/',
@@ -293,7 +297,8 @@ export function getRouteMetadata(url: string) {
         title: `${tool.name} | Sheharyar Siraj`,
         description: tool.shortDescription,
         canonical: `https://sheharyarsiraj.com/tools/${tool.slug}/`,
-        schema
+        schema,
+        noindex: NOINDEX_TOOL_SLUGS.has(slug)
       };
     }
   }
@@ -398,12 +403,48 @@ export function getRouteMetadata(url: string) {
         keywords: post.tags.join(', ')
       };
 
+      const blogSchemaGraph =
+        post.faqs && post.faqs.length > 0
+          ? {
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'BlogPosting',
+                  '@id': blogPostingSchema['@id'],
+                  url: blogPostingSchema.url,
+                  headline: blogPostingSchema.headline,
+                  description: blogPostingSchema.description,
+                  datePublished: blogPostingSchema.datePublished,
+                  dateModified: blogPostingSchema.dateModified,
+                  inLanguage: blogPostingSchema.inLanguage,
+                  mainEntityOfPage: blogPostingSchema.mainEntityOfPage,
+                  image: blogPostingSchema.image,
+                  author: blogPostingSchema.author,
+                  publisher: blogPostingSchema.publisher,
+                  keywords: blogPostingSchema.keywords
+                },
+                {
+                  '@type': 'FAQPage',
+                  '@id': `https://sheharyarsiraj.com/blog/${post.slug}/#faq`,
+                  mainEntity: post.faqs.map((faq) => ({
+                    '@type': 'Question',
+                    name: faq.question,
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: faq.answer
+                    }
+                  }))
+                }
+              ]
+            }
+          : blogPostingSchema;
+
       return {
         title: post.seoTitle,
         description: post.metaDescription,
         canonical: `https://sheharyarsiraj.com/blog/${post.slug}/`,
         image: `https://sheharyarsiraj.com${post.featuredImage}`,
-        schema: blogPostingSchema
+        schema: blogSchemaGraph
       };
     }
   }

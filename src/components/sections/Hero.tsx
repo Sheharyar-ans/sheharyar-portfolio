@@ -104,6 +104,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInquiry }) => {
             <img
               src="/assets/images/sheharyar-portrait-nobg.webp"
               alt="Sheharyar Siraj, AI Automation and WordPress Systems Architect"
+              width={290}
+              height={290}
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-auto object-contain drop-shadow-[0_18px_45px_rgba(0,0,0,0.9)]"
             />
             <div

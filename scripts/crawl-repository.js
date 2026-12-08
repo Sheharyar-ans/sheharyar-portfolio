@@ -106,7 +106,7 @@ export interface ServiceCapability {
 export const ARCHITECT_IDENTITY = {
   name: 'Sheharyar Siraj',
   title: 'Senior Web Systems Architect & Agentic AI Engineer',
-  agency: 'Ansari Web Agency',
+  agency: 'Sheharyar Siraj Systems',
   portfolioUrl: 'https://sheharyarsiraj.com',
   contact: {
     whatsapp: '+92 313 2080033',
@@ -159,8 +159,8 @@ export const CORE_CAPABILITIES: ServiceCapability[] = [
     category: 'Data & BI',
     focus: 'Interactive Power BI dashboards, automated Excel reporting models, dynamic pivot analysis, and automated SQL pipelines.',
     timeline: '1 to 3 weeks',
-    technicalDifferentiator: 'Interactive executive dashboards in Power BI and Tableau, automated Excel models with dynamic pivot analysis, normalized SQL ETL pipelines, and Python data pipelines.',
-    commonUserPhrases: ['excel', 'sheets', 'numbers', 'reporting', 'dashboard', 'power bi', 'tableau', 'pivot table', 'data analytics', 'analytics', 'bi']
+    technicalDifferentiator: 'Interactive executive dashboards in Power BI, automated Excel models with dynamic pivot analysis, normalized SQL ETL pipelines, and Python data pipelines.',
+    commonUserPhrases: ['excel', 'sheets', 'numbers', 'reporting', 'dashboard', 'power bi', 'pivot table', 'data analytics', 'analytics', 'bi']
   },
   {
     id: 'vibe-coding-rapid-mvp',

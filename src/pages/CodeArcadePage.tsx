@@ -346,6 +346,23 @@ export const CodeArcadePage: React.FC<CodeArcadePageProps> = ({ onOpenInquiry })
             </Link>
           ))}
         </div>
+
+        {/* Soft "Built By" Contextual Link Bar */}
+        <div className="mt-8 p-4 rounded-2xl bg-surface-1/80 border border-brand-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
+          <p className="text-brand-secondary">
+            Built by <Link to="/about/" className="text-white hover:text-accent font-semibold">Sheharyar Siraj</Link>, independent developer working remotely with teams needing{' '}
+            <Link to="/services/white-label-agency-automation/" className="text-accent hover:underline">white-label WordPress development</Link>,{' '}
+            <Link to="/services/workflow-automation-n8n/" className="text-accent hover:underline">n8n workflow automation</Link>, or{' '}
+            <Link to="/services/data-science-analytics/" className="text-accent hover:underline">SQL &amp; Power BI analytics</Link>.
+          </p>
+          <Link
+            to="/services/"
+            className="text-accent hover:text-white font-bold shrink-0 inline-flex items-center gap-1"
+          >
+            <span>Explore Engineering Services</span>
+            <ArrowRight size={12} />
+          </Link>
+        </div>
       </section>
 
       {/* ================= VICTORY CELEBRATION MODAL ================= */}
@@ -355,7 +372,7 @@ export const CodeArcadePage: React.FC<CodeArcadePageProps> = ({ onOpenInquiry })
             {/* Mascot Avatar */}
             <div className="w-24 h-24 aspect-square rounded-2xl bg-black border border-accent/40 p-1 mx-auto mb-4 overflow-hidden shadow-xl">
               <img
-                src="/assets/images/arcade/arcade-cyber-bot.jpg"
+                src="/assets/images/arcade/arcade-cyber-bot.webp"
                 alt="Cyber-Bot Pilot Code Arcade Security Mascot"
                 width="96"
                 height="96"

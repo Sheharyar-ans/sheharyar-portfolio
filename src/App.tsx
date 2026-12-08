@@ -7,7 +7,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { ScrollToTop } from './components/layout/ScrollToTop';
-import { CustomCursor } from './components/visuals/CustomCursor';
 import { CaseStudy } from './data/portfolioData';
 
 // Route Pages
@@ -41,10 +40,17 @@ import { BlogListingPage } from './pages/BlogListingPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { ArchitectureGuidePage } from './pages/ArchitectureGuidePage';
 import { CodeArcadePage } from './pages/CodeArcadePage';
-import { AiChatbotWidget } from './components/chat/AiChatbotWidget';
-import { VoiceAssistantModal } from './components/VoiceAssistantModal';
 import { FloatingAiDock } from './components/layout/FloatingAiDock';
 
+const CustomCursor = React.lazy(() =>
+  import('./components/visuals/CustomCursor').then((m) => ({ default: m.CustomCursor }))
+);
+const AiChatbotWidget = React.lazy(() =>
+  import('./components/chat/AiChatbotWidget').then((m) => ({ default: m.AiChatbotWidget }))
+);
+const VoiceAssistantModal = React.lazy(() =>
+  import('./components/VoiceAssistantModal').then((m) => ({ default: m.VoiceAssistantModal }))
+);
 const CaseStudyModal = React.lazy(() =>
   import('./components/modals/CaseStudyModal').then((m) => ({ default: m.CaseStudyModal }))
 );
@@ -58,6 +64,11 @@ gsap.registerPlugin(ScrollTrigger);
 export const App: React.FC = () => {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
   const [isConnectOpen, setIsConnectOpen] = useState(false);
+  const [clientMounted, setClientMounted] = useState(false);
+
+  useEffect(() => {
+    setClientMounted(true);
+  }, []);
 
   // Initialize Lenis smooth scroll and connect with GSAP
   useEffect(() => {
@@ -104,8 +115,12 @@ export const App: React.FC = () => {
       {/* Background grain texture */}
       <div className="bg-grain" aria-hidden="true" />
 
-      {/* Custom follower cursor */}
-      <CustomCursor />
+      {/* Custom follower cursor (client-only to keep SSR HTML & mobile bundle lean) */}
+      {clientMounted && (
+        <React.Suspense fallback={null}>
+          <CustomCursor />
+        </React.Suspense>
+      )}
 
       {/* Sticky navigation */}
       <Navbar onOpenInquiry={() => setIsConnectOpen(true)} />
@@ -455,31 +470,29 @@ export const App: React.FC = () => {
       {/* Site footer */}
       <Footer onOpenInquiry={() => setIsConnectOpen(true)} />
 
-      {/* Autonomous Voice AI Telephony Assistant (Zero-Cost Client Speech Pipeline) */}
-      <VoiceAssistantModal onOpenInquiry={() => setIsConnectOpen(true)} />
-
       {/* Compact Rounded Floating AI Dock (Hover to reveal Voice Bot & Chatbot) */}
       <FloatingAiDock />
 
-      {/* Floating RAG AI Chatbot Widget */}
-      <AiChatbotWidget onOpenInquiry={() => setIsConnectOpen(true)} />
+      {/* Client-deferred Voice Assistant, RAG Chatbot & Modals */}
+      {clientMounted && (
+        <React.Suspense fallback={null}>
+          <VoiceAssistantModal onOpenInquiry={() => setIsConnectOpen(true)} />
+          <AiChatbotWidget onOpenInquiry={() => setIsConnectOpen(true)} />
+          {selectedCaseStudy && (
+            <CaseStudyModal
+              caseStudy={selectedCaseStudy}
+              onClose={() => setSelectedCaseStudy(null)}
+            />
+          )}
 
-      {/* Modals (Dynamically loaded on demand) */}
-      <React.Suspense fallback={null}>
-        {selectedCaseStudy && (
-          <CaseStudyModal
-            caseStudy={selectedCaseStudy}
-            onClose={() => setSelectedCaseStudy(null)}
-          />
-        )}
-
-        {isConnectOpen && (
-          <DirectConnectModal
-            isOpen={isConnectOpen}
-            onClose={() => setIsConnectOpen(false)}
-          />
-        )}
-      </React.Suspense>
+          {isConnectOpen && (
+            <DirectConnectModal
+              isOpen={isConnectOpen}
+              onClose={() => setIsConnectOpen(false)}
+            />
+          )}
+        </React.Suspense>
+      )}
     </div>
   );
 };
