@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>The Signal — Data, AI &amp; Automation Journal</title>
+<meta name="description" content="A premium journal on data analytics, AI automation and the systems behind modern businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf7f2; --ink:#16130e; --muted:#6f6a5e; --rule:#ddd5c7;
+  --accent:#c2410c; --accent2:#b45309; --dark:#100e0b; --dark2:#1a1712;
+  --cream:#f3ead9; --gold:#c9a04a;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.rule{border:0;border-top:1px solid var(--rule)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ── Minimal header (style 2) ─────────────────────────────── */
+.topbar{border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.topbar .wrap{display:flex;justify-content:space-between;padding-top:9px;padding-bottom:9px}
+header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:34px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+nav a{position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .3s}
+nav a:hover::after{width:100%}
+.subscribe{background:var(--ink);color:var(--paper);padding:10px 22px;border-radius:999px;font-size:13px;font-weight:600;transition:.3s}
+.subscribe:hover{background:var(--accent)}
+.burger{display:none;background:none;border:0;font-size:24px;cursor:pointer}
+
+/* ── Editorial masthead hero (style 1) ────────────────────── */
+.masthead{text-align:center;padding:72px 0 40px}
+.masthead .kicker{display:block;margin-bottom:18px}
+.masthead h1{font-family:var(--serif);font-weight:900;font-size:clamp(52px,9vw,118px);line-height:.95;letter-spacing:-.03em}
+.masthead h1 em{font-weight:300;font-style:italic;color:var(--accent)}
+.masthead p{max-width:560px;margin:22px auto 0;color:var(--muted);font-size:17px}
+.masthead-meta{display:flex;justify-content:center;gap:14px;align-items:center;margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.masthead-meta i{width:36px;height:1px;background:var(--rule);display:block}
+
+/* ── Featured story (editorial split) ─────────────────────── */
+.featured{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding:44px 0 64px}
+.featured .img{overflow:hidden;border-radius:4px}
+.featured .img img{width:100%;height:520px;object-fit:cover;transition:transform .8s ease}
+.featured:hover .img img{transform:scale(1.04)}
+.featured h2{font-family:var(--serif);font-size:clamp(34px,4.2vw,54px);font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:16px 0 18px}
+.featured h2 a:hover{color:var(--accent)}
+.featured .dek{color:var(--muted);font-size:18px;line-height:1.65}
+.byline{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:13px}
+.byline img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.byline b{display:block;font-size:14px}
+.byline span{color:var(--muted)}
+.readlink{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid var(--accent);padding-bottom:4px;transition:.3s}
+.readlink:hover{gap:14px;color:var(--accent)}
+
+/* ── Ticker strip ─────────────────────────────────────────── */
+.ticker{background:var(--ink);color:var(--cream);overflow:hidden;padding:13px 0}
+.ticker-track{display:flex;gap:56px;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;animation:tick 30s linear infinite;width:max-content}
+.ticker-track b{color:var(--gold);font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ── Magazine grid (style 4) ──────────────────────────────── */
+.section{padding:76px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:42px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:900;letter-spacing:-.02em}
+.sec-head a{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sec-head a:hover{color:var(--accent)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:38px}
+.filters button{font-family:var(--sans);font-size:13px;font-weight:600;padding:8px 18px;border:1px solid var(--rule);border-radius:999px;background:transparent;cursor:pointer;transition:.25s}
+.filters button:hover,.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 36px}
+.card .img{overflow:hidden;border-radius:4px;margin-bottom:20px}
+.card .img img{width:100%;height:230px;object-fit:cover;transition:transform .7s ease}
+.card:hover .img img{transform:scale(1.06)}
+.card .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.card .meta b{color:var(--accent);font-weight:500}
+.card h3{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin-bottom:10px}
+.card h3 a{background-image:linear-gradient(var(--accent),var(--accent));background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .4s}
+.card:hover h3 a{background-size:100% 2px}
+.card p{color:var(--muted);font-size:15px;line-height:1.65}
+.card .foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.card .foot b{color:var(--ink);font-weight:600}
+
+/* ── Dark premium section (style 3) ───────────────────────── */
+.dark{background:var(--dark);color:#ece5d8;padding:88px 0;position:relative;overflow:hidden}
+.dark::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 85% -10%,rgba(194,65,12,.28),transparent 60%),radial-gradient(600px 340px at 0% 110%,rgba(201,160,74,.16),transparent 60%)}
+.dark .wrap{position:relative}
+.dark .sec-head{border-color:#ece5d8}
+.dark .sec-head a{color:#9a927f}
+.dark .kicker{color:var(--gold)}
+.picks{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
+.pick{display:flex;gap:26px;padding:30px 0;border-bottom:1px solid #2c271e;align-items:flex-start;transition:.3s}
+.pick:hover{padding-left:10px}
+.pick .num{font-family:var(--serif);font-size:52px;font-weight:300;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.pick h3{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.25;margin:6px 0 8px}
+.pick h3 a:hover{color:var(--gold)}
+.pick p{color:#9a927f;font-size:14.5px}
+.pick .meta{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a927f}
+.pick .meta b{color:var(--gold);font-weight:500}
+
+/* ── Quote band (editorial) ───────────────────────────────── */
+.quote{padding:96px 0;text-align:center}
+.quote blockquote{font-family:var(--serif);font-size:clamp(28px,4.4vw,48px);font-weight:300;font-style:italic;line-height:1.3;max-width:900px;margin:0 auto;letter-spacing:-.01em}
+.quote blockquote b{font-weight:900;font-style:normal;color:var(--accent)}
+.quote cite{display:block;margin-top:28px;font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* ── Newsletter (minimal) ─────────────────────────────────── */
+.news{background:var(--cream);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:80px 0;text-align:center}
+.news h2{font-family:var(--serif);font-size:clamp(32px,4.5vw,52px);font-weight:900;letter-spacing:-.02em;margin:14px 0 14px}
+.news p{color:var(--muted);max-width:520px;margin:0 auto 34px;font-size:16.5px}
+.news form{display:flex;max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:5px;box-shadow:0 18px 40px -22px rgba(22,19,14,.35)}
+.news input{flex:1;border:0;outline:0;background:transparent;padding:0 22px;font-family:var(--sans);font-size:15px;min-width:0}
+.news button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-family:var(--sans);font-weight:700;font-size:14px;cursor:pointer;transition:.3s}
+.news button:hover{background:var(--ink)}
+.news small{display:block;margin-top:18px;color:var(--muted);font-size:12.5px}
+
+/* ── Footer ───────────────────────────────────────────────── */
+footer{background:var(--dark);color:#9a927f;padding:72px 0 0}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:56px}
+footer .logo{color:#ece5d8;font-size:34px}
+footer .about{margin-top:16px;font-size:14.5px;max-width:340px;line-height:1.7}
+footer h4{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:500}
+footer li{list-style:none;margin-bottom:12px;font-size:14.5px}
+footer li a:hover{color:#ece5d8}
+.foot-bottom{border-top:1px solid #2c271e;padding:24px 0;display:flex;justify-content:space-between;font-size:12.5px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase}
+
+@media(max-width:960px){
+  .featured{grid-template-columns:1fr;gap:34px}
+  .featured .img img{height:360px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .picks{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  nav{display:none}
+  .burger{display:block}
+  nav.open{display:flex;position:absolute;top:64px;left:0;right:0;background:var(--paper);flex-direction:column;padding:22px 28px;gap:18px;border-bottom:1px solid var(--rule)}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .topbar .right{display:none}
+  .subscribe{display:none}
+  .masthead{padding:48px 0 28px}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;gap:8px}
+  .news form{flex-direction:column;border-radius:20px;gap:6px}
+  .news input{padding:14px 18px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>Sunday Edition · Vol. 01</span>
+  <span class="right">Data · AI · Automation · Systems</span>
+  <span>Karachi → The World</span>
+</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="index.html">The Signal<span>.</span></a>
+  <nav id="nav">
+    <a href="#latest">Latest</a><a href="#picks">Editor's Picks</a>
+    <a href="#topics">Topics</a><a href="#newsletter">Newsletter</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:16px">
+    <a class="subscribe" href="#newsletter">Subscribe</a>
+    <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu">☰</button>
+  </div>
+</div></header>
+
+<!-- Editorial masthead -->
+<section class="masthead wrap reveal">
+  <span class="kicker">A journal for builders who read the numbers</span>
+  <h1>Ideas, <em>measured.</em></h1>
+  <p>Deep dives on data analytics, AI automation and the quiet systems that make businesses run faster — written from the field, not the textbook.</p>
+  <div class="masthead-meta"><i></i><span>New essays every week</span><i></i></div>
+</section>
+
+<!-- Featured story -->
+<section class="wrap featured reveal">
+  <a class="img" href="post.html"><img src="https://picsum.photos/seed/signal-hero/1200/900" alt="Featured story"></a>
+  <div>
+    <span class="kicker">Featured · AI Automation</span>
+    <h2><a href="post.html">The 2 A.M. Phone Call Your Business Is Missing</a></h2>
+    <p class="dek">Every missed call after hours is a customer quietly choosing your competitor. Inside the voice-agent systems that now answer, qualify and book — while the owner sleeps.</p>
+    <div class="byline">
+      <img src="https://picsum.photos/seed/author-ss/100/100" alt="Sheharyar Siraj">
+      <div><b>Sheharyar Siraj</b><span>AI Automation Architect · 8 min read</span></div>
+    </div>
+    <a class="readlink" href="post.html">Read the story →</a>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker"><div class="ticker-track" id="ticker">
+  <span><b>◆</b> Power BI</span><span><b>◆</b> AI Voice Agents</span><span><b>◆</b> n8n Workflows</span>
+  <span><b>◆</b> WooCommerce</span><span><b>◆</b> SQL</span><span><b>◆</b> Excel Dashboards</span>
+  <span><b>◆</b> RAG Systems</span><span><b>◆</b> WordPress Engineering</span>
+</div></div>
+
+<!-- Magazine grid -->
+<section class="section wrap" id="latest">
+  <div class="sec-head reveal"><h2>Latest Stories</h2><a href="#latest">View archive →</a></div>
+  <div class="filters" id="topics">
+    <button class="on">All</button><button>Data Analytics</button><button>AI Automation</button>
+    <button>WordPress</button><button>Business</button>
+  </div>
+  <div class="grid">
+    <article class="card reveal">
+      <a class="img" href="post.html"><img src="https://picsum.photos/seed/signal-1/800/560" alt=""></a>
+      <div class="meta"><b>Data Analytics</b><span>6 min</span></div>
+      <h3><a href="post.html">Your Dashboard Is Lying to You (Politely)</a></h3>
+      <p>Vanity metrics feel good and decide nothing. The five numbers that actually predict revenue — and how to surface them in Power BI.</p>
+      <div class="foot"><b>Sheharyar Siraj</b><span>Dec 18, 2026</span></div>
+    </article>
+    <article class="card reveal">
+      <a class="img" href="post.html"><img src="https://picsum.photos/seed/signal-2/800/560" alt=""></a>
+      <div class="meta"><b>AI Automation</b><span>9 min</span></div>
+      <h3><a href="post.html">I Automated a Clinic's Front Desk. Here's the Math.</a></h3>
+      <p>Bookings up, no-shows down, one very relieved receptionist. A transparent breakdown of cost, setup and the first 30 days.</p>
+      <div class="foot"><b>Sheharyar Siraj</b><span>Dec 15, 2026</span></div>
+    </article>
+    <article class="card reveal">
+      <a class="img" href="post.html"><img src="https://picsum.photos/seed/signal-3/800/560" alt=""></a>
+      <div class="meta"><b>WordPress</b><span>7 min</span></div>
+      <h3><a href="post.html">Sub-500ms: Engineering a WooCommerce Store That Feels Instant</a></h3>
+      <p>Caching layers, HPOS, image discipline and the unglamorous tweaks that turn a sluggish store into a conversion machine.</p>
+      <div class="foot"><b>Sheharyar Siraj</b><span>Dec 11, 2026</span></div>
+    </article>
+    <article class="card reveal">
+      <a class="img" href="post.html"><img src="https://picsum.photos/seed/signal-4/800/560" alt=""></a>
+      <div class="meta"><b>Data Analytics</b><span>5 min</span></div>
+      <h3><a href="post.html">Excel Is Still the Most Honest BI Tool You Own</a></h3>
+      <p>Before the warehouse, before the lakehouse — a clean workbook with Power Query beats a dashboard nobody trusts.</p>
+      <div class="foot"><b>Sheharyar Siraj</b><span>Dec 8, 2026</span></div>
+    </article>
+    <article class="card reveal">
+      <a class="img" href="post.html"><img src="https://picsum.photos/seed/signal-5/800/560" alt=""></a>
+      <div class="meta"><b>AI Automation</b><span>11 min</span></div>
+      <h3><a href="post.html">RAG Without the Regret: Grounding AI in Your Own Documents</a></h3>
+      <p>Chunking, embeddings and evaluation — the practical path from a hallucinating demo to a support agent you'd put your name on.</p>
+      <div class="foot"><b>Sheharyar Siraj</b><span>Dec 4, 2026</span></div>
+    </article>
+    <article class="card reveal">
+      <a class="img" href="post.html"><img src="https://picsum.photos/seed/signal-6/800/560" alt=""></a>
+      <div class="meta"><b>Business</b><span>6 min</span></div>
+      <h3><a href="post.html">White-Label, Done Right: The Agency Playbook Nobody Publishes</a></h3>
+      <p>NDAs, unbranded staging and margins that survive contact with reality. How agencies scale delivery without hiring.</p>
+      <div class="foot"><b>Sheharyar Siraj</b><span>Nov 30, 2026</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- Dark premium picks -->
+<section class="dark" id="picks"><div class="wrap">
+  <span class="kicker">Most read this month</span>
+  <div class="sec-head reveal" style="margin-top:14px"><h2>Editor's Picks</h2><a href="#picks">All picks →</a></div>
+  <div class="picks">
+    <article class="pick reveal"><div class="num">01</div><div>
+      <div class="meta"><b>AI Voice</b> · 8 min read</div>
+      <h3><a href="post.html">The 2 A.M. Phone Call Your Business Is Missing</a></h3>
+      <p>Voice agents that answer, qualify and book while you sleep.</p></div></article>
+    <article class="pick reveal"><div class="num">02</div><div>
+      <div class="meta"><b>Analytics</b> · 6 min read</div>
+      <h3><a href="post.html">Your Dashboard Is Lying to You (Politely)</a></h3>
+      <p>The five numbers that actually predict revenue.</p></div></article>
+    <article class="pick reveal"><div class="num">03</div><div>
+      <div class="meta"><b>Engineering</b> · 12 min read</div>
+      <h3><a href="post.html">SIP Trunks &amp; Sub-500ms Voice: A Field Guide</a></h3>
+      <p>Latency budgets for AI telephony that feels human.</p></div></article>
+    <article class="pick reveal"><div class="num">04</div><div>
+      <div class="meta"><b>Automation</b> · 7 min read</div>
+      <h3><a href="post.html">n8n Workflows That Pay for Themselves</a></h3>
+      <p>Lead routing, follow-ups and reporting on autopilot.</p></div></article>
+  </div>
+</div></section>
+
+<!-- Editorial quote -->
+<section class="quote wrap reveal">
+  <blockquote>“What gets <b>measured</b> gets managed — what gets automated gets <b>scaled.</b>”</blockquote>
+  <cite>The Signal · Editorial Creed</cite>
+</section>
+
+<!-- Newsletter -->
+<section class="news" id="newsletter"><div class="wrap reveal">
+  <span class="kicker">The Sunday Signal</span>
+  <h2>One email. Zero noise.</h2>
+  <p>Every Sunday: one deep dive, three tools worth your time, and one number that changed how I build. Read by operators, analysts and agency owners.</p>
+  <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;padding:14px;font-weight:600&quot;>✓ You are on the list. See you Sunday.</p>'">
+    <input type="email" required placeholder="you@company.com" aria-label="Email address">
+    <button type="submit">Join free</button>
+  </form>
+  <small>No spam, no selling your data. Unsubscribe in one click.</small>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="index.html">The Signal<span style="color:var(--accent)">.</span></a>
+      <p class="about">A premium journal on data, AI and automation — written by Sheharyar Siraj, AI Automation Architect &amp; WordPress Systems Engineer, Karachi.</p>
+    </div>
+    <div><h4>Read</h4><ul>
+      <li><a href="#latest">Latest stories</a></li><li><a href="#picks">Editor's picks</a></li>
+      <li><a href="#newsletter">Newsletter</a></li><li><a href="post.html">Featured essay</a></li></ul></div>
+    <div><h4>Topics</h4><ul>
+      <li><a href="#topics">Data Analytics</a></li><li><a href="#topics">AI Automation</a></li>
+      <li><a href="#topics">WordPress</a></li><li><a href="#topics">Business</a></li></ul></div>
+    <div><h4>Connect</h4><ul>
+      <li><a href="https://sheharyarsiraj.com/">sheharyarsiraj.com</a></li>
+      <li><a href="#newsletter">Subscribe</a></li><li><a href="#latest">Archive</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 The Signal</span><span>Design demo · Not indexed</span></div>
+</div></footer>
+
+<script>
+// duplicate ticker for seamless loop
+const t=document.getElementById('ticker');t.innerHTML+=t.innerHTML;
+// filter pills (visual)
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+}));
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
