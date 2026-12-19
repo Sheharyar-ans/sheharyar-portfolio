@@ -18,7 +18,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden;-webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
@@ -40,7 +40,7 @@ nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;bac
 nav a:hover::after{width:100%}
 .subscribe{background:var(--ink);color:var(--paper);padding:10px 22px;border-radius:999px;font-size:13px;font-weight:600;transition:.3s}
 .subscribe:hover{background:var(--accent)}
-.burger{display:none;background:none;border:0;font-size:24px;cursor:pointer}
+.burger{display:none;background:none;border:0;font-size:24px;cursor:pointer;min-width:44px;min-height:44px;padding:8px}
 
 /* ── Editorial masthead hero (style 1) ────────────────────── */
 .masthead{text-align:center;padding:72px 0 40px}
@@ -145,17 +145,61 @@ footer li a:hover{color:#ece5d8}
   .foot-grid{grid-template-columns:1fr 1fr}
   nav{display:none}
   .burger{display:block}
-  nav.open{display:flex;position:absolute;top:64px;left:0;right:0;background:var(--paper);flex-direction:column;padding:22px 28px;gap:18px;border-bottom:1px solid var(--rule)}
+  nav.open{display:flex;position:absolute;top:64px;left:0;right:0;background:var(--paper);flex-direction:column;padding:10px 28px 18px;gap:0;border-bottom:1px solid var(--rule);box-shadow:0 24px 32px -24px rgba(22,19,14,.35)}
+  nav.open a{padding:14px 0;border-bottom:1px solid var(--rule)}
+  nav.open a:last-child{border-bottom:0}
+  .section{padding-top:60px;padding-bottom:60px}.dark{padding:68px 0}.quote{padding-top:72px;padding-bottom:72px}.news{padding:64px 0}
 }
 @media(max-width:600px){
-  .grid{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+  .grid{grid-template-columns:1fr;gap:38px}
   .topbar .right{display:none}
+  .topbar{font-size:10px;letter-spacing:.1em}
+  .topbar .wrap{gap:12px}
   .subscribe{display:none}
-  .masthead{padding:48px 0 28px}
-  .foot-grid{grid-template-columns:1fr}
-  .foot-bottom{flex-direction:column;gap:8px}
+  .logo{font-size:23px}
+  .masthead{padding:44px 20px 24px}
+  .masthead h1{font-size:clamp(44px,13.5vw,60px)}
+  .masthead p{font-size:16px}
+  .masthead-meta{gap:10px;font-size:10px;letter-spacing:.12em}
+  .masthead-meta i{width:22px}
+  .featured{padding:32px 20px 48px;gap:26px}
+  .featured .img img{height:240px}
+  .featured h2{font-size:32px}
+  .featured .dek{font-size:16.5px}
+  .readlink{padding:10px 0 6px}
+  .section{padding:52px 20px}
+  .sec-head{margin-bottom:30px;gap:16px}
+  .sec-head h2{font-size:30px}
+  .sec-head a{padding:10px 0;white-space:nowrap}
+  .filters{gap:8px;margin-bottom:30px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{padding:11px 18px;min-height:44px;white-space:nowrap;flex-shrink:0}
+  .card .img img{height:200px}
+  .card h3{font-size:23px}
+  .dark{padding:56px 0}
+  .pick{gap:18px;padding:24px 0}
+  .pick:hover{padding-left:0}
+  .pick .num{font-size:38px}
+  .pick h3{font-size:22px}
+  .quote{padding:60px 20px}
+  .quote blockquote{font-size:27px}
+  .news{padding:56px 0}
+  .news p{font-size:15.5px}
   .news form{flex-direction:column;border-radius:20px;gap:6px}
-  .news input{padding:14px 18px;text-align:center}
+  .news input{padding:14px 18px;text-align:center;font-size:16px;min-height:48px}
+  .news button{padding:15px 30px;min-height:48px}
+  footer{padding:56px 0 0}
+  .foot-grid{grid-template-columns:1fr;gap:36px;padding-bottom:44px}
+  footer li{margin-bottom:4px}
+  footer li a{display:inline-block;padding:8px 0}
+  .foot-bottom{flex-direction:column;gap:8px}
+}
+@media(max-width:380px){
+  .topbar .wrap span:last-child{display:none}
+  .masthead-meta i{display:none}
+  .pick .num{font-size:32px}
+  .pick{gap:14px}
 }
 </style>
 </head>
