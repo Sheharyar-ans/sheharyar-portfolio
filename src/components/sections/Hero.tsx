@@ -97,9 +97,9 @@ export const Hero: React.FC<HeroProps> = () => {
             DATA ANALYST &amp; AI AUTOMATION DEVELOPER
           </span>
 
-          <h1 className="font-heading font-black tracking-tight leading-[1.02] text-3xl sm:text-5xl bg-gradient-to-b from-[#646973] via-[#d7e2ea] to-accent bg-clip-text text-transparent mb-4">
-            Dashboards, AI agents and WordPress sites that do the work for you.
-          </h1>
+          <p className="font-heading font-black uppercase tracking-tight leading-[0.96] text-[10.5vw] sm:text-5xl bg-gradient-to-b from-[#646973] via-[#d7e2ea] to-accent bg-clip-text text-transparent mb-4">
+            Hi, I&apos;m Sheharyar
+          </p>
 
           {/* Centered Portrait on Mobile */}
           <div className="relative w-[240px] sm:w-[290px] mx-auto mb-4">
@@ -151,7 +151,7 @@ export const Hero: React.FC<HeroProps> = () => {
               01 / WHAT I BUILD
             </span>
             <h2 className="font-heading text-xl font-black text-white leading-tight mb-3">
-              THREE SERVICES BUILT FOR REAL WORK.
+              Dashboards, AI agents and WordPress sites that do the work for you.
             </h2>
             <div className="divide-y divide-white/[0.08] border-t border-white/[0.08]">
               <Link to="/services/data-analytics-power-bi/" className="py-2.5 flex items-baseline gap-3 group">
@@ -249,18 +249,15 @@ export const Hero: React.FC<HeroProps> = () => {
             style={{ opacity: beat1Opacity, y: beat1Y, pointerEvents: beat1Events as any }}
             className="relative z-10 w-full max-w-[1440px] mx-auto px-10 flex-1 flex flex-col justify-between will-change-[transform,opacity]"
           >
-            <div className="overflow-hidden pt-4 text-center max-w-5xl mx-auto">
-              <div className="font-mono text-[11px] tracking-[0.22em] text-accent uppercase mb-3">
-                DATA ANALYST &amp; AI AUTOMATION DEVELOPER
-              </div>
-              <motion.h1
+            <div className="overflow-hidden pt-6 text-center">
+              <motion.p
                 initial={{ opacity: 0, y: 34 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="font-heading font-black tracking-tight leading-[0.98] select-none text-[clamp(2.5rem,4.6vw,4.35rem)] bg-gradient-to-b from-[#646973] via-[#d7e2ea] to-accent bg-clip-text text-transparent"
+                className="font-heading font-black uppercase tracking-tight leading-[0.95] whitespace-nowrap select-none text-[7.4vw] xl:text-[7.2vw] bg-gradient-to-b from-[#646973] via-[#d7e2ea] to-accent bg-clip-text text-transparent"
               >
-                Dashboards, AI agents and WordPress sites that do the work for you.
-              </motion.h1>
+                Hi, I&apos;m Sheharyar
+              </motion.p>
             </div>
 
             <div className="flex justify-between items-end gap-4 relative z-40 pb-14">
@@ -330,9 +327,9 @@ export const Hero: React.FC<HeroProps> = () => {
                 <span className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase block mb-2">
                   01 / WHAT I BUILD
                 </span>
-                <h2 className="font-heading text-[clamp(1.75rem,3.6vh,2.75rem)] font-black text-white tracking-tight leading-[1.04] mb-3">
-                  DASHBOARDS, AI AGENTS &amp; <span className="text-accent">WORDPRESS SITES.</span>
-                </h2>
+                <h1 className="font-heading text-[clamp(1.65rem,3.3vh,2.55rem)] font-black text-white tracking-tight leading-[1.06] mb-3">
+                  Dashboards, AI agents and WordPress sites <span className="text-accent">that do the work for you.</span>
+                </h1>
                 <p className="text-[clamp(0.76rem,1.45vh,0.92rem)] text-brand-secondary leading-relaxed mb-4 max-w-xl">
                   Plain, dependable builds covering Power BI reporting, n8n and voice automation,
                   and fast WordPress and WooCommerce sites.
