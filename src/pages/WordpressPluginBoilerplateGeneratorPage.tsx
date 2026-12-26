@@ -1,3 +1,4 @@
+import { FreeDemoCta } from '../components/sections/FreeDemoCta';
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -1909,6 +1910,15 @@ composer run phpcs
           </div>
         </div>
       </section>
+      <div className="max-w-5xl mx-auto px-4 sm:px-8">
+        <div className="mt-10 p-4 rounded-2xl bg-surface-1 border border-brand-border/60 text-sm text-brand-secondary flex flex-wrap items-center justify-between gap-3">
+          <span>Want this built or set up for your business?</span>
+          <Link to="/services/custom-wordpress-development/" className="text-accent font-mono text-xs font-bold hover:underline">
+            See custom WordPress developer service
+          </Link>
+        </div>
+        <FreeDemoCta />
+      </div>
     </div>
   );
 };

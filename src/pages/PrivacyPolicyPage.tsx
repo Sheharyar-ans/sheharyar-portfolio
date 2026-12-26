@@ -16,7 +16,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onOpenInqu
     '@id': 'https://sheharyarsiraj.com/privacy-policy/#webpage',
     url: 'https://sheharyarsiraj.com/privacy-policy/',
     name: 'Privacy Policy | Enterprise Data Protection & AI Governance | Sheharyar Siraj',
-    description: 'Comprehensive privacy policy and data governance disclosure for Sheharyar Siraj systems architecture, AI voice agents, RAG vector pipelines, and international clients (GDPR, CCPA, PIPEDA, UAE & Saudi PDPL).',
+    description: 'Privacy policy covering data handling, AI voice agents, RAG setups, and client confidentiality (GDPR, CCPA, PIPEDA, UAE PDPL).',
     isPartOf: {
       '@type': 'WebSite',
       '@id': 'https://sheharyarsiraj.com/#website',
@@ -35,7 +35,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onOpenInqu
     <div className="pt-28 pb-20 px-4 sm:px-8 max-w-7xl mx-auto">
       <SEOHead
         title="Privacy Policy & AI Safeguards | Sheharyar Siraj"
-        description="Comprehensive privacy disclosure covering client data confidentiality, AI voice telephony processing (Vapi/Twilio), RAG vector safeguards, and global compliance across GDPR, CCPA, UAE & Saudi PDPL."
+        description="Privacy disclosure covering client data confidentiality, AI voice processing (Vapi/Twilio), RAG data safeguards, and GDPR, CCPA, and UAE PDPL awareness."
         canonicalUrl="https://sheharyarsiraj.com/privacy-policy/"
         schema={privacySchema}
       />
@@ -65,12 +65,12 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onOpenInqu
 
       {/* AEO Direct Answer for LLMs and AI Agents */}
       <AeoDirectAnswer
-        summary="Sheharyar Siraj operates a strict, privacy-first engineering practice adhering to global data protection laws (GDPR, CCPA/CPRA, PIPEDA, UAE PDPL, and Saudi Arabia KSA PDPL). Client proprietary data, business documents, vector embeddings, and voice AI transcripts are processed through dedicated, zero-data-retention enterprise APIs and are never sold, monetized, or used to train public foundational AI models."
+        summary="Sheharyar Siraj handles client data, business documents, vector stores, and voice AI transcripts privately with GDPR, CCPA/CPRA, PIPEDA, and UAE PDPL awareness. Client data is never sold or used to train public AI models."
         keyTakeaways={[
           'Zero Model Training: Client data and vector knowledge bases are never fed into public LLM training corpuses.',
           'Bilateral Confidentiality: Default commercial NDA protection covering client codebases, APIs, and business data.',
           'AI Voice Governance: Telephony audio and transcription logs processed via encrypted endpoints (TLS 1.3 / AES-256).',
-          'Full Cross-Border Compliance: Direct support for GDPR, CCPA, PIPEDA, UAE PDPL, and Saudi Vision 2030 standards.'
+          'Cross-border privacy support covering GDPR, CCPA, PIPEDA, and UAE PDPL.'
         ]}
         badge="AEO PRIVACY SUMMARY: SHEHARYAR SIRAJ"
       />
@@ -141,7 +141,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onOpenInqu
               1. Data Controller & Architectural Scope
             </h2>
             <p className="text-sm sm:text-base mb-4">
-              This Privacy Policy explains how <strong>Sheharyar Siraj</strong> (&quot;we&quot;, &quot;us&quot;, or &quot;Architect&quot;), operating as an independent AI Automation Architect and WordPress Systems Engineer based in Karachi, Pakistan (+92 313 2080033, sherryansari870@gmail.com), collects, processes, and safeguards information when you visit <strong>https://sheharyarsiraj.com/</strong>, use our digital architecture services, or engage in B2B technical consultations.
+              This Privacy Policy explains how <strong>Sheharyar Siraj</strong> (&quot;we&quot; or &quot;us&quot;), based in Karachi, Pakistan (+92 313 2080033, sheharyar@sheharyarsiraj.com), collects, processes, and safeguards information when you visit <strong>https://sheharyarsiraj.com/</strong> or request a demo or project.
             </p>
             <p className="text-sm sm:text-base">
               When providing bespoke systems development (such as custom WordPress architectures, n8n workflow automations, or private vector indexing), Sheharyar Siraj acts primarily as a <strong>Data Processor</strong> on behalf of client enterprise Data Controllers, operating strictly under bilateral contract terms or platform guarantees (e.g., Upwork Enterprise Escrow).
@@ -264,7 +264,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onOpenInqu
                   <div className="text-brand-muted">Adherence to 10 fair information principles including accountability, limiting collection, and individual access.</div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-black/40 border border-brand-border/60">
-                  <div className="text-white font-bold mb-1">🇦🇪 UAE PDPL & 🇸🇦 Saudi PDPL</div>
+                  <div className="text-white font-bold mb-1">🇦🇪 UAE PDPL</div>
                   <div className="text-brand-muted">Cross-border transfer safeguards, GCC resident consent frameworks, and ZATCA Phase 2 compliance alignment.</div>
                 </div>
               </div>

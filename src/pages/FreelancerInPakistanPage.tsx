@@ -24,6 +24,7 @@ import {
   Check,
   Server
 } from 'lucide-react';
+import { FreeDemoCta } from '../components/sections/FreeDemoCta';
 import { SEOHead } from '../components/seo/SEOHead';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { AeoDirectAnswer } from '../components/seo/AeoDirectAnswer';
@@ -46,7 +47,7 @@ export const FreelancerInPakistanPage: React.FC<FreelancerInPakistanPageProps> =
     },
     {
       question: 'What is your communication cadence and timezone overlap with clients in the US, UK, and Middle East?',
-      answer: 'Based in Karachi, Pakistan (PKT / UTC+5), I provide strategic synchronous working overlap across global timezones. For UK and European clients, I offer 5 to 6 hours of real-time overlap every afternoon. For UAE and Saudi Arabia clients, our timezones are within 1 to 2 hours of each other, providing full business-day collaboration. For North American clients (EST/PST), I conduct dedicated morning alignment calls and deliver overnight code turnarounds, guaranteeing responses within 2 hours during active sprints.'
+      answer: 'Based in Karachi, Pakistan (PKT / UTC+5), I provide clear daily overlap across global timezones. For UK and European clients, I offer 4 to 5 hours of live overlap every afternoon. For Dubai, UAE clients, our timezones are just 1 hour apart, giving full business-day collaboration. For North American clients (EST/CST), I schedule morning calls and deliver overnight progress.'
     },
     {
       question: 'How are international contracts, milestone deliverables, and payments structured?',
@@ -117,10 +118,10 @@ export const FreelancerInPakistanPage: React.FC<FreelancerInPakistanPageProps> =
       description: 'Provided senior backend engineering for London digital agencies, delivering custom plugins, speed remediation, and enterprise headless setups.'
     },
     {
-      region: 'United Arab Emirates & Saudi Arabia',
-      flag: '🇦🇪 🇸🇦',
-      focus: 'Enterprise Portals & Bilingual Workflows',
-      description: 'Built Arabic/English corporate portals, real estate lead distribution engines, and automated billing workflows compliant with regional standards.'
+      region: 'Dubai, United Arab Emirates',
+      flag: '🇦🇪',
+      focus: 'WordPress, WhatsApp AI & Workflow Automation',
+      description: 'WordPress websites, WhatsApp AI chatbots, real estate lead routing, and Power BI dashboards for Dubai businesses. Open to relocation to Dubai, UAE.'
     },
     {
       region: 'Germany & Netherlands',
@@ -198,11 +199,11 @@ export const FreelancerInPakistanPage: React.FC<FreelancerInPakistanPageProps> =
         </div>
 
         <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
-          Freelancer in Pakistan: Senior WordPress Developer & Agentic AI Automation Engineer
+          Freelancer in Pakistan: Data Analyst, AI Automation &amp; WordPress Developer
         </h1>
 
         <p className="text-brand-secondary text-base sm:text-xl max-w-4xl leading-relaxed font-body mb-8">
-          Operating from Karachi, Pakistan, I engineer custom enterprise WordPress solutions, high-converting WooCommerce stores, Elementor Pro builds, n8n/Make backend automations, and sub-300ms AI voice agents for businesses across North America, Europe, the UAE, and Saudi Arabia. Over 5 years of verified remote experience, 1,200+ delivered projects, and open to full-time remote or relocation to UAE / KSA.
+          Based in Karachi, Pakistan, I deliver Power BI dashboards, SQL and Excel reporting, Python data science, n8n workflows, AI receptionists, and WordPress and WooCommerce builds for clients in the US, UK, Dubai, Canada, Australia, and Europe. 5+ years experience, 1,200+ WordPress projects, and 20 n8n automation projects. Open to remote work worldwide and relocation to Dubai, UAE.
         </p>
 
         {/* Action CTAs */}
@@ -535,43 +536,7 @@ export const FreelancerInPakistanPage: React.FC<FreelancerInPakistanPageProps> =
         </div>
       </section>
 
-      {/* Bottom CTA Banner */}
-      <section className="mt-20 p-8 sm:p-12 rounded-3xl bg-surface-1 border border-brand-border/80 text-center relative overflow-hidden">
-        <div className="max-w-2xl mx-auto space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent font-mono text-xs font-bold uppercase">
-            <span>DIRECT AVAILABILITY FOR Q1 2026</span>
-          </div>
-
-          <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Let Us Engineer Your Next High-Performance System
-          </h2>
-
-          <p className="text-brand-secondary text-sm sm:text-base font-body leading-relaxed">
-            Whether you need a custom WordPress platform, an autonomous conversational voice agent, or an ongoing white-label engineering partnership, I provide reliable, world-class execution from Karachi, Pakistan to your doorstep.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <button
-              type="button"
-              onClick={onOpenInquiry}
-              className="px-6 py-3.5 rounded-xl text-sm font-mono font-bold bg-accent text-black hover:bg-white transition-all inline-flex items-center gap-2 shadow-[0_0_20px_rgba(250,204,21,0.3)] cursor-pointer"
-            >
-              <span>GET A SCOPED PROPOSAL</span>
-              <ArrowUpRight size={16} />
-            </button>
-
-            <a
-              href="https://wa.me/923132080033?text=Hi%20Sheharyar,%20I'm%20reaching%20out%20via%20your%20Freelancer%20in%20Pakistan%20page%20to%20discuss%20a%20project."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-xl text-sm font-mono font-semibold bg-surface-2 text-white hover:text-emerald-400 border border-brand-border/70 hover:border-emerald-500/40 transition-all inline-flex items-center gap-2"
-            >
-              <MessageSquare size={16} className="text-emerald-400" />
-              <span>WHATSAPP DIRECT</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <FreeDemoCta />
     </div>
   );
 };

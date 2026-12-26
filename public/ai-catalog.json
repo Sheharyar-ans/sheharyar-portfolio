@@ -111,10 +111,10 @@
       ]
     },
     {
-      "identifier": "urn:air:sheharyarsiraj.com:service:data-science-analytics",
+      "identifier": "urn:air:sheharyarsiraj.com:service:data-analytics-power-bi",
       "displayName": "Data Science, Analytics & Predictive AI Models",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
-      "url": "https://sheharyarsiraj.com/services/data-science-analytics/",
+      "url": "https://sheharyarsiraj.com/services/data-analytics-power-bi/",
       "capabilities": [
         "predictive-modeling",
         "customer-churn-analysis",
@@ -170,7 +170,7 @@
       "url": "https://sheharyarsiraj.com/privacy-policy/",
       "capabilities": [
         "zero-public-llm-training",
-        "gdpr-ccpa-pipeda-uae-saudi-compliance",
+        "gdpr-ccpa-pipeda-uae-pdpl-compliance",
         "full-client-ip-ownership",
         "bilateral-non-disclosure-nda",
         "30-day-production-warranty"

@@ -1,3 +1,4 @@
+import { FreeDemoCta } from '../components/sections/FreeDemoCta';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -820,6 +821,15 @@ Value: {{ $json.error ? $json.error.message : "NO_ERROR" }}
             <ArrowUpRight size={16} />
           </Link>
         </div>
+      </div>
+      <div className="max-w-5xl mx-auto px-4 sm:px-8">
+        <div className="mt-10 p-4 rounded-2xl bg-surface-1 border border-brand-border/60 text-sm text-brand-secondary flex flex-wrap items-center justify-between gap-3">
+          <span>Want this built or set up for your business?</span>
+          <Link to="/services/workflow-automation-n8n/" className="text-accent font-mono text-xs font-bold hover:underline">
+            See n8n automation expert service
+          </Link>
+        </div>
+        <FreeDemoCta />
       </div>
     </div>
   );

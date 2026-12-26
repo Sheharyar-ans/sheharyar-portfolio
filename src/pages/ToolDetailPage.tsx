@@ -1,3 +1,4 @@
+import { FreeDemoCta } from '../components/sections/FreeDemoCta';
 import React, { useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import {
@@ -607,6 +608,15 @@ export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({ onOpenInquiry })
           </button>
         </div>
       </section>
+      <div className="max-w-5xl mx-auto px-4 sm:px-8">
+        <div className="mt-10 p-4 rounded-2xl bg-surface-1 border border-brand-border/60 text-sm text-brand-secondary flex flex-wrap items-center justify-between gap-3">
+          <span>Want this built or set up for your business?</span>
+          <Link to="/services/ai-engineering/" className="text-accent font-mono text-xs font-bold hover:underline">
+            See AI engineering services service
+          </Link>
+        </div>
+        <FreeDemoCta />
+      </div>
     </div>
   );
 };
