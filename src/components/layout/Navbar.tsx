@@ -94,7 +94,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
                   transition={{ duration: 0.16 }}
-                  className="absolute top-full left-0 mt-2 w-[620px] rounded-2xl p-4 border border-brand-border/80 shadow-2xl bg-surface-1/98 backdrop-blur-xl"
+                  className="absolute top-full left-0 mt-2 w-[620px] rounded-2xl p-4 border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] bg-[#0e0e10]/90 backdrop-blur-2xl"
+                  style={{ backgroundColor: 'rgba(14, 14, 16, 0.90)', backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)' }}
                 >
                   <div className="grid grid-cols-2 gap-4 mb-3">
                     <div>
@@ -215,7 +216,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
                   transition={{ duration: 0.16 }}
-                  className="absolute top-full left-0 mt-2 w-60 rounded-2xl p-3 border border-brand-border/80 shadow-2xl bg-surface-1/98 backdrop-blur-xl space-y-1"
+                  className="absolute top-full left-0 mt-2 w-60 rounded-2xl p-3 border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] bg-[#0e0e10]/90 backdrop-blur-2xl space-y-1"
+                  style={{ backgroundColor: 'rgba(14, 14, 16, 0.90)', backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)' }}
                 >
                   {locationItems.map((loc) => (
                     <Link
@@ -287,7 +289,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden bg-surface-1/98 backdrop-blur-xl border-b border-brand-border px-6 py-6 shadow-2xl max-h-[85vh] overflow-y-auto"
+            className="lg:hidden bg-[#0e0e10]/95 backdrop-blur-2xl border-b border-white/15 px-6 py-6 shadow-2xl max-h-[85vh] overflow-y-auto"
+            style={{ backgroundColor: 'rgba(14, 14, 16, 0.95)', backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)' }}
           >
             <div className="flex flex-col gap-3">
               <Link to="/" className="text-sm font-mono py-2 border-b border-brand-border/40 text-brand-secondary hover:text-accent">
