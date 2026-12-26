@@ -83,7 +83,7 @@ const ProjectBrowserCard: React.FC<{
 
         {/* Status indicator */}
         <div className="flex items-center gap-1 text-[10px] font-mono text-accent font-semibold shrink-0">
-          <span className="text-[10px]">CASE STUDY</span>
+          <span className="text-[10px]">{project.isSample ? 'SAMPLE BUILD' : 'CASE STUDY'}</span>
         </div>
       </div>
 
@@ -112,7 +112,7 @@ const ProjectBrowserCard: React.FC<{
         <img
           ref={imageRef}
           src={project.image}
-          alt={project.title}
+          alt={project.isSample ? `${project.title} sample website build` : project.title}
           onLoad={calculateScroll}
           className="w-full h-auto block select-none transform-gpu will-change-transform"
           style={{

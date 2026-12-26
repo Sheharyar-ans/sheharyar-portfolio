@@ -75,6 +75,7 @@ export const IndividualGamePage: React.FC<IndividualGamePageProps> = ({ onOpenIn
         description={game.metaDescription}
         canonicalUrl={`https://sheharyarsiraj.com/code-arcade/${game.slug}/`}
         schema={gameSchema}
+        noindex={true}
       />
 
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">

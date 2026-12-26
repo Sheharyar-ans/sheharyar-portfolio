@@ -24,6 +24,20 @@ DirectoryIndex index.html
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # 301 Redirects for renamed and removed URLs (no redirect chains)
+  RewriteRule ^services/data-science-analytics/?$ /services/data-analytics-power-bi/ [R=301,L]
+  RewriteRule ^services/data-analytics-data-science/?$ /services/data-analytics-power-bi/ [R=301,L]
+  RewriteRule ^services/woocommerce-development/?$ /services/woocommerce-systems-architecture/ [R=301,L]
+  RewriteRule ^services/ai-video-ads-ugc/?$ /services/ai-chatbots-rag/ [R=301,L]
+  RewriteRule ^services/custom-saas-mvp-development/?$ /services/ai-engineering/ [R=301,L]
+  RewriteRule ^locations/uae/?$ /locations/dubai/ [R=301,L]
+  RewriteRule ^locations/uae-saudi-ai-automation/?$ /locations/dubai/ [R=301,L]
+  RewriteRule ^locations/saudi-arabia/?$ /locations/ [R=301,L]
+  RewriteRule ^locations/germany/?$ /locations/ [R=301,L]
+  RewriteRule ^locations/singapore/?$ /locations/ [R=301,L]
+  RewriteRule ^locations/malaysia/?$ /locations/ [R=301,L]
+  RewriteRule ^locations/netherlands/?$ /locations/ [R=301,L]
+
   # If the requested URL is an actual existing file or directory, serve it directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d

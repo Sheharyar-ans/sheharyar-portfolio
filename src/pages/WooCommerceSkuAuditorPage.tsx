@@ -348,6 +348,7 @@ add_filter('wpseo_title', function($title) {
         description="Audit WooCommerce catalogs for duplicate SKUs, missing SEO meta titles, empty image alt tags, and unoptimized product attributes. Download custom remediation PHP snippets."
         canonicalUrl="https://sheharyarsiraj.com/tools/woocommerce-seo-sku-auditor/"
         schema={pageSchema}
+        noindex={true}
       />
 
       {/* Breadcrumb Navigation */}

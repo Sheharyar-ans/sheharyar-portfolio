@@ -80,59 +80,60 @@ export interface FaqItem {
 
 export const CONTACT_INFO = {
   name: 'Sheharyar Siraj',
-  title: 'Senior WordPress Developer & Agentic AI Automation Engineer',
-  secondaryTitle: 'n8n & Vapi Voice Agents Specialist | WooCommerce & Elementor Pro Expert',
-  tagline: 'Senior WordPress Developer & Agentic AI Automation Engineer (n8n, Vapi Voice Agents, Full-Stack Vibe Coding) | WooCommerce & Elementor Pro Expert',
+  title: 'Data Analyst and AI Automation Developer',
+  secondaryTitle: 'Power BI, SQL, Excel, n8n, AI Agents, WordPress and WooCommerce',
+  tagline: 'Data analyst and AI automation developer with 5+ years of experience. 1,200+ WordPress projects and 20 n8n automation projects delivered worldwide.',
   phone: '+92 313 2080033',
   phoneRaw: '923132080033',
-  whatsappUrl: 'https://wa.me/923132080033?text=Hi%20Sheharyar,%20I%20saw%20your%20website%20and%20would%20like%20to%20discuss%20an%20AI%20system%20/%20WordPress%20project!',
-  email: 'sherryansari870@gmail.com',
-  emailUrl: 'mailto:sherryansari870@gmail.com?subject=Project%20Inquiry%20-%20Sheharyar%20Siraj',
+  whatsappUrl: 'https://wa.me/923132080033?text=Hi%20Sheharyar,%20I%20would%20like%20to%20request%20a%20free%20demo.',
+  email: 'sheharyar@sheharyarsiraj.com',
+  formSubmitEmail: 'sherryansari870@gmail.com',
+  emailUrl: 'mailto:sheharyar@sheharyarsiraj.com?subject=Free%20Demo%20Request%20-%20Sheharyar%20Siraj',
   linkedin: 'https://www.linkedin.com/in/sheharyar-siraj/',
   upwork: 'https://www.upwork.com/freelancers/sheharyarsiraj',
   fiverr: 'https://www.fiverr.com/sellers/mr_shehary/',
   portfolio: 'https://sheharyarsiraj.com',
-  location: 'Karachi West District, Sindh, Pakistan',
-  locationDetails: 'Based in Karachi West District, Sindh, Pakistan • Open to Full-Time Remote Engineering Roles, Relocation to UAE / KSA, White-Label Agency Retainers, and Custom AI or WordPress Projects',
-  availability: 'Open to Full-Time Remote Engineering Roles, Relocation to UAE / KSA, White-Label Retainers & Custom Projects'
+  location: 'Karachi, Pakistan',
+  locationDetails: 'Open to remote work worldwide and relocation to Dubai, UAE.',
+  availability: 'Open to remote work worldwide and relocation to Dubai, UAE.'
 };
 
 export const METRICS = [
   { value: 5, suffix: '+', label: 'YEARS EXPERIENCE' },
-  { value: 1200, suffix: '+', label: 'PROJECTS DELIVERED WORLDWIDE' },
-  { value: 100, suffix: '%', label: 'JOB SUCCESS SCORE' },
-  { value: 5.0, suffix: '★', label: '5-STAR VERIFIED RATING' },
+  { value: 1200, suffix: '+', label: 'WORDPRESS PROJECTS' },
+  { value: 20, suffix: '', label: 'N8N AUTOMATION PROJECTS' },
+  { value: 40, suffix: '%', label: 'FASTER PAGE LOADS' },
 ];
 
 export const REAL_RESULTS_DELIVERED: ResultDelivered[] = [
   {
-    metric: '20% Q1 Growth',
-    title: 'UAE Enterprise Automation & 15% Faster Delivery',
-    description: 'Delivered 20% Q1 business growth and 15% faster project delivery for a prominent UAE enterprise through process automation.',
-    category: 'Enterprise Automation'
+    metric: '1,200+',
+    title: 'WordPress Projects Delivered',
+    description: 'Custom WordPress and WooCommerce builds, fixes, speed work, and plugin integrations completed across 5+ years.',
+    category: 'WordPress'
   },
   {
-    metric: '30% – 60% Cut',
-    title: 'Reduction in Manual Operational Workload',
-    description: 'Achieved 30% to 60% reduction in manual operational workload for clients using custom n8n and Make.com backend workflows.',
-    category: 'Workflow Automation'
+    metric: '30% to 60%',
+    title: 'Manual Workload Cut',
+    description: 'Manual workload cut by 30 to 60 percent across client workflows built with n8n, Make.com, and Zapier.',
+    category: 'Automation'
   },
   {
-    metric: '2.5x Faster',
-    title: 'Ultra-Fast Page Loading & Search Engine Performance',
-    description: 'Delivered up to 2.5x faster page load speeds and up to 30% organic traffic growth across 50+ optimized WordPress and WooCommerce platforms.',
-    category: 'Performance & SEO'
+    metric: 'Up to 30%',
+    title: 'Organic Traffic Growth',
+    description: 'Up to 30% organic traffic growth and 40% faster page loads from clean code, caching, and Core Web Vitals fixes.',
+    category: 'Performance'
   },
   {
-    metric: '5-Star / 100%',
-    title: 'Flawless Marketplace Track Record (Upwork & Fiverr)',
-    description: '5-Star rated professional across Upwork and Fiverr with 100% client satisfaction and long-term agency retainers.',
-    category: 'Marketplace Trust'
+    metric: '20',
+    title: 'n8n Automation Projects',
+    description: 'Production n8n workflows connecting web forms, CRMs, WhatsApp, email, and AI agents with error alerts.',
+    category: 'n8n Workflows'
   }
 ];
 
 export const MARQUEE_LOCATIONS = [
-  'DUBAI & UAE', 'SAUDI ARABIA', 'USA', 'UNITED KINGDOM', 'IRELAND', 'CANADA', 'AUSTRALIA', 'EUROPE'
+  'DUBAI, UAE', 'USA', 'UNITED KINGDOM', 'CANADA', 'AUSTRALIA', 'EUROPE'
 ];
 
 export const PRIMARY_SERVICES: Service[] = [
@@ -270,7 +271,7 @@ export const SYSTEM_FLOW_STEPS: FlowNode[] = [
   {
     step: '01',
     name: 'TRAFFIC',
-    desc: 'Acquisition via Technical SEO, GEO, AEO, paid campaigns, and organic discoverability channels.',
+    desc: 'Acquisition through search, paid ads, referrals, and clear landing pages.',
   },
   {
     step: '02',
@@ -315,11 +316,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'WORDPRESS × N8N × VAPI VOICE AI',
     title: 'Automated Inbound Lead Qualification & Voice Callback System',
     problem: 'Slow manual follow-ups on inbound high-value inquiries caused substantial drop-offs before sales reps could make contact.',
-    system: 'Architected an integrated pipeline connecting WordPress inquiry forms via secure webhooks to an n8n orchestration engine that triggers an automated Vapi voice call.',
-    architecture: 'WordPress Form → Webhook → n8n Workflow → Vapi Voice AI → HubSpot CRM',
+    system: 'Built a connected setup linking WordPress inquiry forms via webhooks to an n8n workflow that triggers a Vapi voice call.',
+    architecture: 'WordPress Form -> Webhook -> n8n Workflow -> Vapi Voice AI -> HubSpot CRM',
     tech: 'WordPress, n8n, Vapi Voice AI, OpenAI Assistants API, Webhooks, HubSpot API',
-    outcome: 'Sub-30-second automated follow-up with complete conversation transcript and audio logged to CRM.',
-    role: 'Lead Systems Architect & Integration Engineer',
+    outcome: 'Fast automated follow-up with conversation transcript and call audio logged to CRM.',
+    role: 'Automation & Integration Developer',
     projectType: 'Client Project',
     tags: ['WordPress', 'n8n', 'Vapi', 'HubSpot'],
   },
@@ -345,7 +346,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     architecture: 'Inbound Phone Call → Vapi Voice Agent → ElevenLabs TTS → Make.com Webhook → Google Calendar & CRM',
     tech: 'Vapi Voice AI, ElevenLabs, Make.com, Webhooks, Google Calendar API, GoHighLevel',
     outcome: 'Near-real-time inbound call handling, automated qualification against criteria, and automated calendar scheduling.',
-    role: 'Voice AI Architect & Automation Engineer',
+    role: 'Voice AI & Automation Developer',
     projectType: 'Client Project',
     tags: ['Vapi', 'ElevenLabs', 'Make.com', 'GoHighLevel'],
   },
@@ -370,8 +371,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     system: 'Refactored template hierarchy, implemented edge caching via Cloudflare, removed render-blocking resources, and built comprehensive entity JSON-LD schemas.',
     architecture: 'WordPress Core → Clean PHP Templates → Cloudflare Edge Cache → Structured JSON-LD Graph',
     tech: 'WordPress Core, PHP 8.2, Cloudflare Edge, JSON-LD Schema, Vite Build Tools',
-    outcome: 'Sub-second mobile first contentful paint and rich entity indexing across search engines.',
-    role: 'WordPress Performance & Technical SEO Engineer',
+    outcome: '40% faster page loads and structured schema markup for clearer search indexing.',
+    role: 'WordPress Performance Developer',
     projectType: 'Production Benchmark',
     tags: ['WordPress', 'Cloudflare Edge', 'JSON-LD', 'Core Web Vitals'],
   },
@@ -420,7 +421,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'META API × LINKEDIN API × DATA ANALYTICS',
     title: 'Cross-Platform Social Media Engagement & Content Strategy Pipeline',
     problem: 'Publishing identical content across Instagram, LinkedIn, and Facebook without channel-level telemetry obscured which formats, topics, and PKT posting windows actually drove reach and advocacy.',
-    system: 'Architected a modular Python analytics pipeline integrating Meta Graph API v21.0 and LinkedIn REST API with PKT-normalized ETL, Kruskal-Wallis statistical validation, 6 automated Matplotlib/Seaborn charts, and an executive 90-day content strategy report.',
+    system: 'Built a modular Python analytics script connecting Meta Graph API v21.0 and LinkedIn REST API with PKT-normalized ETL, Kruskal-Wallis statistical checks, 6 Matplotlib/Seaborn charts, and a 90-day content strategy report.',
     architecture: 'Meta Graph & LinkedIn APIs → PKT ETL & KPI Engine → SciPy Statistical Validation → Automated Charts & Strategy Report',
     tech: 'Python, Meta Graph API v21.0, LinkedIn REST API, Pandas, SciPy, Matplotlib, Seaborn',
     outcome: 'Analyzed 384 posts (3.93M reach, 9.87% weighted ER), identifying 2x higher pillar performance and platform-specific PKT publishing windows (+10.5% to +19.2% ER lift).',
@@ -609,11 +610,11 @@ export const TIMELINE: TimelineItem[] = [
     company: 'Upwork',
     role: 'AI Automation Specialist (n8n, Make.com) & Senior WordPress Developer',
     location: 'Remote (Serving Global Clients: US, UK, UAE, EU)',
-    desc: 'Delivering remote AI workflow automation and custom WordPress engineering for international enterprise clients and fast-growing founders across eCommerce, real estate, healthcare, and B2B SaaS.',
+    desc: 'Delivering remote AI workflow automation and custom WordPress work for international business owners and agencies across eCommerce, real estate, healthcare, and B2B SaaS.',
     highlights: [
       'Built custom n8n, Make.com, and AI voice agent integrations that automate lead capture, CRM routing, and client onboarding',
-      'Developed 20+ responsive, conversion-optimized WordPress and WooCommerce websites using Elementor Pro and custom code',
-      'Maintained a 5-star rating for technical quality, clear communication, and fast turnaround times',
+      'Built 20+ responsive WordPress and WooCommerce websites using Elementor and custom PHP code',
+      'Clear communication, tested handovers, and practical documentation on every project',
     ],
   },
   {
@@ -625,8 +626,8 @@ export const TIMELINE: TimelineItem[] = [
     desc: 'Providing rapid-turnaround remote WordPress development, technical troubleshooting, malware recovery, and automation setups for global businesses and agency clients.',
     highlights: [
       'Delivered custom Figma-to-WordPress builds, WooCommerce stores, custom plugin tweaks, and REST API integrations',
-      'Performed advanced WordPress speed optimization (Core Web Vitals) and malware cleanup to secure and accelerate client websites',
-      'Consistently achieved 5-star reviews and repeat business across all completed orders with 100% client satisfaction',
+      'Completed WordPress speed work (Core Web Vitals) and malware cleanup to secure and speed up client websites',
+      'Repeat clients and long-term agency retainers built on clear delivery',
     ],
   },
   {
@@ -634,14 +635,14 @@ export const TIMELINE: TimelineItem[] = [
     title: 'Senior AI Automation Engineer & Lead WordPress Developer',
     company: 'Independent Systems Practice (Sheharyar Siraj)',
     role: 'Senior AI Automation Engineer (n8n / Vapi) & Lead WordPress Developer',
-    location: 'Karachi, Sindh, Pakistan (Serving USA, UK, UAE, Saudi Arabia & Europe)',
-    desc: 'Operating as a senior remote AI automation and WordPress systems architect, delivering custom web platforms and AI workflows for global businesses and partner agencies.',
+    location: 'Karachi, Pakistan (Serving USA, UK, Dubai, Canada, Australia & Europe)',
+    desc: 'Running an independent practice focused on Power BI dashboards, AI automation, and custom WordPress builds for global businesses and partner agencies.',
     highlights: [
-      'AI Voice Agents & Chatbots: Engineered 24/7 AI voice receptionists and chat agents using OpenAI, Vapi AI, and ElevenLabs for automated customer support and instant lead qualification',
-      'n8n & Make.com Workflow Automation: Designed and deployed complex multi-step automations connecting CRMs, webhooks, and APIs, reducing manual client labor by 30–60%',
-      'Custom WordPress & WooCommerce Development: Developed bespoke WordPress themes, custom PHP plugins, headless setups, and high-converting Elementor Pro / WooCommerce stores',
-      'Technical SEO & Performance: Executed Core Web Vitals and speed optimizations, driving up to 30% organic traffic growth across client websites',
-      'Remote Team Collaboration: Worked closely with cross-functional remote project managers, UI/UX designers, and QA testers to ensure 100% on-time delivery',
+      'AI Voice Agents and Chatbots: Built 24/7 AI receptionists and chat agents using OpenAI, Vapi, and ElevenLabs for customer support and lead qualification',
+      'n8n and Make.com Automation: Built multi-step workflows across 20 n8n automation projects, with manual workload cut by 30 to 60 percent',
+      'Custom WordPress and WooCommerce: Delivered 1,200+ WordPress projects including custom themes, plugins, Elementor builds, and WooCommerce stores',
+      'Speed and Performance: Delivered 40% faster page loads and up to 30% organic traffic growth on optimized client sites',
+      'Remote Collaboration: Worked with remote project managers, UI/UX designers, and QA teams across global timezones',
     ],
   },
   {
@@ -713,68 +714,32 @@ export const TIMELINE: TimelineItem[] = [
   },
 ];
 
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    quote: 'Sheharyar built a custom WordPress and automated lead workflow that completely transformed how we receive and process inquiries. His understanding of how the website connects with APIs is top-tier.',
-    client: 'David M.',
-    role: 'Operations Director',
-    company: 'Commercial Real Estate Group (UK)',
-    rating: 5,
-    source: 'Upwork Verified',
-  },
-  {
-    quote: 'Exceptional work. He delivered our WooCommerce store with custom plugin integrations and automated invoice synchronization. Fast, communicative, and zero technical friction.',
-    client: 'Alexander K.',
-    role: 'E-Commerce Founder',
-    company: 'Specialty Retail Brand (USA)',
-    rating: 5,
-    source: 'Fiverr Verified',
-  },
-  {
-    quote: 'Sheharyar has been our reliable white-label development partner for multiple client projects. He handles complex WordPress builds, speed tuning, and enterprise automations with exceptional reliability.',
-    client: 'Marcus T.',
-    role: 'Agency Founder',
-    company: 'Digital Growth Agency (UAE)',
-    rating: 5,
-    source: 'Agency Partner',
-  },
-];
+// Testimonials intentionally empty until real, permission-verified client quotes are supplied.
+export const TESTIMONIALS: Testimonial[] = [];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Who is Sheharyar Siraj?',
-    answer: 'Sheharyar Siraj is an AI Automation Architect and WordPress Systems Engineer based in Karachi, Pakistan. He has 5+ years of hands-on technical experience and has delivered 1,200+ projects worldwide across Upwork, direct client engagements, and digital agency partnerships. He specializes in building connected digital systems where WordPress provides the foundation, AI provides intelligence, and automation handles execution.',
+    question: 'What does Sheharyar Siraj do?',
+    answer: 'I am a data analyst and AI automation developer based in Karachi, Pakistan. I build Power BI dashboards, SQL and Excel reports, Python data science models, n8n and Make.com automations, AI receptionists, AI chatbots, and custom WordPress and WooCommerce websites for businesses and agencies.',
   },
   {
-    question: 'What does Sheharyar Siraj build?',
-    answer: 'He builds connected digital systems that link websites directly to business operations. This includes custom WordPress and WooCommerce platforms, intelligent AI chat agents trained on business knowledge bases, AI voice phone agents for automated qualification, and automated workflow pipelines that synchronize CRMs, forms, and business tools.',
+    question: 'How much experience do you have?',
+    answer: 'I have 5+ years of commercial experience with 1,200+ WordPress projects and 20 n8n automation projects delivered. Clients come from the US, UK, Dubai, Canada, Australia, and Europe.',
   },
   {
-    question: 'What WordPress services does Sheharyar provide?',
-    answer: 'He provides custom WordPress theme development, bespoke plugin development, WooCommerce e-commerce architecture, Elementor Pro solutions, Figma-to-WordPress conversion, REST API integrations, speed optimization, and malware recovery & security hardening.',
+    question: 'Which tools do you work with?',
+    answer: 'For data work I use Power BI, SQL, Excel, and Python. For automation and AI I use n8n, Make.com, Zapier, Vapi, Retell, OpenAI, Claude, and Gemini. For websites I use WordPress, WooCommerce, Elementor, PHP, React, and TypeScript.',
   },
   {
-    question: 'What AI automation services does he provide?',
-    answer: 'He designs multi-step automated workflows using n8n (self-hosted and cloud), Make.com, and Zapier. These automations handle lead routing, real-time CRM updates (HubSpot, GoHighLevel, Salesforce), automated customer notifications, and data processing without manual human data entry.',
+    question: 'How does the free demo work?',
+    answer: 'You tell me what process, dashboard, or website you want built using the free demo form. I send back a working sample or short walkthrough showing how the solution runs on your real use case. You approve the build before paying for the full project.',
   },
   {
-    question: 'What AI voice systems does he build?',
-    answer: 'He builds autonomous inbound and outbound voice agents using Vapi Voice AI, ElevenLabs, Deepgram, and Twilio. These voice agents answer customer calls, qualify buyer intent, answer questions using verified business knowledge, and book appointments directly into calendar systems.',
+    question: 'Do you work white-label for agencies?',
+    answer: 'Yes. I work behind the scenes for marketing agencies, web agencies, and SEO agencies under NDA. Your agency manages the client and I handle WordPress, WooCommerce, AI automation, and dashboard builds.',
   },
   {
-    question: 'How does he connect WordPress with AI and automation?',
-    answer: 'He develops custom PHP plugins, webhooks, and REST API endpoints that bridge the WordPress database with external AI models (OpenAI, Claude, Gemini), vector databases (Pinecone), and automation engines (n8n, Make). This allows websites to trigger instant follow-ups, sync orders with external ERPs, and provide contextual AI responses.',
-  },
-  {
-    question: 'Does he work with agencies?',
-    answer: 'Yes. He provides dedicated, 100% white-label WordPress, WooCommerce, and AI automation development for digital, SEO, and marketing agencies under the model: "Your Agency Sells. I Build." Agencies maintain the client relationship and brand, while he provides dependable technical execution behind the scenes.',
-  },
-  {
-    question: 'Where is he based?',
-    answer: 'He is physically based in Karachi, Pakistan, and serves clients internationally across the United States, United Kingdom, United Arab Emirates, Saudi Arabia, Canada, Australia, and Europe.',
-  },
-  {
-    question: 'Is he available for Dubai and Saudi Arabia opportunities?',
-    answer: 'Yes. He is open to remote work as well as on-site and relocation opportunities for companies and agencies in Dubai, UAE and Saudi Arabia.',
+    question: 'Where are you based and are you open to relocation?',
+    answer: 'I am based in Karachi, Pakistan. I am open to remote work worldwide and relocation to Dubai, UAE.',
   },
 ];

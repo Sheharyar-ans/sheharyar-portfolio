@@ -20,6 +20,7 @@ import {
 import { SEOHead } from '../components/seo/SEOHead';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { AeoDirectAnswer } from '../components/seo/AeoDirectAnswer';
+import { FreeDemoCta } from '../components/sections/FreeDemoCta';
 import { 
   CONTACT_INFO, 
   METRICS, 
@@ -46,7 +47,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
       '@id': 'https://sheharyarsiraj.com/#person',
       name: 'Sheharyar Siraj',
       jobTitle: 'Senior WordPress Developer & Agentic AI Automation Engineer',
-      email: 'sherryansari870@gmail.com',
+      email: 'sheharyar@sheharyarsiraj.com',
       telephone: '+923132080033',
       address: {
         '@type': 'PostalAddress',
@@ -199,7 +200,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
         summary="Sheharyar Siraj is a Senior WordPress Developer, Data Analytics & Power BI Consultant, and Agentic AI Automation Engineer with 5+ years of remote experience and 1,200+ verified projects delivered worldwide across Upwork, direct contracts, and white-label agency execution. He specializes in full-stack WordPress and WooCommerce engineering, Elementor Pro, Power BI KPI dashboards, Python data science and SQL ETL pipelines, sub-300ms AI voice agents using Vapi and ElevenLabs, event-driven n8n/Make backend workflows, and full-stack vibe coding for rapid MVP launches."
         keyTakeaways={[
           '5+ Years of hands-on remote engineering for global founders and enterprise teams in the USA, UK, UAE, KSA, and Europe.',
-          '1,200+ Projects delivered with a 100% Job Success Score and 5-Star verified rating across Upwork and Fiverr.',
+          '1,200+ WordPress projects and 20 n8n automation projects delivered across 5+ years for clients in the US, UK, Dubai, Canada, Australia, and Europe.',
           'Real Business Impact: 20% Q1 business growth for UAE enterprises, 30%-60% reduction in manual labor, and 40% faster page speeds.',
           'Open to Full-Time Remote Engineering Roles, Relocation to UAE or Saudi Arabia, and White-Label Agency Retainers.'
         ]}
@@ -544,38 +545,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
         </div>
       </div>
 
-      {/* Bottom CTA */}
-      <div className="rounded-3xl glass-panel p-8 sm:p-12 border border-accent/30 text-center bg-gradient-to-b from-surface-1 to-surface-2 mt-20">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent font-mono text-xs font-bold uppercase tracking-wider mb-4">
-          <Sparkles size={14} />
-          <span>START A PROJECT OR HIRE DIRECTLY</span>
-        </div>
-        <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-white mb-3">
-          Let’s Build Something Exceptional Together
-        </h2>
-        <p className="text-xs sm:text-sm text-brand-secondary max-w-2xl mx-auto mb-8 font-body leading-relaxed">
-          Available for Full-Time Remote Engineering Roles, On-Site Relocation in Dubai & Saudi Arabia, White-Label Agency Retainers, and Custom High-Converting Systems.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <button
-            onClick={onOpenInquiry}
-            type="button"
-            className="px-8 py-3.5 rounded-full bg-accent text-black font-mono text-xs font-bold tracking-wider hover:bg-white transition-all shadow-[0_0_25px_rgba(250,204,21,0.3)] inline-flex items-center gap-2"
-          >
-            <span>CONNECT DIRECTLY WITH SHEHARYAR</span>
-            <ArrowUpRight size={15} />
-          </button>
-          <a
-            href={CONTACT_INFO.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3.5 rounded-full bg-surface-2 text-white border border-brand-border/80 font-mono text-xs font-bold tracking-wider hover:border-accent transition-all inline-flex items-center gap-2"
-          >
-            <span>DIRECT WHATSAPP CHAT</span>
-            <ExternalLink size={14} className="text-accent" />
-          </a>
-        </div>
-      </div>
+      <FreeDemoCta />
     </div>
   );
 };

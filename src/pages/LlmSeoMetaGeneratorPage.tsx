@@ -296,6 +296,7 @@ Ensure:
         description="Generate high-converting SEO meta titles, meta descriptions, deep-research LLM prompts, and Schema.org Article JSON-LD graphs for programmatic content scaling."
         canonicalUrl="https://sheharyarsiraj.com/tools/llm-seo-meta-generator/"
         schema={pageSchema}
+        noindex={true}
       />
 
       {/* Breadcrumb Navigation */}

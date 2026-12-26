@@ -1,12 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Sheharyar Siraj | Systems Engineering &amp; AI Telephony Blog</title>
+    <title>Sheharyar Siraj | Power BI, n8n, AI and WordPress Guides</title>
     <link>https://sheharyarsiraj.com/blog/</link>
-    <description>In-depth architectural guides on custom WordPress VIP engineering, low-latency AI voice telephony, WooCommerce HPOS scaling, and deterministic agentic AI.</description>
+    <description>Practical buyer guides on Power BI dashboards, n8n automation, AI receptionists, WhatsApp chatbots, and WordPress websites.</description>
     <language>en-US</language>
-    <lastBuildDate>Tue, 08 Dec 2026 20:11:30 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 18:48:21 GMT</lastBuildDate>
     <atom:link href="https://sheharyarsiraj.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>WhatsApp AI Chatbot for Real Estate Leads</title>
+      <link>https://sheharyarsiraj.com/blog/whatsapp-ai-chatbot-for-real-estate-leads/</link>
+      <guid isPermaLink="true">https://sheharyarsiraj.com/blog/whatsapp-ai-chatbot-for-real-estate-leads/</guid>
+      <description>Why real estate agencies in Dubai and mobile-first markets connect a RAG-grounded WhatsApp AI chatbot to their CRM and viewing calendar.</description>
+      <category>AI Agents & RAG</category>
+      <pubDate>Fri, 25 Dec 2026 04:00:00 GMT</pubDate>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
+    </item>
+    <item>
+      <title>Excel to Power BI: When to Switch</title>
+      <link>https://sheharyarsiraj.com/blog/excel-to-power-bi-when-to-switch/</link>
+      <guid isPermaLink="true">https://sheharyarsiraj.com/blog/excel-to-power-bi-when-to-switch/</guid>
+      <description>You do not need to quit Excel completely. Here are five clear signs it is time to move recurring KPI reports into Power BI.</description>
+      <category>Data Analytics & BI</category>
+      <pubDate>Thu, 24 Dec 2026 04:00:00 GMT</pubDate>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
+    </item>
+    <item>
+      <title>How Much Does a WordPress Website Cost in 2027</title>
+      <link>https://sheharyarsiraj.com/blog/how-much-does-a-wordpress-website-cost-in-2027/</link>
+      <guid isPermaLink="true">https://sheharyarsiraj.com/blog/how-much-does-a-wordpress-website-cost-in-2027/</guid>
+      <description>What actually drives the price of a WordPress website in 2027, from simple service sites to WooCommerce stores and custom plugins.</description>
+      <category>WordPress Architecture</category>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 GMT</pubDate>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
+    </item>
+    <item>
+      <title>AI Receptionist for Dental Clinics: Cost and Setup</title>
+      <link>https://sheharyarsiraj.com/blog/ai-receptionist-for-dental-clinics-cost-and-setup/</link>
+      <guid isPermaLink="true">https://sheharyarsiraj.com/blog/ai-receptionist-for-dental-clinics-cost-and-setup/</guid>
+      <description>What dental clinics need to know about setting up an AI phone receptionist, handling urgent calls safely, and what drives monthly cost.</description>
+      <category>AI Voice Telephony</category>
+      <pubDate>Tue, 22 Dec 2026 04:00:00 GMT</pubDate>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
+    </item>
+    <item>
+      <title>n8n vs Zapier vs Make for Lead Follow-Up</title>
+      <link>https://sheharyarsiraj.com/blog/n8n-vs-zapier-vs-make-for-lead-follow-up/</link>
+      <guid isPermaLink="true">https://sheharyarsiraj.com/blog/n8n-vs-zapier-vs-make-for-lead-follow-up/</guid>
+      <description>Choosing the right tool for lead follow-up automation? Here is how n8n, Make.com, and Zapier compare on ease, logic, and scaling cost.</description>
+      <category>n8n & Automation</category>
+      <pubDate>Mon, 21 Dec 2026 04:00:00 GMT</pubDate>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
+    </item>
+    <item>
+      <title>Power BI Dashboard Examples for Small Business</title>
+      <link>https://sheharyarsiraj.com/blog/power-bi-dashboard-examples-for-small-business/</link>
+      <guid isPermaLink="true">https://sheharyarsiraj.com/blog/power-bi-dashboard-examples-for-small-business/</guid>
+      <description>Five practical Power BI dashboard layouts that help small business owners replace manual Excel sheets and spot profit changes fast.</description>
+      <category>Data Analytics & BI</category>
+      <pubDate>Sun, 20 Dec 2026 04:00:00 GMT</pubDate>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
+    </item>
     <item>
       <title>Learn SQL in Your Browser: Interactive SQL Games and Query Drills for Analysts</title>
       <link>https://sheharyarsiraj.com/blog/learn-sql-in-browser-interactive-sql-games-and-query-drills/</link>
@@ -14,7 +68,7 @@
       <description>Skip heavy database installs. Learn how interactive browser SQL games train real query fluency across filtering, grouping, churn metrics, and join debugging with immediate visual results.</description>
       <category>Data Pipelines & BI</category>
       <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Learn Python and JavaScript Logic Side by Side With Browser Coding Challenges</title>
@@ -23,7 +77,7 @@
       <description>Stop memorizing isolated syntax. See how comparing Python and JavaScript side by side inside interactive 2D games and AI guardrail challenges builds real algorithmic intuition.</description>
       <category>Agentic AI Systems</category>
       <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Practical Power BI Dashboard Guide: Star Schema Modeling, Power Query, and Core DAX</title>
@@ -32,7 +86,7 @@
       <description>A practical engineering guide to building fast, accurate Power BI dashboards using Star Schema relationships, Power Query transformations, clean DAX measures, and readable visual hierarchy.</description>
       <category>Data Pipelines & BI</category>
       <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>SQL for Data Analysts: Joins, CTEs, and Window Functions With Real Examples</title>
@@ -41,7 +95,7 @@
       <description>Master the SQL patterns analysts actually use every day: avoiding silent JOIN fan-out duplication, structuring readable CTE pipelines, and writing ROW_NUMBER, SUM OVER, and LAG window functions.</description>
       <category>Data Pipelines & BI</category>
       <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>How to Learn Python and JavaScript Fast with Lightweight 2D Browser Coding Games</title>
@@ -50,7 +104,7 @@
       <description>Skip passive 10-hour video tutorials. Learn how a lightweight 60 FPS HTML5 2D coding game lets you write real Python and JavaScript side by side, control autonomous bots, and build playable arcade physics in fullscreen.</description>
       <category>Agentic AI Systems</category>
       <pubDate>Mon, 30 Nov 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>RAG Architecture for Voice Ordering: Stop AI Phone Agents From Inventing Menu Items and Prices</title>
@@ -59,7 +113,7 @@
       <description>A voice ordering agent without grounding will invent prices, offer items that do not exist, and confirm orders your kitchen cannot make. Here is the RAG architecture that keeps every answer tied to your real menu, inside a sub-second latency budget.</description>
       <category>AI Voice Telephony</category>
       <pubDate>Thu, 26 Nov 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>AI Search, Agentic Discovery &amp; llms.txt: The Complete SEO, AEO, GEO, AIO &amp; Semantic SEO Blueprint for WordPress in 2026</title>
@@ -68,7 +122,7 @@
       <description>Ranking #1 on Google blue links is no longer enough when buyers ask ChatGPT, Perplexity, Google AI Overviews, and autonomous AI agents to shortlist vendors. Here is the production engineering blueprint combining Traditional SEO, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), AI Optimization (AIO), llms.txt, and Semantic SEO long-tail clusters on WordPress.</description>
       <category>Generative Engine Optimization</category>
       <pubDate>Mon, 16 Nov 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>MCP-Enabled Voice AI Telephony: Architecting Real-Time Voice Agents with Model Context Protocol (MCP), Twilio SIP, and Live Database Tool-Calling</title>
@@ -77,7 +131,7 @@
       <description>Discover how to architect production-grade, sub-600ms conversational Voice AI agents using Model Context Protocol (MCP), Twilio SIP trunking, FastMCP tool servers, and live bidirectional CRM integrations without custom API spaghetti.</description>
       <category>AI Voice Telephony</category>
       <pubDate>Tue, 10 Nov 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Production Model Context Protocol (MCP): Architecting Secure, Real-Time Tool Servers for Autonomous Multi-Agent Systems</title>
@@ -86,7 +140,7 @@
       <description>Proprietary LLM function calling and brittle JSON schemas are breaking down under multi-agent enterprise workloads. Here is the comprehensive architectural blueprint for designing, securing, and deploying production Model Context Protocol (MCP) servers using Python FastMCP, Server-Sent Events (SSE) transport, zero-trust token isolation, and deterministic LangGraph agent orchestration.</description>
       <category>Agentic AI & Systems</category>
       <pubDate>Sun, 01 Nov 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>The Architecture of Sub-600ms Autonomous AI Voice Telephony: Replacing Legacy Call Queues in Enterprise Systems</title>
@@ -95,7 +149,7 @@
       <description>Traditional enterprise interactive voice response (IVR) systems and overseas call queues bleed high-intent inbound leads through catastrophic latency and rigid touch-tone trees. Here is the comprehensive architectural blueprint for deploying autonomous, sub-600ms AI voice agents using Twilio SIP trunking, low-latency WebSocket orchestration, real-time function calling, and deterministic CRM lead injection.</description>
       <category>AI Voice Telephony</category>
       <pubDate>Tue, 27 Oct 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>PHP2Shell: How AI Discovered a Decade-Old Core Flaw &amp; The Enterprise WordPress Hardening Blueprint</title>
@@ -104,7 +158,7 @@
       <description>A catastrophic heap layout corruption flaw in PHP stream wrappers (CVE-2026-109618 &amp; CVE-2026-109619) dubbed PHP2Shell exposed millions of enterprise WordPress installations to remote code execution. Here is the architectural post-mortem and the zero-trust systemd, WAF, and runtime hardening blueprint.</description>
       <category>Security & Hardening</category>
       <pubDate>Sat, 24 Oct 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Decoupled Custom WordPress &amp; PHP 8.2 VIP: Engineering for Sub-1s LCP</title>
@@ -113,7 +167,7 @@
       <description>Heavy multi-purpose WordPress themes and visual page builders cripple Largest Contentful Paint (LCP) and Cumulative Layout Shift (CLS). Here is the exact architectural blueprint to build enterprise WordPress systems using PHP 8.2, object-oriented custom themes, and Redis object caching.</description>
       <category>WordPress Architecture</category>
       <pubDate>Mon, 12 Oct 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Architecting Sub-600ms Conversational AI Voice Agents Using Vapi, Twilio SIP, and Webhooks</title>
@@ -122,7 +176,7 @@
       <description>Latency is the single critical factor in conversational voice AI. If a caller pauses and waits more than 800ms for a response, the human brain detects a robotic disconnect. Here is how we engineer sub-600ms voice agents with Vapi, Deepgram Nova-2, and event-driven webhooks.</description>
       <category>AI Voice Telephony</category>
       <pubDate>Sat, 10 Oct 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Scaling WooCommerce HPOS Beyond 10,000 Daily Orders: High-Concurrency Checkout Optimization</title>
@@ -131,7 +185,7 @@
       <description>When e-commerce brands hit seasonal flash sales or scale past 5,000 orders per day, default WooCommerce architectures grind to a halt. Traditional postmeta table storage causes row lock contention that freezes checkout carts. Here is the engineering strategy to scale WooCommerce HPOS.</description>
       <category>WooCommerce Systems</category>
       <pubDate>Thu, 08 Oct 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Self-Hosted n8n Production Clusters vs Zapier: Architecting Resilient B2B Data Pipelines</title>
@@ -140,7 +194,7 @@
       <description>Paying thousands of dollars per month for Zapier task limits while streaming proprietary customer data to third-party US clouds creates severe security risks and cost scaling headaches. Here is how we deploy self-hosted n8n clusters with automated retries and dead-letter queues.</description>
       <category>Workflow Automation</category>
       <pubDate>Tue, 06 Oct 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Production-Grade Retrieval-Augmented Generation (RAG): Zero-Hallucination Vector Architecture with Hybrid Search</title>
@@ -149,7 +203,7 @@
       <description>Standard vector search using naive cosine similarity frequently fails in production. It misses exact technical part numbers, dates, and domain-specific acronyms. Here is how we engineer production RAG architectures using hybrid BM25 + dense vector embeddings and cross-encoder rerankers.</description>
       <category>Contextual RAG & Chatbots</category>
       <pubDate>Sun, 04 Oct 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Generative Engine Optimization (GEO): How to Structure Schema and Entity Graphs for Perplexity and Google AI Overviews</title>
@@ -158,7 +212,7 @@
       <description>Traditional keyword-stuffing SEO is obsolete. AI answer engines like Perplexity, ChatGPT Search, and Google AI Overviews crawl websites as knowledge graphs, extracting authoritative factual claims rather than counting blue links. Here is how to engineer your website for Generative Engine Optimization.</description>
       <category>Generative Engine Optimization</category>
       <pubDate>Fri, 02 Oct 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Deterministic Agentic AI: Building Tool-Calling Multi-Agent Workflows with LangGraph and Python</title>
@@ -167,7 +221,7 @@
       <description>Single-prompt AI agents hallucinate and drift into infinite loops when assigned complex, multi-step business objectives. Here is how we build production multi-agent systems using LangGraph state graphs, cyclical human-in-the-loop validation, and strict JSON Schema tool calling.</description>
       <category>Agentic AI Systems</category>
       <pubDate>Mon, 28 Sep 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>The Invisible Technical Partner: How Digital Marketing &amp; SEO Agencies Scale Without In-House Senior Devs</title>
@@ -176,7 +230,7 @@
       <description>Hiring full-time senior software engineers in London, New York, or Sydney costs $120,000+ per year plus recruitment overhead and downtime. Here is how progressive digital agencies leverage dedicated white-label engineering partnerships to boost client retention and profit margins.</description>
       <category>White-Label Agency</category>
       <pubDate>Thu, 24 Sep 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Eliminating WordPress Database Bloat: Autoload Profiling, Transient Garbage Collection, and Security Hardening</title>
@@ -185,7 +239,7 @@
       <description>Is your WordPress site taking 2+ seconds to respond even on high-end hosting? The culprit is almost always bloated wp_options autoload size and millions of orphaned transients. Here is how to profile, clean, and permanently optimize your WordPress database for sub-10ms query execution.</description>
       <category>Database & Performance</category>
       <pubDate>Sun, 20 Sep 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
     <item>
       <title>Automating B2B Executive Intelligence: Event-Driven ETL Pipelines from Stripe and CRM into BI Dashboards</title>
@@ -194,7 +248,7 @@
       <description>Executive leadership teams waste dozens of hours every month manually exporting CSVs from Stripe, WooCommerce, and HubSpot into spreadsheet Frankenstein models. Here is how we build automated event-driven ETL pipelines into real-time business intelligence dashboards.</description>
       <category>Data Pipelines & BI</category>
       <pubDate>Tue, 15 Sep 2026 04:00:00 GMT</pubDate>
-      <author>sherryansari870@gmail.com (Sheharyar Siraj)</author>
+      <author>sheharyar@sheharyarsiraj.com (Sheharyar Siraj)</author>
     </item>
   </channel>
 </rss>

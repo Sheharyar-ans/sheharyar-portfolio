@@ -5,6 +5,8 @@ import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { AeoDirectAnswer } from '../components/seo/AeoDirectAnswer';
 import { CONTACT_INFO } from '../data/portfolioData';
 import { dispatchLeadNotification, isValidPhoneNumber } from '../utils/emailDispatch';
+import { trackConversionEvent } from '../utils/analytics';
+import { FreeDemoCta } from '../components/sections/FreeDemoCta';
 
 interface ContactPageProps {
   onOpenInquiry: () => void;
@@ -62,6 +64,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onOpenInquiry }) => {
       });
 
       if (result.success) {
+        trackConversionEvent('contact_form_submit', { service: formData.serviceInterest });
         setSubmitted(true);
       } else {
         setFormError('There was a temporary delivery issue. Please message Sheharyar directly on WhatsApp for an immediate 2-hour SLA response.');
@@ -79,17 +82,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onOpenInquiry }) => {
     '@type': 'ContactPage',
     '@id': 'https://sheharyarsiraj.com/contact/#contactpage',
     url: 'https://sheharyarsiraj.com/contact/',
-    name: 'Contact Sheharyar Siraj: Direct Project Scoping',
+    name: 'Contact Sheharyar Siraj | Get a Free Demo',
     description: 'Direct inquiry and architecture scoping with Sheharyar Siraj. Sub-2 hour response SLA.',
     mainEntity: {
       '@type': 'Person',
       name: 'Sheharyar Siraj',
-      email: 'sherryansari870@gmail.com',
+      email: 'sheharyar@sheharyarsiraj.com',
       telephone: '+923132080033',
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'Customer & Technical Scoping',
-        email: 'sherryansari870@gmail.com',
+        email: 'sheharyar@sheharyarsiraj.com',
         telephone: '+923132080033',
         availableLanguage: ['English', 'Urdu', 'Arabic']
       }
@@ -99,8 +102,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onOpenInquiry }) => {
   return (
     <div className="pt-28 pb-20 px-4 sm:px-8 max-w-7xl mx-auto">
       <SEOHead
-        title="Contact Sheharyar Siraj | Hire AI & WP Engineer"
-        description="Connect directly with Sheharyar Siraj. Sub-2 hour response time SLA, WhatsApp instant channel, email, and scheduled architecture scoping sessions."
+        title="Contact Sheharyar Siraj | Get a Free Demo"
+        description="Email sheharyar@sheharyarsiraj.com or request a free demo for Power BI, n8n automation, AI receptionists, or WordPress work."
         canonicalUrl="https://sheharyarsiraj.com/contact/"
         schema={contactSchema}
       />
@@ -114,21 +117,21 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onOpenInquiry }) => {
           <span>SLA RESPONSE TIME: UNDER 2 HOURS</span>
         </div>
         <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
-          Direct Project <span className="text-accent">Scoping & Contact</span>
+          Contact <span className="text-accent">Sheharyar Siraj</span>
         </h1>
         <p className="text-brand-secondary text-base sm:text-xl max-w-3xl leading-relaxed font-body">
-          Connect directly with Principal Architect Sheharyar Siraj. Zero account manager friction, transparent technical evaluation, and rapid turnaround.
+          Open to remote work worldwide and relocation to Dubai, UAE. Email sheharyar@sheharyarsiraj.com or request a free demo.
         </p>
       </div>
 
       {/* AEO Direct Answer */}
       <AeoDirectAnswer
-        summary="Direct project consultation with Sheharyar Siraj is available via WhatsApp (+923132080033), direct email (sherryansari870@gmail.com), or scheduled architecture scoping sessions. Inquiries receive an initial technical feasibility response within 2 business hours, covering scope, milestone pricing, and architectural requirements."
+        summary="Reach Sheharyar Siraj by email (sheharyar@sheharyarsiraj.com), WhatsApp (+923132080033), or the free demo form. Fixed-price quotes come after your free demo, with pay on approval and a 10-day guarantee."
         keyTakeaways={[
-          'Initial technical scoping response guaranteed under 2 business hours.',
-          'Direct senior engineer access without junior account managers.',
-          'Mutual Non-Disclosure Agreement (NDA) executed on request prior to code review.',
-          'Global currency billing in USD, GBP, EUR, AED, SAR, and CAD.'
+          'Reply within 1 business day on every email or demo request.',
+          'Work directly with Sheharyar Siraj without account managers.',
+          'NDA available for agencies and private company data.',
+          'Billing in USD, GBP, EUR, AED, CAD, or AUD.'
         ]}
         badge="AEO DIRECT CONTACT & SCOPING PROTOCOL"
       />
@@ -430,6 +433,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onOpenInquiry }) => {
           )}
         </div>
       </div>
+      <FreeDemoCta />
     </div>
   );
 };

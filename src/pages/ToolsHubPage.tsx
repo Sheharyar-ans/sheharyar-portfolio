@@ -25,7 +25,7 @@ import {
 import { SEOHead } from '../components/seo/SEOHead';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { AeoDirectAnswer } from '../components/seo/AeoDirectAnswer';
-import { TOOLS_LIST, ToolItem } from '../data/toolsData';
+import { TOOLS_LIST, NOINDEX_TOOL_SLUGS, ToolItem } from '../data/toolsData';
 import { generateSchemaGraph } from '../utils/schemaGenerator';
 
 interface ToolsHubPageProps {
@@ -48,10 +48,12 @@ export const ToolsHubPage: React.FC<ToolsHubPageProps> = ({ onOpenInquiry }) => 
     'E-Commerce'
   ];
 
+  const activeTools = TOOLS_LIST.filter((tool) => !NOINDEX_TOOL_SLUGS.has(tool.slug));
+
   const filteredTools =
     selectedCategory === 'ALL'
-      ? TOOLS_LIST
-      : TOOLS_LIST.filter((tool) => tool.category === selectedCategory);
+      ? activeTools
+      : activeTools.filter((tool) => tool.category === selectedCategory);
 
   const getToolIcon = (slug: string) => {
     switch (slug) {

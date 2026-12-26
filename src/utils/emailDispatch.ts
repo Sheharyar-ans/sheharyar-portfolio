@@ -114,9 +114,9 @@ export async function dispatchLeadNotification(
   formBody['Timestamp'] = `${timestamp} (PKT) / ${new Date().toUTCString()}`;
   formBody['Submission Timestamp'] = `${timestamp} (PKT) / ${new Date().toUTCString()}`;
 
-  // 3. Dispatch to FormSubmit AJAX endpoint
+  // 3. Dispatch to FormSubmit AJAX endpoint (uses verified inbox until sheharyar@sheharyarsiraj.com is activated on FormSubmit)
   try {
-    const endpoint = `https://formsubmit.co/ajax/${CONTACT_INFO.email}`;
+    const endpoint = `https://formsubmit.co/ajax/${CONTACT_INFO.formSubmitEmail || CONTACT_INFO.email}`;
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {

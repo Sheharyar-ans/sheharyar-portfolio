@@ -264,6 +264,7 @@ export const CodeArcadePage: React.FC<CodeArcadePageProps> = ({ onOpenInquiry })
         description="Play one of the best browser games to learn Python and JavaScript free without video tutorials. Code real 2D cyber arenas, build retro arcade game physics, and play in fullscreen with zero signup."
         canonicalUrl="https://sheharyarsiraj.com/code-arcade/"
         schema={arcadeSchema}
+        noindex={true}
       />
 
       {/* Hero Section */}

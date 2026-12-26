@@ -1,3 +1,4 @@
+import { BUYER_BLOG_POSTS } from './buyerBlogPosts.ts';
 export interface BlogFaq {
   question: string;
   answer: string;
@@ -44,6 +45,7 @@ export const BLOG_CATEGORIES = [
 ] as const;
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...BUYER_BLOG_POSTS,
   {
   "slug": "mcp-enabled-voice-ai-telephony-agent-architecture",
   "title": "MCP-Enabled Voice AI Telephony: Architecting Real-Time Voice Agents with Model Context Protocol (MCP), Twilio SIP, and Live Database Tool-Calling",

@@ -32,7 +32,10 @@ export const NOINDEX_TOOL_SLUGS = new Set<string>([
   'woocommerce-checkout-stress-engine',
   'php-hook-filter-conflict-matrix',
   'tailwind-cwv-purge-analyzer',
-  'agentic-ai-schema-validator'
+  'agentic-ai-schema-validator',
+  'llm-seo-meta-generator',
+  'woocommerce-seo-sku-auditor',
+  'local-seo-nap-auditor'
 ]);
 
 export const TOOLS_TAXONOMY: Record<string, ToolItem> = {

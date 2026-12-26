@@ -1,4 +1,5 @@
-import { SUB_SERVICES, WHITE_LABEL_PORTALS, REGIONAL_LOCATIONS, AeoFaq } from '../data/taxonomyData';
+import { AeoFaq } from '../data/taxonomyData';
+import { OPTIMIZED_SUB_SERVICES, OPTIMIZED_WHITE_LABEL, OPTIMIZED_LOCATIONS } from '../data/optimizedServices';
 import { FAQ_ITEMS } from '../data/portfolioData';
 import { TOOLS_TAXONOMY, TOOLS_LIST } from '../data/toolsData';
 import { ARCHITECTURE_GUIDES } from '../data/architectureData';
@@ -90,11 +91,11 @@ export const BASE_PERSON_ENTITY = {
   name: 'Sheharyar Siraj',
   givenName: 'Sheharyar',
   familyName: 'Siraj',
-  jobTitle: 'Senior WordPress Developer & Agentic AI Automation Engineer',
-  description: 'Senior WordPress Developer & Agentic AI Automation Engineer with 5+ years of commercial experience delivering 1,200+ websites, custom web applications, and automated workflows worldwide. Expert in n8n, Vapi AI Voice Agents, Full-Stack Vibe Coding, WooCommerce, and Elementor Pro.',
+  jobTitle: 'Data Analyst and AI Automation Developer',
+  description: 'Data analyst and AI automation developer with 5+ years of experience delivering 1,200+ WordPress projects and 20 n8n automation projects worldwide. Open to remote work worldwide and relocation to Dubai, UAE.',
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/og-image.png`,
-  email: 'sherryansari870@gmail.com',
+  email: 'sheharyar@sheharyarsiraj.com',
   telephone: '+923132080033',
   address: {
     '@type': 'PostalAddress',
@@ -235,16 +236,16 @@ export const BASE_PERSON_ENTITY = {
 export const BASE_BUSINESS_ENTITY = {
   '@type': 'ProfessionalService',
   '@id': BUSINESS_ID,
-  name: 'Sheharyar Siraj - AI Systems & Web Architecture',
-  description: 'Enterprise WordPress engineering, sub-600ms conversational AI voice agents, and autonomous n8n workflow automations for mid-market enterprises and digital agencies.',
+  name: 'Sheharyar Siraj - Data Analytics, AI Automation and WordPress',
+  description: 'Power BI dashboards, data science, n8n workflow automation, AI receptionists, AI chatbots, and custom WordPress and WooCommerce development.',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/favicon.svg`,
   image: `${SITE_URL}/og-image.webp`,
   telephone: '+923132080033',
-  email: 'sherryansari870@gmail.com',
-  priceRange: '$$$',
-  currenciesAccepted: 'USD, GBP, EUR, CAD, AED, SAR',
-  paymentAccepted: 'Credit Card, Direct Bank Wire, Stripe, ACH, SEPA, Upwork Enterprise',
+  email: 'sheharyar@sheharyarsiraj.com',
+  priceRange: '$$',
+  currenciesAccepted: 'USD, GBP, EUR, CAD, AED, AUD',
+  paymentAccepted: 'Wise, Direct Bank Wire, Escrow',
   founder: {
     '@id': PERSON_ID
   },
@@ -254,136 +255,25 @@ export const BASE_BUSINESS_ENTITY = {
     addressCountry: 'Pakistan'
   },
   areaServed: [
+    { '@type': 'City', name: 'Dubai' },
+    { '@type': 'Country', name: 'United Arab Emirates', identifier: 'AE' },
     { '@type': 'Country', name: 'United States', identifier: 'US' },
     { '@type': 'Country', name: 'United Kingdom', identifier: 'GB' },
-    { '@type': 'Country', name: 'Germany', identifier: 'DE' },
     { '@type': 'Country', name: 'Canada', identifier: 'CA' },
-    { '@type': 'Country', name: 'United Arab Emirates', identifier: 'AE' },
-    { '@type': 'Country', name: 'Saudi Arabia', identifier: 'SA' },
-    { '@type': 'Country', name: 'Singapore', identifier: 'SG' },
-    { '@type': 'Country', name: 'Malaysia', identifier: 'MY' },
-    { '@type': 'Country', name: 'Australia', identifier: 'AU' },
-    { '@type': 'Country', name: 'Netherlands', identifier: 'NL' },
-    { '@type': 'City', name: 'Dubai' },
-    { '@type': 'City', name: 'Riyadh' },
-    { '@type': 'City', name: 'Jeddah' },
-    { '@type': 'City', name: 'Makkah' },
-    { '@type': 'City', name: 'London' },
-    { '@type': 'City', name: 'Amsterdam' }
+    { '@type': 'Country', name: 'Australia', identifier: 'AU' }
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Enterprise Web & AI Systems Service Catalog',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/services/custom-wordpress-development/#service`,
-          name: 'Custom WordPress Development',
-          description: 'Custom PHP 8.2+ WordPress architecture delivering 95+ Core Web Vitals.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/services/woocommerce-systems-architecture/#service`,
-          name: 'WooCommerce Systems Architecture',
-          description: 'High-concurrency WooCommerce HPOS architectures with custom checkout funnels.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/services/ai-voice-agents/#service`,
-          name: 'Autonomous AI Voice Agents',
-          description: 'Sub-600ms conversational telephony voice agents built on Vapi and Twilio SIP.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/services/ai-chatbots-rag/#service`,
-          name: 'Contextual AI Chatbots & RAG Systems',
-          description: 'Enterprise RAG agents grounded in proprietary business documentation with zero hallucination.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/services/workflow-automation-n8n/#service`,
-          name: 'Workflow Automation & n8n Architecture',
-          description: 'Self-hosted n8n automation clusters orchestrating CRM, payment, and ERP systems.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/services/agentic-ai-applications/#service`,
-          name: 'Agentic AI Systems & Multi-Agent Applications',
-          description: 'Autonomous goal-directed agent architectures with LangGraph, CrewAI, and secure tool calling.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/services/data-science-analytics/#service`,
-          name: 'Data Science Pipelines & Enterprise Analytics',
-          description: 'Automated ETL/ELT pipelines, predictive ML models, and executive BI dashboards.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/services/vibe-coding-engineering/#service`,
-          name: 'Production Vibe Coding & AI Web Systems',
-          description: 'Rapid prompt-driven full-stack application development with zero hallucinations and strict engineering.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/services/custom-saas-mvp-development/#service`,
-          name: 'Custom SaaS Architecture & MVP Development',
-          description: 'Scalable multi-tenant B2B SaaS web applications with Stripe billing, PostgreSQL, and sub-second dashboards.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/services/ai-video-ads-ugc/#service`,
-          name: 'AI Video Ads & Synthetic UGC Creative Production',
-          description: 'High-converting generative AI video ads, hyper-realistic synthetic UGC creators, ElevenLabs voice cloning, and multilingual ad localization.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/white-label/marketing-agencies/#service`,
-          name: 'White-Label WordPress & AI for Marketing Agencies',
-          description: 'Invisible senior technical execution for growth marketing agencies under strict NDA.'
-        }
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          '@id': `${SITE_URL}/white-label/seo-agencies/#service`,
-          name: 'White-Label Technical SEO & Web Engineering',
-          description: 'Code-level Core Web Vitals remediation and programmatic SEO directory engines.'
-        }
+    name: 'Data, AI Automation and WordPress Services',
+    itemListElement: Object.values(OPTIMIZED_SUB_SERVICES).map((svc) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        '@id': `${SITE_URL}/services/${svc.slug}/#service`,
+        name: svc.title,
+        description: svc.metaDescription
       }
-    ]
+    }))
   }
 };
 
@@ -391,8 +281,8 @@ export const BASE_WEBSITE_ENTITY = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   url: `${SITE_URL}/`,
-  name: 'Sheharyar Siraj | AI Automation Architect & WordPress Systems Engineer',
-  description: 'Connected digital systems where WordPress provides the foundation, AI provides intelligence, and automation handles execution.',
+  name: 'Data Analyst and AI Automation Developer | Power BI, n8n, WordPress',
+  description: 'Dashboards, AI agents and WordPress sites that do the work for you. 1,200+ WordPress projects, 20 n8n automation projects, 5+ years.',
   publisher: {
     '@id': PERSON_ID
   }
@@ -495,7 +385,7 @@ export function generateSchemaGraph(route: string): { '@context': string; '@grap
   // 3. Sub-Service Pages (/services/{slug}/)
   if (cleanRoute.startsWith('/services/')) {
     const slug = cleanRoute.replace('/services/', '');
-    const service = SUB_SERVICES[slug];
+    const service = OPTIMIZED_SUB_SERVICES[slug];
 
     if (service) {
       graphNodes.push({
@@ -548,7 +438,7 @@ export function generateSchemaGraph(route: string): { '@context': string; '@grap
   // 4. White-Label Agency Portals (/white-label/{slug}/)
   if (cleanRoute.startsWith('/white-label/')) {
     const slug = cleanRoute.replace('/white-label/', '');
-    const portal = WHITE_LABEL_PORTALS[slug];
+    const portal = OPTIMIZED_WHITE_LABEL[slug];
 
     if (portal) {
       graphNodes.push({
@@ -621,7 +511,7 @@ export function generateSchemaGraph(route: string): { '@context': string; '@grap
   // 6. Regional GEO Location Pages (/locations/{slug}/)
   if (cleanRoute.startsWith('/locations/')) {
     const slug = cleanRoute.replace('/locations/', '');
-    const loc = REGIONAL_LOCATIONS[slug];
+    const loc = OPTIMIZED_LOCATIONS[slug];
 
     if (loc) {
       graphNodes.push({

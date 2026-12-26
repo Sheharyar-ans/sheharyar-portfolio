@@ -54,6 +54,32 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/services/data-science-analytics", "destination": "/services/data-analytics-power-bi/", "permanent": true },
+    { "source": "/services/data-science-analytics/", "destination": "/services/data-analytics-power-bi/", "permanent": true },
+    { "source": "/services/data-analytics-data-science", "destination": "/services/data-analytics-power-bi/", "permanent": true },
+    { "source": "/services/data-analytics-data-science/", "destination": "/services/data-analytics-power-bi/", "permanent": true },
+    { "source": "/services/woocommerce-development", "destination": "/services/woocommerce-systems-architecture/", "permanent": true },
+    { "source": "/services/woocommerce-development/", "destination": "/services/woocommerce-systems-architecture/", "permanent": true },
+    { "source": "/services/ai-video-ads-ugc", "destination": "/services/ai-chatbots-rag/", "permanent": true },
+    { "source": "/services/ai-video-ads-ugc/", "destination": "/services/ai-chatbots-rag/", "permanent": true },
+    { "source": "/services/custom-saas-mvp-development", "destination": "/services/ai-engineering/", "permanent": true },
+    { "source": "/services/custom-saas-mvp-development/", "destination": "/services/ai-engineering/", "permanent": true },
+    { "source": "/locations/uae", "destination": "/locations/dubai/", "permanent": true },
+    { "source": "/locations/uae/", "destination": "/locations/dubai/", "permanent": true },
+    { "source": "/locations/uae-saudi-ai-automation", "destination": "/locations/dubai/", "permanent": true },
+    { "source": "/locations/uae-saudi-ai-automation/", "destination": "/locations/dubai/", "permanent": true },
+    { "source": "/locations/saudi-arabia", "destination": "/locations/", "permanent": true },
+    { "source": "/locations/saudi-arabia/", "destination": "/locations/", "permanent": true },
+    { "source": "/locations/germany", "destination": "/locations/", "permanent": true },
+    { "source": "/locations/germany/", "destination": "/locations/", "permanent": true },
+    { "source": "/locations/singapore", "destination": "/locations/", "permanent": true },
+    { "source": "/locations/singapore/", "destination": "/locations/", "permanent": true },
+    { "source": "/locations/malaysia", "destination": "/locations/", "permanent": true },
+    { "source": "/locations/malaysia/", "destination": "/locations/", "permanent": true },
+    { "source": "/locations/netherlands", "destination": "/locations/", "permanent": true },
+    { "source": "/locations/netherlands/", "destination": "/locations/", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

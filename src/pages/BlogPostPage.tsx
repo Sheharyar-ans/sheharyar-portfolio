@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Tag
 } from 'lucide-react';
+import { FreeDemoCta } from '../components/sections/FreeDemoCta';
 import { SEOHead } from '../components/seo/SEOHead';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { BLOG_POSTS, BlogPost } from '../data/blogData';
@@ -595,29 +596,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ onOpenInquiry }) => 
           </section>
         )}
 
-        {/* Bottom Call to Action */}
-        <div className="mt-16 p-8 sm:p-10 rounded-3xl bg-surface-1 border border-accent/40 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl text-left">
-            <span className="text-xs font-mono text-accent uppercase font-bold tracking-wider">
-              READY TO IMPLEMENT THIS ARCHITECTURE?
-            </span>
-            <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
-              Engineer Your High-Performance Web & AI Stack
-            </h3>
-            <p className="text-xs sm:text-sm text-brand-secondary font-body leading-relaxed">
-              Skip the trial-and-error. Sheharyar Siraj designs and deploys zero-bloat WordPress VIP platforms, sub-600ms AI voice agents, and custom workflow automations for international businesses under strict SLAs.
-            </p>
-          </div>
-
-          <button
-            onClick={onOpenInquiry}
-            className="px-6 py-3.5 rounded-xl bg-accent text-black font-mono text-xs font-bold hover:bg-white transition-all shadow-lg shadow-accent/25 shrink-0 flex items-center gap-2 active:scale-95"
-          >
-            <span>Book Architectural Consultation</span>
-            <ArrowRight size={14} />
-          </button>
-        </div>
-
+        <FreeDemoCta />
       </div>
     </div>
   );

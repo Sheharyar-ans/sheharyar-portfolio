@@ -20,6 +20,7 @@ import {
 import { SEOHead } from '../components/seo/SEOHead';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { AeoDirectAnswer } from '../components/seo/AeoDirectAnswer';
+import { FreeDemoCta } from '../components/sections/FreeDemoCta';
 import { 
   CONTACT_INFO, 
   CERTIFICATIONS, 
@@ -415,38 +416,20 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenIn
         </div>
       </div>
 
-      {/* Bottom CTA */}
-      <div className="rounded-3xl glass-panel p-8 sm:p-12 border border-accent/30 text-center bg-gradient-to-b from-surface-1 to-surface-2 mt-20">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent font-mono text-xs font-bold uppercase tracking-wider mb-4">
-          <Sparkles size={14} />
-          <span>START A VERIFIED ENGAGEMENT</span>
-        </div>
-        <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-white mb-3">
-          Hire a Formally Certified Senior Engineer
-        </h2>
-        <p className="text-xs sm:text-sm text-brand-secondary max-w-2xl mx-auto mb-8 font-body leading-relaxed">
-          Open to Full-Time Remote Roles, Relocation to UAE / Saudi Arabia, Agency White-Label Retainers, and Custom High-Converting Systems Architecture.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <button
-            onClick={onOpenInquiry}
-            type="button"
-            className="px-8 py-3.5 rounded-full bg-accent text-black font-mono text-xs font-bold tracking-wider hover:bg-white transition-all shadow-[0_0_25px_rgba(250,204,21,0.3)] inline-flex items-center gap-2 cursor-pointer"
-          >
-            <span>CONNECT DIRECTLY WITH SHEHARYAR</span>
-            <ArrowUpRight size={15} />
-          </button>
-          <a
-            href={CONTACT_INFO.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3.5 rounded-full bg-surface-2 text-white border border-brand-border/80 font-mono text-xs font-bold tracking-wider hover:border-accent transition-all inline-flex items-center gap-2"
-          >
-            <span>DISCUSS ON WHATSAPP (+92 313 2080033)</span>
-            <ExternalLink size={14} className="text-accent" />
-          </a>
-        </div>
+      <div className="mt-10 p-5 rounded-2xl bg-accent/[0.05] border border-accent/20 text-sm text-brand-secondary leading-relaxed">
+        The full list of 30 certificates (including Google AI) is kept up to date on{' '}
+        <a
+          href={CONTACT_INFO.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent font-mono font-bold underline"
+        >
+          LinkedIn
+        </a>
+        . Below are the verified credentials currently mirrored on this site.
       </div>
+
+      <FreeDemoCta />
     </div>
   );
 };

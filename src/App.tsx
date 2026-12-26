@@ -40,6 +40,8 @@ import { BlogListingPage } from './pages/BlogListingPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { ArchitectureGuidePage } from './pages/ArchitectureGuidePage';
 import { CodeArcadePage } from './pages/CodeArcadePage';
+import { FreeDemoPage } from './pages/FreeDemoPage';
+import { PricingPage } from './pages/PricingPage';
 import { FloatingAiDock } from './components/layout/FloatingAiDock';
 
 const CustomCursor = React.lazy(() =>
@@ -149,14 +151,64 @@ export const App: React.FC = () => {
             element={<ServicesHubPage onOpenInquiry={() => setIsConnectOpen(true)} />}
           />
 
-          {/* Sub-Services */}
+          {/* Lead Magnet & Pricing Pages */}
+          <Route
+            path="/free-demo"
+            element={<FreeDemoPage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+          <Route
+            path="/free-demo/"
+            element={<FreeDemoPage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+          <Route
+            path="/pricing"
+            element={<PricingPage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+          <Route
+            path="/pricing/"
+            element={<PricingPage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+
+          {/* Sub-Services & 301-equivalent SPA redirects */}
           <Route
             path="/services/data-analytics-data-science"
-            element={<Navigate to="/services/data-science-analytics/" replace />}
+            element={<Navigate to="/services/data-analytics-power-bi/" replace />}
           />
           <Route
             path="/services/data-analytics-data-science/"
-            element={<Navigate to="/services/data-science-analytics/" replace />}
+            element={<Navigate to="/services/data-analytics-power-bi/" replace />}
+          />
+          <Route
+            path="/services/data-science-analytics"
+            element={<Navigate to="/services/data-analytics-power-bi/" replace />}
+          />
+          <Route
+            path="/services/data-science-analytics/"
+            element={<Navigate to="/services/data-analytics-power-bi/" replace />}
+          />
+          <Route
+            path="/services/woocommerce-development"
+            element={<Navigate to="/services/woocommerce-systems-architecture/" replace />}
+          />
+          <Route
+            path="/services/woocommerce-development/"
+            element={<Navigate to="/services/woocommerce-systems-architecture/" replace />}
+          />
+          <Route
+            path="/services/ai-video-ads-ugc"
+            element={<Navigate to="/services/ai-chatbots-rag/" replace />}
+          />
+          <Route
+            path="/services/ai-video-ads-ugc/"
+            element={<Navigate to="/services/ai-chatbots-rag/" replace />}
+          />
+          <Route
+            path="/services/custom-saas-mvp-development"
+            element={<Navigate to="/services/ai-engineering/" replace />}
+          />
+          <Route
+            path="/services/custom-saas-mvp-development/"
+            element={<Navigate to="/services/ai-engineering/" replace />}
           />
           <Route
             path="/services/:serviceSlug"

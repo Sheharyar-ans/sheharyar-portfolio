@@ -4,6 +4,7 @@ import { SEOHead } from '../components/seo/SEOHead';
 import { Breadcrumbs } from '../components/seo/Breadcrumbs';
 import { AeoDirectAnswer } from '../components/seo/AeoDirectAnswer';
 import { CASE_STUDIES, CaseStudy } from '../data/portfolioData';
+import { FreeDemoCta } from '../components/sections/FreeDemoCta';
 import { WordPressShowcase } from '../components/sections/WordPressShowcase';
 import { DashboardShowcase } from '../components/sections/DashboardShowcase';
 
@@ -74,13 +75,13 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
       <div className="mt-8 mb-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent font-mono text-xs font-bold uppercase tracking-wider mb-4">
           <Sparkles size={14} />
-          <span>PRODUCTION VERIFICATION HUB</span>
+          <span>SELECTED WORK</span>
         </div>
         <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-4">
-          Architectural <span className="text-accent">Case Studies</span>
+          Work, Dashboards and <span className="text-accent">Sample Builds</span>
         </h1>
         <p className="text-brand-secondary text-base sm:text-xl max-w-3xl leading-relaxed font-body">
-          Documented benchmarks, architectural blueprints, and measurable operational outcomes from 1,200+ projects delivered worldwide.
+          Dashboards, n8n automation projects, and WordPress builds. Speculative website redesigns are clearly labeled as Sample build.
         </p>
       </div>
 
@@ -109,7 +110,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
           'Average 70% reduction in website Time-To-First-Byte (TTFB) and green Core Web Vitals.',
           'Sub-600ms voice conversational latency integrated with live calendar booking.',
           'Over $15,000/year saved in per-task automation fees via self-hosted n8n.',
-          '100% Job Success Score and verified ratings across Upwork and Fiverr.'
+          '1,200+ WordPress projects and 20 n8n automation projects delivered worldwide.'
         ]}
         badge="AEO VERDICT: PRODUCTION BENCHMARKS & CASE STUDIES"
       />
@@ -236,23 +237,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
         ))}
       </div>
 
-      {/* CTA Box */}
-      <div className="mt-16 rounded-3xl glass-panel p-8 sm:p-12 border border-accent/30 text-center bg-gradient-to-b from-surface-1 to-surface-2">
-        <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white mb-3">
-          Have a Complex Technical Challenge?
-        </h2>
-        <p className="content-capsule text-sm sm:text-base text-white/95 font-medium leading-relaxed max-w-2xl mx-auto my-3 p-4 rounded-xl bg-accent/[0.04] border border-accent/20">
-          Sheharyar Siraj architects custom enterprise digital systems, high-concurrency database optimizations, and autonomous AI telephony agents for international founders and digital agencies requiring senior technical leadership under strict bilateral NDAs and guaranteed sprint timelines.
-        </p>
-        <button
-          onClick={onOpenInquiry}
-          type="button"
-          className="px-8 py-3.5 rounded-full bg-accent text-black font-mono text-xs font-bold tracking-wider hover:bg-white transition-all shadow-[0_0_25px_rgba(250,204,21,0.3)] inline-flex items-center gap-2"
-        >
-          <span>SUBMIT PROJECT BRIEF</span>
-          <ArrowUpRight size={15} />
-        </button>
-      </div>
+      <FreeDemoCta />
     </div>
   );
 };
