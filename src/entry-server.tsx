@@ -67,8 +67,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '' || cleanUrl === '/') {
     return {
-      title: 'Data Analyst and AI Automation Developer | Power BI, n8n, WordPress',
-      description: 'Dashboards, AI agents and WordPress sites that do the work for you. 1,200+ WordPress projects, 20 n8n automation projects, 5+ years. Get a free demo.',
+      title: 'Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
+      description: 'AI agent developer building agentic workflows, voice AI agents, RAG chatbots and complete AI products with n8n, LangGraph and vibe coding for agencies and businesses in the US, UK and Gulf.',
       canonical: 'https://sheharyarsiraj.com/',
       schema,
     };
@@ -269,8 +269,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/about') {
     return {
-      title: 'About Sheharyar Siraj | Data Analyst & AI Developer',
-      description: '5+ years of work, 1,200+ WordPress projects, and 20 n8n automation projects. Open to remote work worldwide and relocation to Dubai, UAE.',
+      title: 'About Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
+      description: 'AI Product Engineer & Agentic Workflow Architect shipping complete AI products, agentic workflows, voice AI agents, RAG chatbots, and WordPress systems for US, UK, and Gulf clients.',
       canonical: 'https://sheharyarsiraj.com/about/',
       schema,
     };
@@ -322,8 +322,8 @@ export function getRouteMetadata(url: string) {
   }
 
   return {
-    title: 'Data Analyst and AI Automation Developer | Power BI, n8n, WordPress',
-    description: 'Dashboards, AI agents and WordPress sites that do the work for you. 1,200+ WordPress projects, 20 n8n automation projects, 5+ years.',
+    title: 'Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
+    description: 'AI agent developer building agentic workflows, voice AI agents, RAG chatbots and complete AI products with n8n, LangGraph and vibe coding for agencies and businesses in the US, UK and Gulf.',
     canonical: 'https://sheharyarsiraj.com/',
     schema,
   };

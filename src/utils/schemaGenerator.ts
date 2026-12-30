@@ -91,8 +91,8 @@ export const BASE_PERSON_ENTITY = {
   name: 'Sheharyar Siraj',
   givenName: 'Sheharyar',
   familyName: 'Siraj',
-  jobTitle: 'Data Analyst and AI Automation Developer',
-  description: 'Data analyst and AI automation developer with 5+ years of experience delivering 1,200+ WordPress projects and 20 n8n automation projects worldwide. Open to remote work worldwide and relocation to Dubai, UAE.',
+  jobTitle: 'AI Product Engineer & Agentic Workflow Architect',
+  description: 'AI Product Engineer & Agentic Workflow Architect and ai agent developer building agentic workflows, voice AI agents, RAG chatbots, AI SaaS products, and WordPress systems with n8n, LangGraph, and vibe coding for agencies and businesses in the US, UK, and Gulf. 5+ years experience, 1,200+ WordPress projects, and 20 n8n automation projects.',
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/og-image.png`,
   email: 'sheharyar@sheharyarsiraj.com',
@@ -214,30 +214,33 @@ export const BASE_PERSON_ENTITY = {
     '@id': BUSINESS_ID
   },
   knowsAbout: [
+    'AI Product Engineering',
+    'Agentic Workflow Architecture',
+    'AI Agent Development',
+    'AI SaaS Development',
+    'Vibe Coding',
+    'Claude Code Development',
     'Agentic AI Workflows & Autonomous Tool Calling',
-    'Full-Stack Vibe Coding with LLMs',
-    'WordPress Systems Engineering (Custom Themes & Plugins)',
-    'WooCommerce Architecture & Payment Gateways',
-    'Elementor Pro Advanced Architecture',
-    'AI Voice Agents & Telephony (Vapi, ElevenLabs, Retell AI)',
-    'Contextual AI Chatbots & RAG (Pinecone, pgvector)',
-    'Event-Driven Workflow Automation (n8n, Make.com)',
-    'Python Data Analytics Pipelines & Machine Learning',
-    'Data Cleaning & Business Intelligence Dashboards',
+    'AI Integration Services',
+    'AI Website Development',
+    'WordPress & WooCommerce Development',
+    'Elementor Pro',
+    'AI Voice Agents & Telephony (Vapi, ElevenLabs, Retell AI, Twilio)',
+    'RAG Chatbots & Custom MCP Servers (Pinecone, pgvector)',
+    'Workflow Automation (n8n, Make.com, Zapier)',
+    'LangGraph Multi-Agent Orchestration',
+    'SQL, Power BI, Excel & Python Data Analytics',
     'PHP 8.2+ Object-Oriented Development',
     'TypeScript & React Systems',
-    'Technical SEO, Schema.org Graph & Core Web Vitals',
-    'WordPress Database Cleanup & Malware Recovery',
-    'Generative Engine Optimization (GEO)',
-    'Answer Engine Optimization (AEO)'
+    'WordPress Database Cleanup & Security Hardening'
   ]
 };
 
 export const BASE_BUSINESS_ENTITY = {
   '@type': 'ProfessionalService',
   '@id': BUSINESS_ID,
-  name: 'Sheharyar Siraj - Data Analytics, AI Automation and WordPress',
-  description: 'Power BI dashboards, data science, n8n workflow automation, AI receptionists, AI chatbots, and custom WordPress and WooCommerce development.',
+  name: 'Sheharyar Siraj - AI Product Engineer & Agentic Workflow Architect',
+  description: 'AI agent developer building agentic workflows, voice AI agents, RAG chatbots, custom MCP servers, AI SaaS products, data analytics dashboards, and WordPress and WooCommerce sites.',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/favicon.svg`,
   image: `${SITE_URL}/og-image.webp`,
@@ -281,8 +284,8 @@ export const BASE_WEBSITE_ENTITY = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   url: `${SITE_URL}/`,
-  name: 'Data Analyst and AI Automation Developer | Power BI, n8n, WordPress',
-  description: 'Dashboards, AI agents and WordPress sites that do the work for you. 1,200+ WordPress projects, 20 n8n automation projects, 5+ years.',
+  name: 'Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
+  description: 'AI agent developer building agentic workflows, voice AI agents, RAG chatbots and complete AI products with n8n, LangGraph and vibe coding for agencies and businesses in the US, UK and Gulf.',
   publisher: {
     '@id': PERSON_ID
   }
@@ -332,8 +335,8 @@ export function generateSchemaGraph(route: string): { '@context': string; '@grap
       '@type': 'ProfilePage',
       '@id': `${SITE_URL}/#webpage`,
       url: `${SITE_URL}/`,
-      name: 'Sheharyar Siraj | AI Automation Architect & WordPress Systems Engineer',
-      description: 'Connected digital systems where WordPress provides the foundation, AI provides intelligence, and automation handles execution. 1,200+ projects delivered worldwide.',
+      name: 'Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
+      description: 'AI agent developer building agentic workflows, voice AI agents, RAG chatbots and complete AI products with n8n, LangGraph and vibe coding for agencies and businesses in the US, UK and Gulf.',
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': PERSON_ID },
       mainEntity: {

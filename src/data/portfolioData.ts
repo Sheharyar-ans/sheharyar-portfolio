@@ -80,9 +80,9 @@ export interface FaqItem {
 
 export const CONTACT_INFO = {
   name: 'Sheharyar Siraj',
-  title: 'Data Analyst and AI Automation Developer',
-  secondaryTitle: 'Power BI, SQL, Excel, n8n, AI Agents, WordPress and WooCommerce',
-  tagline: 'Data analyst and AI automation developer with 5+ years of experience. 1,200+ WordPress projects and 20 n8n automation projects delivered worldwide.',
+  title: 'AI Product Engineer & Agentic Workflow Architect',
+  secondaryTitle: 'AI Agent Developer | n8n, Voice AI, RAG, Vibe Coding, Power BI & WordPress',
+  tagline: 'AI Product Engineer & Agentic Workflow Architect with 5+ years of experience. 1,200+ WordPress projects and 20 n8n automation projects delivered worldwide.',
   phone: '+92 313 2080033',
   phoneRaw: '923132080033',
   whatsappUrl: 'https://wa.me/923132080033?text=Hi%20Sheharyar,%20I%20would%20like%20to%20request%20a%20free%20demo.',
@@ -606,9 +606,9 @@ export const EDUCATION: EducationItem[] = [
 export const TIMELINE: TimelineItem[] = [
   {
     year: 'March 2024 - Present',
-    title: 'AI Automation Specialist & Senior WordPress Developer',
+    title: 'AI Product Engineer & Agentic Workflow Architect',
     company: 'Upwork',
-    role: 'AI Automation Specialist (n8n, Make.com) & Senior WordPress Developer',
+    role: 'AI Agent Developer (n8n, Make.com) & WordPress Developer',
     location: 'Remote (Serving Global Clients: US, UK, UAE, EU)',
     desc: 'Delivering remote AI workflow automation and custom WordPress work for international business owners and agencies across eCommerce, real estate, healthcare, and B2B SaaS.',
     highlights: [
@@ -661,9 +661,9 @@ export const TIMELINE: TimelineItem[] = [
   },
   {
     year: 'January 2023 - April 2024',
-    title: 'Senior WordPress Developer',
+    title: 'Lead WordPress Developer',
     company: 'UMW Media',
-    role: 'Senior WordPress Developer',
+    role: 'Lead WordPress Developer',
     location: 'Karachi Division, Sindh, Pakistan',
     desc: 'Led WordPress development projects with a primary focus on custom design, performance optimization, responsive fidelity, and client satisfaction.',
     highlights: [
@@ -720,7 +720,7 @@ export const TESTIMONIALS: Testimonial[] = [];
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What does Sheharyar Siraj do?',
-    answer: 'I am a data analyst and AI automation developer based in Karachi, Pakistan. I build Power BI dashboards, SQL and Excel reports, Python data science models, n8n and Make.com automations, AI receptionists, AI chatbots, and custom WordPress and WooCommerce websites for businesses and agencies.',
+    answer: 'I am an AI Product Engineer & Agentic Workflow Architect based in Karachi, Pakistan. I build agentic workflows with n8n, Make.com, and Zapier, voice AI agents with Vapi and Twilio, RAG chatbots and custom MCP servers, complete AI products via vibe coding and Claude Code, Power BI, SQL, and Python dashboards, and WordPress and WooCommerce sites.',
   },
   {
     question: 'How much experience do you have?',

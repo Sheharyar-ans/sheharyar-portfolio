@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = () => {
               <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_#FACC15]" />
             </Link>
             <div className="text-xs font-mono text-accent">
-              Data Analyst and AI Automation Developer
+              AI Product Engineer &amp; Agentic Workflow Architect
             </div>
             <p className="text-xs sm:text-sm text-brand-secondary leading-relaxed max-w-sm">
               1,200+ WordPress projects, 20 n8n automation projects, and 5+ years of work. Open to

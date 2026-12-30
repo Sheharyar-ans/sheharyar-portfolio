@@ -41,12 +41,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
     '@type': 'ProfilePage',
     '@id': 'https://sheharyarsiraj.com/about/#profilepage',
     url: 'https://sheharyarsiraj.com/about/',
-    name: 'About Sheharyar Siraj | Senior WordPress Developer & Agentic AI Automation Engineer',
+    name: 'About Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
     mainEntity: {
       '@type': 'Person',
       '@id': 'https://sheharyarsiraj.com/#person',
       name: 'Sheharyar Siraj',
-      jobTitle: 'Senior WordPress Developer & Agentic AI Automation Engineer',
+      jobTitle: 'AI Product Engineer & Agentic Workflow Architect',
       email: 'sheharyar@sheharyarsiraj.com',
       telephone: '+923132080033',
       address: {
@@ -157,8 +157,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
   return (
     <div className="pt-28 pb-20 px-4 sm:px-8 max-w-7xl mx-auto">
       <SEOHead
-        title="About Sheharyar Siraj | Senior WordPress Developer & Agentic AI Engineer"
-        description="Learn about Sheharyar Siraj: 5+ years remote experience, 1,200+ projects delivered worldwide, n8n automations, Vapi voice agents, Elementor Pro, and full-stack vibe coding."
+        title="About Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect"
+        description="AI Product Engineer & Agentic Workflow Architect shipping complete AI products, agentic workflows, voice AI agents, RAG chatbots, and WordPress systems for US, UK, and Gulf clients."
         canonicalUrl="https://sheharyarsiraj.com/about/"
         schema={aboutSchema}
       />
@@ -169,40 +169,40 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
       <div className="mt-8 mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent font-mono text-xs font-bold uppercase tracking-wider mb-4">
           <Award size={14} />
-          <span>VERIFIED SENIOR ENGINEER & AGENTIC AI ARCHITECT</span>
+          <span>AI PRODUCT ENGINEER &amp; AGENTIC WORKFLOW ARCHITECT</span>
         </div>
         <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
           About <span className="text-accent">Sheharyar Siraj</span>
         </h1>
         <p className="text-brand-secondary text-base sm:text-xl max-w-4xl leading-relaxed font-body">
-          Senior WordPress Developer & Agentic AI Automation Engineer with over 5 years of commercial experience delivering 1,200+ high-converting websites, custom web applications, and automated workflows across the USA, UK, UAE, Saudi Arabia, Ireland, and Europe.
+          I am an AI Product Engineer &amp; Agentic Workflow Architect shipping complete AI products end to end. My own websites and client systems are built with AI-assisted development, paired with agentic workflows, voice AI agents, RAG chatbots, data analytics dashboards, and WordPress and WooCommerce builds for businesses and agencies across the US, UK, Dubai, Canada, Australia, and Europe.
         </p>
 
         {/* Relocation & Status Banner */}
         <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono">
           <span className="px-3 py-1 rounded-md bg-accent/15 border border-accent/30 text-accent flex items-center gap-1.5 font-bold">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-            OPEN TO FULL-TIME REMOTE & ON-SITE RELOCATION (UAE / KSA)
+            OPEN TO REMOTE WORK WORLDWIDE &amp; RELOCATION TO DUBAI, UAE
           </span>
           <span className="px-3 py-1 rounded-md bg-surface-2 border border-brand-border/60 text-white flex items-center gap-1.5">
             <MapPin size={13} className="text-accent" />
-            Karachi West District, Sindh, Pakistan
+            Karachi, Pakistan
           </span>
           <span className="px-3 py-1 rounded-md bg-surface-2 border border-brand-border/60 text-white flex items-center gap-1.5">
             <Briefcase size={13} className="text-accent" />
-            White-Label Agency Retainers & Custom Projects
+            White-Label AI Automation &amp; Custom Projects
           </span>
         </div>
       </div>
 
       {/* AEO Direct Answer */}
       <AeoDirectAnswer
-        summary="Sheharyar Siraj is a Senior WordPress Developer, Data Analytics & Power BI Consultant, and Agentic AI Automation Engineer with 5+ years of remote experience and 1,200+ verified projects delivered worldwide across Upwork, direct contracts, and white-label agency execution. He specializes in full-stack WordPress and WooCommerce engineering, Elementor Pro, Power BI KPI dashboards, Python data science and SQL ETL pipelines, sub-300ms AI voice agents using Vapi and ElevenLabs, event-driven n8n/Make backend workflows, and full-stack vibe coding for rapid MVP launches."
+        summary="Sheharyar Siraj is an AI Product Engineer & Agentic Workflow Architect with 5+ years of commercial experience delivering 1,200+ WordPress projects and 20 n8n automation projects worldwide. He ships complete AI products end to end using AI-assisted development (vibe coding and Claude Code), agentic workflow automation with n8n, Make.com, Zapier, and LangGraph, voice AI agents with Vapi and Twilio, RAG chatbots and custom MCP servers, SQL, Power BI, and Python data analytics, and WordPress and WooCommerce development."
         keyTakeaways={[
-          '5+ Years of hands-on remote engineering for global founders and enterprise teams in the USA, UK, UAE, KSA, and Europe.',
-          '1,200+ WordPress projects and 20 n8n automation projects delivered across 5+ years for clients in the US, UK, Dubai, Canada, Australia, and Europe.',
-          'Real Business Impact: 20% Q1 business growth for UAE enterprises, 30%-60% reduction in manual labor, and 40% faster page speeds.',
-          'Open to Full-Time Remote Engineering Roles, Relocation to UAE or Saudi Arabia, and White-Label Agency Retainers.'
+          '5+ years of commercial delivery for businesses and agencies in the US, UK, Dubai, Canada, Australia, and Europe.',
+          '1,200+ WordPress projects and 20 n8n automation projects delivered worldwide.',
+          'Real outcomes: manual workload cut by 30 to 60 percent, up to 30% organic traffic growth, and 40% faster page loads.',
+          'Open to remote work worldwide and relocation to Dubai, UAE.'
         ]}
         badge="AEO PROFILE SUMMARY: SHEHARYAR SIRAJ"
       />

@@ -25,8 +25,8 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <>
       <SEOHead
-        title="Data Analyst and AI Automation Developer | Power BI, n8n, WordPress"
-        description="Dashboards, AI agents and WordPress sites that do the work for you. 1,200+ WordPress projects, 20 n8n automation projects, 5+ years. Get a free demo."
+        title="Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect"
+        description="AI agent developer building agentic workflows, voice AI agents, RAG chatbots and complete AI products with n8n, LangGraph and vibe coding for agencies and businesses in the US, UK and Gulf."
         canonicalUrl="https://sheharyarsiraj.com/"
         schema={homeSchema}
       />

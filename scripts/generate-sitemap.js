@@ -64,6 +64,7 @@ const SITEMAP_CONFIG = [
 
   // Blog Hub + Buyer-Intent Guides (Newest first)
   { url: '/blog/', priority: '0.85', changefreq: 'weekly' },
+  { url: '/blog/hire-ai-agent-developer-for-small-business/', priority: '0.9', changefreq: 'monthly' },
   { url: '/blog/whatsapp-ai-chatbot-for-real-estate-leads/', priority: '0.85', changefreq: 'monthly' },
   { url: '/blog/excel-to-power-bi-when-to-switch/', priority: '0.85', changefreq: 'monthly' },
   { url: '/blog/how-much-does-a-wordpress-website-cost-in-2027/', priority: '0.85', changefreq: 'monthly' },

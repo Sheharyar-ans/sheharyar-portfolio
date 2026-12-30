@@ -152,7 +152,7 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenIn
       '@type': 'Person',
       '@id': 'https://sheharyarsiraj.com/#person',
       name: 'Sheharyar Siraj',
-      jobTitle: 'Senior WordPress Developer & Agentic AI Automation Engineer',
+      jobTitle: 'AI Product Engineer & Agentic Workflow Architect',
       hasCredential: credentialsWithMeta.map((cred) => ({
         '@type': 'EducationalOccupationalCredential',
         name: cred.title,

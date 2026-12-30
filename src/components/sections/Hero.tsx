@@ -94,7 +94,7 @@ export const Hero: React.FC<HeroProps> = () => {
 
         <div className="max-w-xl mx-auto relative z-10 flex flex-col items-center text-center">
           <span className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase mb-2">
-            DATA ANALYST &amp; AI AUTOMATION DEVELOPER
+            AI PRODUCT ENGINEER &amp; AGENTIC WORKFLOW ARCHITECT
           </span>
 
           <p className="font-heading font-black uppercase tracking-tight leading-[0.96] text-[10.5vw] sm:text-5xl bg-gradient-to-b from-[#646973] via-[#d7e2ea] to-accent bg-clip-text text-transparent mb-4">
@@ -105,7 +105,7 @@ export const Hero: React.FC<HeroProps> = () => {
           <div className="relative w-[240px] sm:w-[290px] mx-auto mb-4">
             <img
               src="/assets/images/sheharyar-portrait-nobg.webp"
-              alt="Sheharyar Siraj, data analyst and AI automation developer"
+              alt="Sheharyar Siraj, AI Product Engineer and Agentic Workflow Architect"
               width={290}
               height={290}
               fetchPriority="high"
@@ -119,8 +119,8 @@ export const Hero: React.FC<HeroProps> = () => {
           </div>
 
           <p className="text-xs sm:text-sm text-[#D7E2EA] font-normal leading-relaxed max-w-md mb-2">
-            1,200+ WordPress projects, 20 n8n automation projects, 5+ years, clients in US, UK,
-            Dubai, Canada, Australia.
+            AI agent developer building agentic workflows, voice AI agents, RAG chatbots, data
+            analytics, and WordPress and WooCommerce systems for the US, UK, and Gulf.
           </p>
 
           <p className="text-[11px] font-mono text-brand-muted mb-6">
@@ -151,7 +151,7 @@ export const Hero: React.FC<HeroProps> = () => {
               01 / WHAT I BUILD
             </span>
             <h2 className="font-heading text-xl font-black text-white leading-tight mb-3">
-              Dashboards, AI agents and WordPress sites that do the work for you.
+              AI Product Engineer &amp; Agentic Workflow Architect
             </h2>
             <div className="divide-y divide-white/[0.08] border-t border-white/[0.08]">
               <Link to="/services/data-analytics-power-bi/" className="py-2.5 flex items-baseline gap-3 group">
@@ -261,10 +261,13 @@ export const Hero: React.FC<HeroProps> = () => {
             </div>
 
             <div className="flex justify-between items-end gap-4 relative z-40 pb-14">
-              <div className="max-w-[360px] space-y-1.5">
+              <div className="max-w-[390px] space-y-1.5">
+                <p className="text-xs font-mono text-accent uppercase tracking-wider">
+                  AI Product Engineer &amp; Agentic Workflow Architect
+                </p>
                 <p className="text-[#D7E2EA] font-light tracking-wide leading-snug text-sm md:text-[15px]">
-                  1,200+ WordPress projects, 20 n8n automation projects, 5+ years, clients in US,
-                  UK, Dubai, Canada, Australia.
+                  AI automation, voice AI agents, RAG chatbots, data analytics, and WordPress and
+                  WooCommerce builds. 1,200+ WordPress projects, 20 n8n projects, 5+ years.
                 </p>
                 <p className="text-[11px] font-mono text-brand-muted">
                   Open to remote work worldwide and relocation to Dubai, UAE.
@@ -306,7 +309,7 @@ export const Hero: React.FC<HeroProps> = () => {
             >
               <img
                 src="/assets/images/sheharyar-portrait-nobg.webp"
-                alt="Sheharyar Siraj, data analyst and AI automation developer"
+                alt="Sheharyar Siraj, AI Product Engineer and Agentic Workflow Architect"
                 className="w-full h-auto object-contain drop-shadow-[0_24px_75px_rgba(0,0,0,0.92)] select-none"
                 draggable={false}
               />
@@ -325,14 +328,14 @@ export const Hero: React.FC<HeroProps> = () => {
             <div className="max-w-7xl w-full mx-auto px-10 grid grid-cols-12">
               <div className="col-span-6 text-left max-h-[calc(100svh-128px)] flex flex-col justify-center">
                 <span className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase block mb-2">
-                  01 / WHAT I BUILD
+                  01 / AI PRODUCT ENGINEER &amp; AGENTIC WORKFLOW ARCHITECT
                 </span>
                 <h1 className="font-heading text-[clamp(1.65rem,3.3vh,2.55rem)] font-black text-white tracking-tight leading-[1.06] mb-3">
-                  Dashboards, AI agents and WordPress sites <span className="text-accent">that do the work for you.</span>
+                  AI Product Engineer &amp; <span className="text-accent">Agentic Workflow Architect.</span>
                 </h1>
                 <p className="text-[clamp(0.76rem,1.45vh,0.92rem)] text-brand-secondary leading-relaxed mb-4 max-w-xl">
-                  Plain, dependable builds covering Power BI reporting, n8n and voice automation,
-                  and fast WordPress and WooCommerce sites.
+                  Complete AI products, agentic workflows, voice AI agents, RAG chatbots, data
+                  analytics, and WordPress and WooCommerce systems for agencies and businesses.
                 </p>
                 <div className="divide-y divide-white/[0.1] border-t border-b border-white/[0.1]">
                   <Link

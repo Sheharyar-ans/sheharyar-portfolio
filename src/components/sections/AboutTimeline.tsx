@@ -28,8 +28,8 @@ export const AboutTimeline: React.FC = () => {
 
             <div className="space-y-4 text-sm sm:text-base text-brand-secondary leading-relaxed">
               <p>
-                I&apos;m <strong className="text-white font-semibold">Sheharyar Siraj</strong>, a
-                Senior WordPress Developer and Agentic AI Automation Engineer based in Karachi,
+                I&apos;m <strong className="text-white font-semibold">Sheharyar Siraj</strong>, an
+                AI Product Engineer &amp; Agentic Workflow Architect based in Karachi,
                 Pakistan.
               </p>
               <p>
