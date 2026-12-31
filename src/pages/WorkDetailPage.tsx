@@ -188,6 +188,18 @@ export const WorkDetailPage: React.FC<WorkDetailPageProps> = () => {
               <span>{item.outcomeNote}</span>
             </div>
 
+            {item.liveUrl && (
+              <a
+                href={item.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent text-black hover:bg-white transition-colors text-xs font-mono font-bold mr-3 mt-2"
+              >
+                <span>View live website</span>
+                <ExternalLink size={12} />
+              </a>
+            )}
+
             {item.githubUrl && (
               <a
                 href={item.githubUrl}

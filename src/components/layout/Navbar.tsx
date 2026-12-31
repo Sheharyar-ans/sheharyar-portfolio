@@ -53,7 +53,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const allServices = [...dataAndAiServices, ...webAndEngServices];
 
   const workCategoryItems = [
-    { label: 'SaaS & AI Products', desc: 'Offline apps, CRMs & SaaS kits', slug: 'saas-products' },
+    { label: 'SaaS & AI Products', desc: 'Real dashboards & business apps', slug: 'saas-products' },
+    { label: 'AI-Powered Websites', desc: 'Live AI web apps & calculators', slug: 'ai-websites' },
     { label: 'AI Automation & Agents', desc: 'Real n8n diagrams & voice AI', slug: 'ai-automation' },
     { label: 'Dashboards & Excel', desc: 'Power BI & KPI models', slug: 'dashboards' },
     { label: 'Data Science & ML', desc: 'Churn prediction & A/B testing', slug: 'data-science' },

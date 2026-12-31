@@ -252,6 +252,32 @@ export const App: React.FC = () => {
             element={<LocationPage onOpenInquiry={() => setIsConnectOpen(true)} />}
           />
 
+          {/* Redirects for retired SaaS cover slugs */}
+          <Route
+            path="/work/saas-products/auto-detailing-crm-pro"
+            element={<Navigate to="/work/saas-products/" replace />}
+          />
+          <Route
+            path="/work/saas-products/auto-detailing-crm-pro/"
+            element={<Navigate to="/work/saas-products/" replace />}
+          />
+          <Route
+            path="/work/saas-products/home-bakery-profit-pro"
+            element={<Navigate to="/work/saas-products/" replace />}
+          />
+          <Route
+            path="/work/saas-products/home-bakery-profit-pro/"
+            element={<Navigate to="/work/saas-products/" replace />}
+          />
+          <Route
+            path="/work/saas-products/barbershop-booking-commission-toolkit"
+            element={<Navigate to="/work/saas-products/" replace />}
+          />
+          <Route
+            path="/work/saas-products/barbershop-booking-commission-toolkit/"
+            element={<Navigate to="/work/saas-products/" replace />}
+          />
+
           {/* Scalable Work Portfolio Hub, Categories & Individual Project Pages */}
           <Route
             path="/work"

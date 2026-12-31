@@ -33,7 +33,7 @@ export const WorkHubPage: React.FC<WorkHubPageProps> = () => {
         <header className="max-w-4xl text-left space-y-5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/30 text-[11px] font-mono font-bold text-accent uppercase tracking-widest">
             <Layers size={13} />
-            <span>{WORK_ITEMS.length} Portfolio Items Across 5 Categories</span>
+            <span>{WORK_ITEMS.length} Portfolio Items Across {WORK_CATEGORIES.length} Categories</span>
           </div>
           <h1 className="font-heading text-3xl sm:text-5xl font-black text-white leading-tight">
             Portfolio of SaaS products, n8n automations, dashboards and websites

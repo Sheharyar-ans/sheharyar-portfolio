@@ -3,6 +3,7 @@ import { WORDPRESS_PROJECTS } from './wordpressPortfolioData';
 
 export type WorkCategorySlug =
   | 'saas-products'
+  | 'ai-websites'
   | 'ai-automation'
   | 'dashboards'
   | 'data-science'
@@ -70,6 +71,7 @@ export interface WorkItem {
   relatedToolSlug?: string;
   relatedToolLabel?: string;
   githubUrl?: string;
+  liveUrl?: string;
   faqs: WorkFaq[];
 }
 
@@ -128,6 +130,42 @@ export const WORK_CATEGORIES: WorkCategory[] = [
       {
         question: 'How do we start a custom product or MVP build?',
         answer: 'Request a free demo through /free-demo/. We map your core user flow, I show a working sample of the key screen or automation first, and you pay only after approving the direction.'
+      }
+    ]
+  },
+  {
+    slug: 'ai-websites',
+    title: 'AI-Powered Websites',
+    shortTitle: 'AI Websites',
+    eyebrow: 'AI-BUILT WEB APPS & INTERACTIVE SITES',
+    h1: 'AI-powered websites, calculator suites and interactive web apps',
+    metaTitle: 'AI-Powered Websites & Web Apps Portfolio | Sheharyar Siraj',
+    metaDescription: 'Portfolio of live AI-built websites including sheharyarsiraj.com, GulfCalc, TenantNotice, AIO Calculator, 3D showcase sites, and top WordPress builds.',
+    intro: 'Live web platforms built end to end with AI-assisted development, clean frontend engineering, client-side calculation engines, and conversion-focused WordPress layouts.',
+    directAnswer: 'This category showcases real AI-built websites and interactive web platforms engineered by Sheharyar Siraj, including sheharyarsiraj.com, GulfCalc, TenantNotice, AIO Calculator, Strata Build 3D, Lumiere Dental Studio, and selected business websites.',
+    homepageSubtitle: 'Live AI-built websites, multi-country calculator suites, legal document tools, and fast interactive showcases.',
+    viewAllLabel: 'View all AI websites',
+    relatedServiceSlug: 'vibe-coding-engineering',
+    relatedServiceLabel: 'Vibe Coding Developer',
+    secondaryServiceSlug: 'ai-product-engineering',
+    secondaryServiceLabel: 'AI Product Engineering & MVPs',
+    keywords: ['AI website developer', 'vibe coding portfolio', 'AI-powered websites', 'calculator web app developer', 'Claude Code developer'],
+    faqs: [
+      {
+        question: 'Are these AI-powered websites actually live?',
+        answer: 'Yes. Platforms like sheharyarsiraj.com, gulfcalc.tech, tenantnotice.online, aio-calculator.com, Strata Build, and Lumiere Dental Studio are all live web builds captured directly from the real site.'
+      },
+      {
+        question: 'Do you build custom web tools and calculators alongside marketing sites?',
+        answer: 'Yes. I build both conversion-focused websites and interactive browser-side calculator engines, legal/document generators, and 3D product showcases.'
+      },
+      {
+        question: 'Can you convert or rescue a vibe coded website into production?',
+        answer: 'Yes. I review, fix layout or data issues, add clean SEO/schema markup, optimize mobile speed, and launch AI-built sites reliably on Hostinger, Cloudflare Pages, or WordPress.'
+      },
+      {
+        question: 'Can you also pair WordPress or WooCommerce with AI features?',
+        answer: 'Yes. WordPress sites can connect directly to RAG chatbots, WhatsApp booking, voice AI receptionists, and n8n automation workflows.'
       }
     ]
   },
@@ -441,155 +479,359 @@ const MANUAL_WORK_ITEMS: WorkItem[] = [
     ]
   },
   {
-    slug: 'auto-detailing-crm-pro',
+    slug: 'salonpulse-2027-pro',
     category: 'saas-products',
-    title: 'Auto Detailing CRM & Vehicle Quote Pro',
-    shortTitle: 'Auto Detailing CRM',
-    badge: 'AUTO DETAILING • QUOTE MATRIX',
+    title: 'SalonPulse 2027 Pro: Beauty Studio Booking, Booth Rent & Cashbook',
+    shortTitle: 'SalonPulse 2027 Pro',
+    badge: 'SALON OPS • BOOTH RENT • P&L',
     buildLabel: 'Product Build',
-    image: '/assets/images/work/auto-detailing-crm-pro.webp',
-    imageAlt: 'Auto Detailing CRM and Quote Pro showing vehicle-size pricing matrix, job P&L, and 90-day wash recall tracker',
-    shortDesc: 'Vehicle-size quote matrix, client and fleet log, chemical plus labor job P&L, ceramic coating upsells, and 90-day wash recall tracking.',
-    tools: ['Microsoft Excel', 'Google Sheets', 'Pricing Matrix', 'Job P&L', 'WhatsApp Templates'],
+    image: '/assets/images/work/salonpulse-2027-pro.webp',
+    imageAlt: 'SalonPulse 2027 Pro live dashboard showing service revenue, booth rent expenses, monthly cashflow chart, and rebooking alerts',
+    shortDesc: 'Offline salon and studio dashboard tracking service and retail revenue, booth rent vs profit, client rebooking due alerts, and appointment scheduling.',
+    tools: ['HTML/CSS/JS', 'IndexedDB', 'Cashflow Charts', 'Booking Log', 'Excel Sync'],
     publishPage: true,
     schemaType: 'SoftwareApplication',
     applicationCategory: 'BusinessApplication',
-    metaTitle: 'Auto Detailing CRM & Quote Matrix | Sheharyar Siraj',
-    metaDescription: 'Portfolio build: auto detailing CRM with Sedan and SUV quote matrix, ceramic coating upsells, chemical and labor job P&L, and 90-day recall log.',
-    directAnswer: 'Auto Detailing CRM & Quote Pro helps mobile detailers and detailing studios price jobs accurately by vehicle size, measure real chemical and labor profit per ticket, and trigger 90-day maintenance recalls.',
-    problem: 'Detailers often underquote SUVs and neglected interiors, forget to count ceramic coating consumables, and fail to follow up with past customers for maintenance washes.',
-    solution: 'I built a unified Excel and Google Sheets suite featuring a Sedan/SUV/Truck quote matrix, fleet CRM log, per-job chemical plus labor P&L calculator, 90-day recall schedule, and 8 WhatsApp quote scripts.',
-    architectureSummary: 'Relational spreadsheet model connecting vehicle classes, package add-ons, consumable cost inputs, and customer last-visit dates to flag due repeat washes automatically.',
+    metaTitle: 'SalonPulse 2027 Salon Dashboard | Sheharyar Siraj',
+    metaDescription: 'Real dashboard screenshot: offline salon and beauty studio app tracking bookings, booth rent, retail mix, rebooking alerts, and monthly profit.',
+    directAnswer: 'SalonPulse 2027 Pro is a real offline-first salon and beauty studio dashboard designed to track service and retail revenue, booth rent expenses, overdue client rebooking alerts, and tax reserves without monthly software fees.',
+    problem: 'Independent salons and beauty studios lose repeat appointments and miscalculate booth-rent profitability when bookings, tips, retail products, and supply expenses sit inside paper logs.',
+    solution: 'I built an interactive browser dashboard displaying monthly studio cashflow, service mix breakdowns (hair, lash/brow, facial, nails), low-stock alerts, overdue rebooking queues, and local PC database backups.',
+    architectureSummary: 'Responsive local-first web application powered by IndexedDB storage, Starter/Pro workspace modes, dynamic SVG cashflow charts, and CSV/Excel ledger export.',
     highlights: [
-      'Dynamic quote matrix scaled across Sedan, SUV, and XL vehicle tiers',
-      'Ceramic coating and paint correction upsell tracking',
-      'Job-level P&L factoring chemical consumption and technician labor',
-      'Client and fleet service history with automatic 90-day wash recall dates',
-      '8 ready-to-send WhatsApp quote, confirmation, and review scripts'
+      'Service plus retail revenue summary separating tips and net studio profit',
+      'Monthly cashflow comparison charting income vs booth rent and supplies',
+      'Revenue goal bar and service mix donut across hair, lash, facial, and nail categories',
+      'Automatic alerts flagging clients overdue for rebooking beyond 35 days',
+      'Low backbar stock reminders and upcoming appointment schedule panel'
     ],
     deliverables: [
-      'Vehicle-Size Quote Matrix & Package Builder',
-      'Client & Fleet CRM History Sheet',
-      'Chemical + Labor Profit Calculator',
-      '90-Day Recall Dashboard & WhatsApp Script Kit'
+      'Interactive Offline Salon Management Dashboard',
+      'Booking, Client Formula & Booth Rent Ledger Views',
+      'Local IndexedDB Backup & CSV Export Flow',
+      'Companion Structured Spreadsheet Model'
     ],
-    outcomeNote: 'Honest build note: Independent Product Build designed as a practical operations template for detailing studios and mobile car wash teams.',
-    relatedServiceSlug: 'excel-automation-data-cleaning',
-    relatedServiceLabel: 'Excel Automation & Data Cleaning',
+    outcomeNote: 'Honest build note: Independent Product Build shown with real screenshot captured directly from the live dashboard app using sample studio data.',
+    relatedServiceSlug: 'ai-product-engineering',
+    relatedServiceLabel: 'AI Product Engineering & MVPs',
     faqs: [
       {
-        question: 'Can you automate the 90-day wash recall messages?',
-        answer: 'Yes. Connecting this sheet to n8n and WhatsApp Business API sends automatic maintenance reminders without manual copy-paste.'
+        question: 'Can you connect this salon dashboard to WhatsApp or AI booking calls?',
+        answer: 'Yes. Appointment booking flows via WhatsApp or Vapi voice receptionists can log directly into a live database or Google Sheet powering this exact dashboard.'
       },
       {
-        question: 'Does it track repeat fleet accounts as well as individual cars?',
-        answer: 'Yes. Clients and fleets share one structured directory with vehicle count, service dates, and lifetime spend.'
+        question: 'Does it work offline without cloud subscriptions?',
+        answer: 'Yes. All client formulas, bookings, and ledgers live locally inside the browser vault with one-click JSON backup.'
       },
       {
-        question: 'Can it be built directly onto a detailing website?',
-        answer: 'Yes. I can convert the quote matrix into an interactive WordPress or React estimator that captures leads right into your CRM.'
+        question: 'Can it be tailored for multi-branch barbershops or spas?',
+        answer: 'Yes. Request a free demo to explore multi-staff commissions, branch comparisons, and cloud sync options.'
       }
     ]
   },
   {
-    slug: 'home-bakery-profit-pro',
+    slug: 'paygrid-2027-pro',
     category: 'saas-products',
-    title: 'Home Bakery Profit & Recipe Costing Pro',
-    shortTitle: 'Home Bakery Profit Pro',
-    badge: 'RECIPE COSTING • ORDER LOG',
+    title: 'PayGrid 2027 Pro: Team Timesheet, Overtime & Pay Stub OS',
+    shortTitle: 'PayGrid 2027 Pro',
+    badge: 'PAYROLL OPS • OVERTIME • PAY STUBS',
     buildLabel: 'Product Build',
-    image: '/assets/images/work/home-bakery-profit-pro.webp',
-    imageAlt: 'Home Bakery Profit and Recipe Pro showing ingredient cost calculator, cake pricing, and custom order deposit log',
-    shortDesc: 'Ingredient-level recipe costing, packaging and labor markup, custom cake order deposit log, and bakery profit dashboard.',
-    tools: ['Microsoft Excel', 'Google Sheets', 'Cost Calculator', 'Margin P&L', 'Order Tracker'],
+    image: '/assets/images/work/paygrid-2027-pro.webp',
+    imageAlt: 'PayGrid 2027 Pro live payroll dashboard showing weekly timesheets, automatic 1.5x overtime calculation, employer cost, and pay stub generator',
+    shortDesc: 'Small-business payroll register calculating gross pay, 1.5x overtime hours over 40 hrs/week, employer tax burden, PDF pay stubs, and WhatsApp stubs.',
+    tools: ['HTML/CSS/JS', 'Payroll Logic', 'PDF Pay Stubs', 'WhatsApp Alerts', 'CSV Export'],
     publishPage: true,
     schemaType: 'SoftwareApplication',
     applicationCategory: 'BusinessApplication',
-    metaTitle: 'Home Bakery Recipe Costing & CRM | Sheharyar Siraj',
-    metaDescription: 'Portfolio build: recipe costing calculator, packaging and labor markup sheet, custom cake order deposit tracker, and bakery profit P&L.',
-    directAnswer: 'Home Bakery Profit & Recipe Costing Pro gives independent bakers exact ingredient, packaging, and prep-time costs per cake or box so every custom order stays profitable instead of guesswork.',
-    problem: 'Home bakers frequently price cakes by matching competitors online while ignoring rising butter, chocolate, box, and labor costs, leading to busy weekends with razor-thin margins.',
-    solution: 'I engineered a connected spreadsheet calculator where updating one ingredient bag price automatically recalculates every recipe cost, suggested retail markup, custom order deposit status, and monthly P&L.',
-    architectureSummary: 'Unit-conversion ingredient master table linked to dynamic recipe bill-of-materials tabs, packaging add-ons, prep-hour labor multipliers, and a deposit-tracking order calendar.',
+    metaTitle: 'PayGrid 2027 Payroll & Timesheet App | Sheharyar Siraj',
+    metaDescription: 'Real dashboard screenshot: team timesheet and payroll register automating 1.5x overtime, withholding taxes, PDF pay stubs, and WhatsApp stub sharing.',
+    directAnswer: 'PayGrid 2027 Pro is a browser-based team timesheet and payroll dashboard that computes gross pay, automatic 1.5x overtime over 40 weekly hours, tax withholding, true employer cost, and instant PDF or WhatsApp pay stubs.',
+    problem: 'Small cafes, shops, and agencies waste hours every Friday double-checking timesheet hours, manual overtime multipliers, and employee pay stub PDFs.',
+    solution: 'I built a fast local-first payroll interface featuring instant weekly shift entry, automatic overtime flagging, employer tax burden rollups, active payroll register tables, and one-click pay stub exports.',
+    architectureSummary: 'Client-side payroll computation engine handling regular vs 1.5x overtime splits, tax percentage deductions, and printable pay stub generation paired with CSV/Excel export.',
     highlights: [
-      'Ingredient unit-cost calculator pulling bulk package prices into grams and ounces',
-      'Cake, cupcake, and pastry pricing builder including box and board costs',
-      'Custom order deposit log separating confirmed pickups from unpaid balances',
-      'Prep-time tracking and gross margin P&L across order categories',
-      '8 client inquiry, deposit reminder, and pickup WhatsApp scripts'
+      'True employer cost, gross payroll, net pay, and overtime hour KPI cards',
+      'Weekly shift logger automatically flagging hours past 40 as 1.5x overtime',
+      'Active payroll register listing hourly rate, deductions, and net take-home pay',
+      'One-click Pay Stub PDF preview and WhatsApp stub message triggers',
+      '941 tax burden summary and local backup export compatibility'
     ],
     deliverables: [
-      'Ingredient Master & Automated Recipe Costing Tabs',
-      'Custom Order Calendar & Deposit Ledger',
-      'Bakery Margin & Monthly Profit Dashboard',
-      'Client Communication Script Sheet'
+      'Interactive Timesheet & Payroll Register Dashboard',
+      'Automatic Overtime & Tax Calculation Engine',
+      'Printable Pay Stub Layout & WhatsApp Triggers',
+      'Excel/CSV Export Compatibility'
     ],
-    outcomeNote: 'Honest build note: Independent Product Build demonstrating automated unit costing and financial margin modeling for food micro-businesses.',
+    outcomeNote: 'Honest build note: Independent Product Build shown with real screenshot captured directly from the live dashboard app using sample cafe team data.',
     relatedServiceSlug: 'excel-automation-data-cleaning',
     relatedServiceLabel: 'Excel Automation & Data Cleaning',
     faqs: [
       {
-        question: 'If supplier ingredient prices change, do recipes update automatically?',
-        answer: 'Yes. Editing a single price in the ingredient master table updates every linked cake and cupcake recipe margin instantly.'
+        question: 'Can tax and overtime rules be customized for UK, UAE, or Canada?',
+        answer: 'Yes. Every deduction rate, overtime threshold, and currency format lives in editable setup logic.'
       },
       {
-        question: 'Can this costing logic be turned into a custom web app?',
-        answer: 'Yes. Food businesses and caterers can commission a custom web calculator with order forms and instant quote PDFs.'
+        question: 'Is this a replacement for licensed tax-filing software?',
+        answer: 'No. It streamlines weekly timesheet math, internal pay registers, and pay stub sharing; official tax filings should always follow local regulations.'
       },
       {
-        question: 'Does it account for boxes, ribbons, and baking time?',
-        answer: 'Yes. Packaging materials and hourly prep labor are modeled directly alongside raw ingredients.'
+        question: 'Can you connect biometric or Google Form check-ins to this register?',
+        answer: 'Yes. n8n automation can sync daily shift submissions straight into your payroll sheet or app.'
       }
     ]
   },
   {
-    slug: 'barbershop-booking-commission-toolkit',
+    slug: 'flipledger-2027-pro',
     category: 'saas-products',
-    title: 'Barbershop Booking, Commission & Cashbook Toolkit',
-    shortTitle: 'Barbershop Cashbook OS',
-    badge: 'SALON OPS • COMMISSIONS',
+    title: 'FlipLedger 2027 Pro: Reseller Inventory, Profit & ROI Tracker',
+    shortTitle: 'FlipLedger 2027 Pro',
+    badge: 'RESELLER OPS • INVENTORY • ROI',
     buildLabel: 'Product Build',
-    image: '/assets/images/work/barbershop-toolkit.webp',
-    imageAlt: 'Barbershop Booking and Commission OS preview showing appointment log, commission splits, chair rent P&L, and cashbook',
-    shortDesc: 'Daily cashbook, barber commission splits, chair-rent vs salary P&L comparison, client retention CRM, and no-show reminder kit.',
-    tools: ['Microsoft Excel', 'Google Sheets', 'Commission Logic', 'Cashbook P&L', 'WhatsApp Reminders'],
+    image: '/assets/images/work/flipledger-2027-pro.webp',
+    imageAlt: 'FlipLedger 2027 Pro live reseller profit and inventory dashboard UI screenshot',
+    shortDesc: 'Inventory, purchase cost, platform fee, shipping, and real net-profit ROI tracker built for resellers and flipping businesses.',
+    tools: ['HTML/CSS/JS', 'ROI Formulas', 'Inventory Log', 'Profit Charts', 'CSV Export'],
     publishPage: true,
     schemaType: 'SoftwareApplication',
     applicationCategory: 'BusinessApplication',
-    metaTitle: 'Barbershop Booking & Commission System | Sheharyar Siraj',
-    metaDescription: 'Portfolio build: barbershop booking log, automated barber commission splits, chair rent vs salary P&L, cashbook, and WhatsApp reminder templates.',
-    directAnswer: 'The Barbershop Booking, Commission & Cashbook Toolkit helps multi-chair shops calculate barber payouts accurately, compare chair-rent vs commission profitability, and cut no-shows with reminder workflows.',
-    problem: 'Barbershop owners waste every Sunday manually totaling handwritten cut tickets, reconciling tip vs service splits, and chasing missed appointments.',
-    solution: 'I built a streamlined booking and daily cashbook system that computes barber commissions per service, models chair-rent versus salary payouts side by side, logs repeat clients, and organizes reminder messages.',
-    architectureSummary: 'Daily service transaction log feeding automated per-barber payout tables, monthly chair-utilization P&L, client frequency CRM, and reminder message templates.',
+    metaTitle: 'FlipLedger 2027 Reseller Dashboard | Sheharyar Siraj',
+    metaDescription: 'Real dashboard screenshot: reseller inventory and profit tracker computing purchase cost, platform fees, shipping deductions, and exact net ROI.',
+    directAnswer: 'FlipLedger 2027 Pro tracks sourced inventory, buy price, repair/prep expenses, marketplace fees, shipping costs, and realized net profit so resellers see true ROI per item.',
+    problem: 'Resellers see gross sales payouts hit their bank account without knowing which flips actually earned money after fees, shipping, storage, and unsold dead stock.',
+    solution: 'I built an offline-ready inventory and profit dashboard that logs every sourced item from buy to sale and calculates true net profit and margin percentage automatically.',
+    architectureSummary: 'Client-side item ledger tracking status (Listed, Sold, Aging), automatic fee and shipping deductions, summary KPI cards, and CSV/Excel backup export.',
     highlights: [
-      'Appointment booking log organized by barber, service, and payment type',
-      'Automated percentage commission splits and tip separation per staff member',
-      'Chair-rent versus salary profitability model for shop owners',
-      'Client retention tracker flagging overdue regulars and repeat no-shows',
-      'Ready-to-use WhatsApp appointment confirmation and follow-up scripts'
+      'Real net profit per item after subtracting fees, shipping, and prep cost',
+      'Live aging inventory tracking to spotlight slow-moving stock',
+      'ROI percentage and revenue overview KPI cards',
+      'Fast item logging with instant margin preview',
+      'CSV and Excel export for quarterly tax review'
     ],
     deliverables: [
-      'Daily Booking & Multi-Barber Cashbook Sheet',
-      'Automated Commission & Payout Summary',
-      'Chair Rent vs Salary P&L Model',
-      'Retention CRM & Reminder Template Kit'
+      'Interactive Reseller Inventory & Profit App',
+      'Net ROI & Fee Deduction Calculator',
+      'Aging Stock Status Tracker',
+      'Companion Spreadsheet Export'
     ],
-    outcomeNote: 'Honest build note: Independent Product Build demonstrating multi-party commission logic and local service business reporting.',
-    relatedServiceSlug: 'whatsapp-automation',
-    relatedServiceLabel: 'WhatsApp Automation',
+    outcomeNote: 'Honest build note: Independent Product Build shown with real screenshot captured directly from the live dashboard app using sample inventory data.',
+    relatedServiceSlug: 'excel-automation-data-cleaning',
+    relatedServiceLabel: 'Excel Automation & Data Cleaning',
     faqs: [
       {
-        question: 'Can this connect to a WhatsApp or AI voice receptionist for salons?',
-        answer: 'Yes. I build WhatsApp booking flows and Vapi/Twilio voice receptionists that log salon appointments directly into a calendar or sheet.'
+        question: 'Can you adapt this for WooCommerce or Shopify SKU margins?',
+        answer: 'Yes. The exact same margin logic works with automated WooCommerce or Shopify order sync via n8n or Power BI.'
       },
       {
-        question: 'Does it support mixed chair-rent and commission barbers in one shop?',
-        answer: 'Yes. Each barber profile can be flagged independently as fixed chair rent or percentage commission.'
+        question: 'Does it track unsold inventory capital separately from realized profit?',
+        answer: 'Yes. Active cost tied up in stock is separated from net cash earned on completed sales.'
       },
       {
-        question: 'Can I request a customized version for a larger salon chain?',
-        answer: 'Yes. Request a free demo to explore a Power BI multi-branch dashboard or custom web booking portal.'
+        question: 'Can it export reports for an accountant?',
+        answer: 'Yes. One-click CSV export outputs clean structured rows ready for Excel or bookkeeping review.'
+      }
+    ]
+  },
+  {
+    slug: 'buildcost-2027-pro',
+    category: 'saas-products',
+    title: 'BuildCost 2027 Pro: Contractor Job Costing & Bid Estimator',
+    shortTitle: 'BuildCost 2027 Pro',
+    badge: 'CONSTRUCTION • JOB COSTING • BIDS',
+    buildLabel: 'Product Build',
+    image: '/assets/images/work/buildcost-2027-pro.webp',
+    imageAlt: 'BuildCost 2027 Pro live contractor job costing and estimate dashboard screenshot',
+    shortDesc: 'Contractor job costing, materials vs labor budget tracking, change orders, and client bid margin dashboard built for trades and remodelers.',
+    tools: ['HTML/CSS/JS', 'Job Costing', 'Bid Estimator', 'Budget Tracking', 'CSV Export'],
+    publishPage: true,
+    schemaType: 'SoftwareApplication',
+    applicationCategory: 'BusinessApplication',
+    metaTitle: 'BuildCost 2027 Contractor Dashboard | Sheharyar Siraj',
+    metaDescription: 'Real dashboard screenshot: contractor job costing and estimate app comparing quoted vs actual materials, labor spend, and project margins.',
+    directAnswer: 'BuildCost 2027 Pro helps contractors and remodelers compare estimated bid budgets against actual material, subcontractor, and labor costs per job before margins disappear.',
+    problem: 'Trades and renovation firms often win bids that look profitable on paper, only to discover overruns in lumber, labor hours, or untracked change orders after handover.',
+    solution: 'I created a clear job costing dashboard with itemized estimates, actual cost entries, variance alerts, and client payment status tracking.',
+    architectureSummary: 'Browser-based project ledger linking job estimates, material/labor expense categories, live variance math, and clean export workflows.',
+    highlights: [
+      'Estimated vs actual cost variance highlighted clearly per project',
+      'Breakdown across materials, crew labor, and subcontractor invoices',
+      'Margin protection preview when drafting new client bids',
+      'Milestone deposit and remaining balance tracking',
+      'Clean CSV export for accounting handover'
+    ],
+    deliverables: [
+      'Contractor Job Costing & Bid Dashboard',
+      'Materials & Labor Variance Calculator',
+      'Payment Milestone Ledger',
+      'Spreadsheet Backup Flow'
+    ],
+    outcomeNote: 'Honest build note: Independent Product Build shown with real screenshot captured directly from the live dashboard app using sample project data.',
+    relatedServiceSlug: 'data-analytics-power-bi',
+    relatedServiceLabel: 'Power BI Dashboard Developer',
+    faqs: [
+      {
+        question: 'Can this connect to a multi-project Power BI dashboard?',
+        answer: 'Yes. Larger construction teams often sync job sheets directly into Power BI to monitor portfolio margins in real time.'
+      },
+      {
+        question: 'Can you add a custom PDF quote generator with my logo?',
+        answer: 'Yes. Branded PDF bid estimates can be customized for your trades business.'
+      },
+      {
+        question: 'Does it track change orders separately?',
+        answer: 'Yes. Additional client-approved work can be logged cleanly alongside the base bid.'
+      }
+    ]
+  },
+  {
+    slug: 'stayhost-2027-pro',
+    category: 'saas-products',
+    title: 'StayHost 2027 Pro: Short-Term Rental & Airbnb P&L Dashboard',
+    shortTitle: 'StayHost 2027 Pro',
+    badge: 'AIRBNB • OCCUPANCY • HOST P&L',
+    buildLabel: 'Product Build',
+    image: '/assets/images/work/stayhost-2027-pro.webp',
+    imageAlt: 'StayHost 2027 Pro live short-term rental and Airbnb revenue P&L dashboard screenshot',
+    shortDesc: 'Property revenue, cleaning turnover fees, occupancy tracking, maintenance log, and net profit dashboard for Airbnb and STR hosts.',
+    tools: ['HTML/CSS/JS', 'STR Analytics', 'Occupancy KPIs', 'Host P&L', 'CSV Export'],
+    publishPage: true,
+    schemaType: 'SoftwareApplication',
+    applicationCategory: 'BusinessApplication',
+    metaTitle: 'StayHost 2027 Airbnb Host Dashboard | Sheharyar Siraj',
+    metaDescription: 'Real dashboard screenshot: short-term rental P&L dashboard tracking occupancy, cleaning fees, maintenance costs, and net payout per property.',
+    directAnswer: 'StayHost 2027 Pro gives short-term rental hosts a clear per-property P&L view tracking nightly payouts, cleaning turnovers, platform fees, utilities, and occupancy across listings.',
+    problem: 'Hosts managing multiple Airbnb or Booking.com properties lose clarity on net cashflow when cleaning payouts, supplies, repairs, and taxes sit scattered across platform CSVs.',
+    solution: 'I built a streamlined host dashboard aggregating booking payouts, deductible expenses, occupancy metrics, and property-level profitability inside one screen.',
+    architectureSummary: 'Client-side rental ledger grouping payouts and expenses by unit, computing net margin and occupancy KPIs with structured export.',
+    highlights: [
+      'Gross payout vs cleaning, maintenance, and utility expense breakdown',
+      'Unit-level net profit tracking across multiple rental properties',
+      'Occupancy and average booking value summary metrics',
+      'Maintenance expense tagging for tax-ready year-end review',
+      'Clean CSV export for accountants or Power BI imports'
+    ],
+    deliverables: [
+      'Short-Term Rental P&L Dashboard',
+      'Multi-Unit Expense & Turnover Log',
+      'Occupancy & Payout KPI Cards',
+      'CSV Export & Spreadsheet Sync'
+    ],
+    outcomeNote: 'Honest build note: Independent Product Build shown with real screenshot captured directly from the live dashboard app using sample host data.',
+    relatedServiceSlug: 'data-analytics-power-bi',
+    relatedServiceLabel: 'Power BI Dashboard Developer',
+    faqs: [
+      {
+        question: 'Can you automate Airbnb or Booking.com CSV imports?',
+        answer: 'Yes. Power Query or Python scripts can normalize exported platform CSVs automatically into Power BI or Excel.'
+      },
+      {
+        question: 'Does it work for single-unit hosts and small property managers?',
+        answer: 'Yes. Filters let you review one apartment or total portfolio performance side by side.'
+      },
+      {
+        question: 'Can it pair with guest WhatsApp check-in automation?',
+        answer: 'Yes. Check-in instructions and turnover cleaner pings can be automated cleanly using n8n and WhatsApp.'
+      }
+    ]
+  },
+  {
+    slug: 'rentroll-2027-pro',
+    category: 'saas-products',
+    title: 'RentRoll 2027 Pro: Landlord Rent Collection & Property Ledger',
+    shortTitle: 'RentRoll 2027 Pro',
+    badge: 'PROPERTY MGMT • RENT ROLL • LEASES',
+    buildLabel: 'Product Build',
+    image: '/assets/images/work/rentroll-2027-pro.webp',
+    imageAlt: 'RentRoll 2027 Pro live landlord rent roll and tenant payment dashboard screenshot',
+    shortDesc: 'Monthly rent roll, late payment flags, lease expiry tracker, security deposit ledger, and net property cashflow dashboard.',
+    tools: ['HTML/CSS/JS', 'Rent Roll', 'Lease Alerts', 'Tenant Ledger', 'CSV Export'],
+    publishPage: true,
+    schemaType: 'SoftwareApplication',
+    applicationCategory: 'BusinessApplication',
+    metaTitle: 'RentRoll 2027 Landlord Dashboard | Sheharyar Siraj',
+    metaDescription: 'Real dashboard screenshot: landlord rent roll dashboard tracking tenant payments, late balances, lease expirations, and maintenance expenses.',
+    directAnswer: 'RentRoll 2027 Pro helps small landlords and property managers track monthly rent collected, overdue balances, upcoming lease renewals, and maintenance costs in one clean ledger.',
+    problem: 'Landlords with 3 to 50 units rely on scattered bank screenshots and messages to remember who paid, who owes late fees, and which leases expire next quarter.',
+    solution: 'I built an interactive rent roll interface displaying paid, partial, and late statuses, maintenance expense tracking, and net rental yield summaries.',
+    architectureSummary: 'Unit-linked tenant payment ledger calculating outstanding balances, lease countdown warnings, and monthly property income statements.',
+    highlights: [
+      'Monthly rent collected vs unpaid and overdue tenant balances',
+      'Unit-by-unit payment status with quick reminder action triggers',
+      'Lease expiration tracking preventing surprise vacancies',
+      'Maintenance and repair expense log per property',
+      'Exportable rent roll summary for lenders or tax prep'
+    ],
+    deliverables: [
+      'Interactive Rent Roll & Tenant Dashboard',
+      'Late Balance & Lease Expiry Tracker',
+      'Property Expense Ledger',
+      'Structured CSV/Excel Export'
+    ],
+    outcomeNote: 'Honest build note: Independent Product Build shown with real screenshot captured directly from the live dashboard app using sample property data.',
+    relatedServiceSlug: 'excel-automation-data-cleaning',
+    relatedServiceLabel: 'Excel Automation & Data Cleaning',
+    faqs: [
+      {
+        question: 'Can overdue rent reminders go out automatically via WhatsApp or email?',
+        answer: 'Yes. Connecting the ledger to n8n triggers polite payment reminders automatically before and after due dates.'
+      },
+      {
+        question: 'Does it track security deposits separately from rent income?',
+        answer: 'Yes. Refundable deposits stay separated from operating rental income.'
+      },
+      {
+        question: 'Can it scale into a custom tenant portal web app?',
+        answer: 'Yes. Request a free demo to explore tenant logins, maintenance tickets, and online payment links.'
+      }
+    ]
+  },
+  {
+    slug: 'stockbar-2027-pro',
+    category: 'saas-products',
+    title: 'StockBar 2027 Pro: Inventory Reorder, Shrinkage & COGS OS',
+    shortTitle: 'StockBar 2027 Pro',
+    badge: 'INVENTORY • LOW STOCK • COGS',
+    buildLabel: 'Product Build',
+    image: '/assets/images/work/stockbar-2027-pro.webp',
+    imageAlt: 'StockBar 2027 Pro live inventory stock level, reorder alerts, and COGS dashboard screenshot',
+    shortDesc: 'Hospitality and retail inventory dashboard tracking par levels, low-stock reorder alerts, vendor spend, and cost-of-goods margin.',
+    tools: ['HTML/CSS/JS', 'Inventory KPIs', 'COGS Logic', 'Reorder Alerts', 'CSV Export'],
+    publishPage: true,
+    schemaType: 'SoftwareApplication',
+    applicationCategory: 'BusinessApplication',
+    metaTitle: 'StockBar 2027 Inventory Dashboard | Sheharyar Siraj',
+    metaDescription: 'Real dashboard screenshot: inventory and COGS dashboard flagging low-stock par levels, reorder quantities, supplier spend, and shrinkage.',
+    directAnswer: 'StockBar 2027 Pro gives cafes, bars, and small retail stores live visibility into on-hand stock counts, par reorder alerts, vendor spend, and cost-of-goods percentages.',
+    problem: 'Running out of top-selling items during peak hours or over-ordering perishable stock kills cashflow when counts live only on clipboards.',
+    solution: 'I created an interactive inventory control dashboard tracking unit counts, reorder thresholds, purchase costs, and waste or shrinkage variance.',
+    architectureSummary: 'SKU-level browser ledger comparing on-hand quantities against target par levels to generate reorder lists and COGS summaries automatically.',
+    highlights: [
+      'Automatic low-stock and reorder-now alerts based on par thresholds',
+      'Total inventory valuation and vendor spend tracking',
+      'Shrinkage, waste, and variance logging per item',
+      'Fast count updates designed for tablet or desktop checks',
+      'CSV export ready for supplier purchase orders or accounting'
+    ],
+    deliverables: [
+      'Interactive Inventory & Reorder Dashboard',
+      'Par-Level Alert & Shrinkage Tracker',
+      'Supplier Cost & COGS Summary',
+      'Exportable Purchase Order Sheet'
+    ],
+    outcomeNote: 'Honest build note: Independent Product Build shown with real screenshot captured directly from the live dashboard app using sample SKU data.',
+    relatedServiceSlug: 'data-analytics-power-bi',
+    relatedServiceLabel: 'Power BI Dashboard Developer',
+    faqs: [
+      {
+        question: 'Can you sync inventory alerts to Slack or WhatsApp?',
+        answer: 'Yes. n8n automation can send an instant daily low-stock digest to Slack, Telegram, or WhatsApp.'
+      },
+      {
+        question: 'Can this connect with WooCommerce product stock?',
+        answer: 'Yes. Live stock tables can sync with WooCommerce REST APIs for unified tracking.'
+      },
+      {
+        question: 'Does it support multiple storage rooms or branches?',
+        answer: 'Yes. Custom versions add location filters and inter-branch stock transfers.'
       }
     ]
   },
@@ -644,6 +886,356 @@ const MANUAL_WORK_ITEMS: WorkItem[] = [
       }
     ]
   },
+
+  // ================= AI-POWERED WEBSITES (6 live AI-built + 4 curated WordPress picks) =================
+  {
+    slug: 'sheharyarsiraj-portfolio',
+    category: 'ai-websites',
+    title: 'Sheharyar Siraj Portfolio: AI-Built Static Site, Chatbot & Voice Bot',
+    shortTitle: 'sheharyarsiraj.com',
+    badge: 'REACT • VITE • AI CHAT & VOICE',
+    buildLabel: 'Product Build',
+    image: '/assets/images/work/site-sheharyarsiraj.webp',
+    imageAlt: 'Live screenshot of sheharyarsiraj.com portfolio website built with React, TypeScript, Vite, and AI-assisted development',
+    shortDesc: 'Full personal services website engineered with React, TypeScript, SSG prerendering, AI chatbot, voice bot, interactive tools, and 100+ static pages.',
+    tools: ['React 18', 'TypeScript', 'Vite SSG', 'RAG Chatbot', 'Voice AI', 'Schema JSON-LD'],
+    featuredOrder: 1,
+    publishPage: true,
+    schemaType: 'CreativeWork',
+    metaTitle: 'sheharyarsiraj.com AI-Built Portfolio | Sheharyar Siraj',
+    metaDescription: 'Live AI-built portfolio website featuring static prerendering, interactive scroll hero, RAG chatbot, voice AI assistant, free tools, and full JSON-LD schema.',
+    directAnswer: 'sheharyarsiraj.com is my own production website engineered end to end with AI-assisted development, React 18, TypeScript, Vite static prerendering, a live RAG chatbot, a voice assistant, and automated sitemap/schema generation.',
+    problem: 'Generic portfolio templates fail to showcase live AI agents, load slowly on mobile, and miss structured schema needed by Google and AI answer engines.',
+    solution: 'I engineered a fast, statically prerendered React site with 100+ SEO pages, dynamic service and work catalogs, an embedded RAG chat and voice assistant, responsive scroll-linked portrait callouts, and automated RSS/sitemap builds.',
+    architectureSummary: 'React 18 + TypeScript + Vite SSR prerender pipeline compiling static HTML pages with per-route metadata, canonical URLs, JSON-LD graphs, and lazy-loaded AI chat/voice widgets.',
+    highlights: [
+      '100+ statically prerendered HTML pages for fast indexing and AI visibility',
+      'Scroll-linked responsive hero with orbital callout cards for desktop and mobile',
+      'Embedded RAG chatbot and browser voice assistant grounded in real site data',
+      'Built-in free developer calculators and ROI tools linked to services',
+      'Automated XML sitemap, RSS feed, and schema graph compilation on every build'
+    ],
+    deliverables: [
+      'Full React + TypeScript Static Web Application',
+      'SEO, AEO, GEO & JSON-LD Schema Pipeline',
+      'Interactive AI Chat & Voice Assistant Integration',
+      'Mobile-First Responsive Design System'
+    ],
+    outcomeNote: 'Honest build note: My own live production site built and maintained using modern AI-assisted development (Claude Code / vibe coding).',
+    relatedServiceSlug: 'vibe-coding-engineering',
+    relatedServiceLabel: 'Vibe Coding Developer',
+    liveUrl: 'https://sheharyarsiraj.com/',
+    faqs: [
+      {
+        question: 'Can you build a fast AI-powered portfolio or agency site like this?',
+        answer: 'Yes. I build custom React, Next.js, and WordPress websites with embedded AI chat, voice assistants, and clean static performance.'
+      },
+      {
+        question: 'Why prerender React pages into static HTML?',
+        answer: 'Search engines and AI crawlers receive complete HTML, headings, and JSON-LD schema immediately without waiting for heavy client-side JavaScript.'
+      },
+      {
+        question: 'Can you also maintain or upgrade an existing AI-built site?',
+        answer: 'Yes. I fix bugs, optimize speed, add SEO schema, and ship reliable updates on Hostinger, Cloudflare Pages, or Vercel.'
+      }
+    ]
+  },
+  {
+    slug: 'gulfcalc-gcc-calculators',
+    category: 'ai-websites',
+    title: 'GulfCalc: GCC Statutory & Financial Calculation Platform',
+    shortTitle: 'GulfCalc',
+    badge: 'CLOUDFLARE PAGES • 6 GCC NATIONS',
+    buildLabel: 'Product Build',
+    image: '/assets/images/work/site-gulfcalc.webp',
+    imageAlt: 'Live screenshot of GulfCalc GCC statutory and financial calculators website at gulfcalc.tech',
+    shortDesc: 'Client-side statutory and financial calculation platform covering UAE, Saudi Arabia, Kuwait, Qatar, Oman, and Bahrain with zero server logging.',
+    tools: ['HTML5', 'CSS3', 'JavaScript', 'Cloudflare Pages', 'Bilingual EN/AR', 'JSON-LD'],
+    featuredOrder: 2,
+    publishPage: true,
+    schemaType: 'SoftwareApplication',
+    applicationCategory: 'FinanceApplication',
+    metaTitle: 'GulfCalc GCC Calculator Platform | Sheharyar Siraj',
+    metaDescription: 'Live AI-built web platform: GulfCalc delivers instant client-side labour, gratuity, tax, and remittance calculators across 6 GCC countries.',
+    directAnswer: 'GulfCalc (gulfcalc.tech) is a live, zero-logging statutory and financial calculation website built for the 6 GCC countries, delivering instant in-browser gratuity, tax, and labour law calculations in English and Arabic.',
+    problem: 'Expats and HR teams across the Gulf often rely on outdated blog formulas or ad-heavy sites that ask for personal data just to estimate end-of-service gratuity.',
+    solution: 'I engineered a fast, client-side Cloudflare Pages platform grouping verified statutory calculators across UAE, Saudi Arabia, Kuwait, Qatar, Oman, and Bahrain with instant side-by-side comparison matrices.',
+    architectureSummary: 'Static edge-hosted HTML/CSS/JS site executing all statutory formulas client-side with zero PII collection, bilingual English/Arabic routes, llms.txt, and structured sitemap coverage.',
+    highlights: [
+      'Covers statutory labour and financial formulas for all 6 GCC nations',
+      'Interactive cross-border side-by-side end-of-service accrual matrix',
+      'Bilingual English and Arabic navigation and clean mobile readability',
+      '100% client-side formula execution with zero personal data retention',
+      'Edge deployed on Cloudflare Pages with llms.txt and XML sitemap'
+    ],
+    deliverables: [
+      'Multi-Country Statutory Calculator Web Platform',
+      'Interactive Comparison Matrix UI',
+      'Bilingual Route Structure (EN / AR)',
+      'Cloudflare Pages Deployment & Technical Schema'
+    ],
+    outcomeNote: 'Honest build note: Independent live Product Build hosted at gulfcalc.tech. Screenshot captured directly from the live production site.',
+    relatedServiceSlug: 'ai-product-engineering',
+    relatedServiceLabel: 'AI Product Engineering & MVPs',
+    liveUrl: 'https://gulfcalc.tech/',
+    faqs: [
+      {
+        question: 'Can you build niche calculator websites for my industry or region?',
+        answer: 'Yes. Custom calculator suites drive strong repeat visits and lead captures for finance, real estate, HR, and construction businesses.'
+      },
+      {
+        question: 'Does GulfCalc store users salary inputs on a server?',
+        answer: 'No. Every calculation executes strictly inside the visitors browser.'
+      },
+      {
+        question: 'Can calculator tools embed inside WordPress as well?',
+        answer: 'Yes. Client-side calculators embed smoothly into WordPress pages or run standalone on Cloudflare Pages.'
+      }
+    ]
+  },
+  {
+    slug: 'tenantnotice-legal-engines',
+    category: 'ai-websites',
+    title: 'TenantNotice: US, UK & Canada Statutory Notice Generator',
+    shortTitle: 'TenantNotice',
+    badge: 'LEGAL TECH • US / UK / CANADA',
+    buildLabel: 'Product Build',
+    image: '/assets/images/work/site-tenantnotice.webp',
+    imageAlt: 'Live screenshot of TenantNotice statutory tenant and landlord notice builder at tenantnotice.online',
+    shortDesc: 'Client-side statutory tenancy notice builder and legal guidance engine isolated across US state codes, UK Renters Rights, and Canada provincial rules.',
+    tools: ['HTML/CSS/JS', 'Tailwind CSS', 'Cloudflare Pages', 'Client-Side PDF', 'Multi-Country'],
+    featuredOrder: 3,
+    publishPage: true,
+    schemaType: 'SoftwareApplication',
+    applicationCategory: 'BusinessApplication',
+    metaTitle: 'TenantNotice Notice Builder Site | Sheharyar Siraj',
+    metaDescription: 'Live AI-built web app: TenantNotice compiles print-ready US, UK, and Canada tenancy notices client-side with zero personal data retention.',
+    directAnswer: 'TenantNotice (tenantnotice.online) is a live browser-side legal notice compiler supporting US state codes, the UK Renters Rights Act, and Canadian provincial tenancy portals with strict jurisdictional isolation.',
+    problem: 'Landlords and tenants often download generic outdated notice templates that mix US and UK legal clauses or require sign-ups to store private addresses.',
+    solution: 'I built a multi-jurisdiction portal on Cloudflare Pages with instant search filters, separate US/UK/Canada statutory engines, cure-window math, and print-ready document compilation entirely inside the browser.',
+    architectureSummary: 'Static multi-portal frontend organized by jurisdiction (/us/, /uk/, /canada/) using Tailwind CSS, instant search filtering, zero-retention client-side generation, and llms.txt discovery.',
+    highlights: [
+      'Strict portal separation for United States, United Kingdom, and Canada',
+      'Instant search filter across states, provinces, and statutory acts',
+      'Print-ready notice builder running 100% locally in the browser',
+      'Zero personal data saved or transmitted to external databases',
+      'Clean technical documentation, sitemap, and AI-discovery files'
+    ],
+    deliverables: [
+      'Multi-Jurisdiction Web App & Search UI',
+      'Client-Side Notice Builder & Print Layout',
+      'US / UK / Canada Content Architecture',
+      'Cloudflare Pages Hosting Setup'
+    ],
+    outcomeNote: 'Honest build note: Independent live Product Build hosted at tenantnotice.online. Screenshot captured directly from the live production site.',
+    relatedServiceSlug: 'ai-product-engineering',
+    relatedServiceLabel: 'AI Product Engineering & MVPs',
+    liveUrl: 'https://tenantnotice.online/',
+    faqs: [
+      {
+        question: 'Can you build client-side document or contract generators for my firm?',
+        answer: 'Yes. Proposals, checklists, intake forms, and compliance notices can all compile safely right inside the browser.'
+      },
+      {
+        question: 'Why run document builders client-side?',
+        answer: 'Visitors keep sensitive names, addresses, and amounts private while enjoying instant response speeds and low hosting cost.'
+      },
+      {
+        question: 'Does TenantNotice support mobile layouts?',
+        answer: 'Yes. Every portal, search bar, and print view is mobile-responsive.'
+      }
+    ]
+  },
+  {
+    slug: 'aio-calculator-suite',
+    category: 'ai-websites',
+    title: 'AIO Calculator: 100+ Free Online Calculators Web Suite',
+    shortTitle: 'AIO Calculator',
+    badge: 'ASTRO • 100+ TOOLS • STATIC',
+    buildLabel: 'Product Build',
+    image: '/assets/images/work/site-aio-calculator.webp',
+    imageAlt: 'Live screenshot of AIO Calculator all-in-one free online calculators suite at aio-calculator.com',
+    shortDesc: 'Astro-powered static calculator platform offering instant finance, health, math, unit conversion, and everyday productivity tools with fast search.',
+    tools: ['Astro', 'Static HTML', 'JavaScript', 'Responsive CSS', 'Math Verification'],
+    publishPage: true,
+    schemaType: 'SoftwareApplication',
+    applicationCategory: 'UtilitiesApplication',
+    metaTitle: 'AIO Calculator 100+ Tools Suite | Sheharyar Siraj',
+    metaDescription: 'Live AI-built web suite: AIO Calculator rebuild using Astro static generation with 100+ verified finance, health, math, and productivity calculators.',
+    directAnswer: 'AIO Calculator (aio-calculator.com) is an Astro-built static web suite offering fast, verified calculators across finance, fitness, math, and everyday productivity with instant client-side search and zero paywalls.',
+    problem: 'Utility calculator websites often drown users in popups, slow scripts, and broken mobile inputs that make quick answers frustrating.',
+    solution: 'I rebuilt the platform using Astro static HTML generation, responsive mobile-first layouts, keyboard-accessible tool search, and automated URL/math verification scripts.',
+    architectureSummary: 'Astro static site generating clean per-tool routes backed by modular formula verification tests, zero-tracker client-side calculations, and structured XML sitemaps.',
+    highlights: [
+      'Clean searchable directory organizing finance, health, math, and daily tools',
+      'Instant keyboard search bar with popular quick-jump pills',
+      'Automated Node verification suites auditing URL parity and formula accuracy',
+      'Zero paywalls, zero server tracking, and instant mobile loading',
+      'Static Astro output keeping hosting fast and reliable'
+    ],
+    deliverables: [
+      'Astro Multi-Tool Web Platform',
+      'Instant Client-Side Search & Categorization',
+      'Automated Math & URL Audit Scripts',
+      'Responsive Static Deployment'
+    ],
+    outcomeNote: 'Honest build note: Independent live Product Build hosted at aio-calculator.com. Screenshot captured directly from the live production site.',
+    relatedServiceSlug: 'vibe-coding-engineering',
+    relatedServiceLabel: 'Vibe Coding Developer',
+    liveUrl: 'https://aio-calculator.com/',
+    faqs: [
+      {
+        question: 'Why choose Astro for a multi-tool website?',
+        answer: 'Astro ships clean static HTML with minimal JavaScript, making 50 to 100+ tool pages load fast on both mobile and desktop.'
+      },
+      {
+        question: 'Can you migrate an older WordPress tools site to Astro or React?',
+        answer: 'Yes. Full URL parity redirects and automated verification keep existing traffic intact during migration.'
+      },
+      {
+        question: 'Do you test calculation formulas automatically?',
+        answer: 'Yes. Custom verification scripts check worked examples against code outputs before deployment.'
+      }
+    ]
+  },
+  {
+    slug: 'strata-build-3d-showcase',
+    category: 'ai-websites',
+    title: 'Strata Build: Interactive 3D Construction Showcase Website',
+    shortTitle: 'Strata Build 3D',
+    badge: 'THREE.JS • VITE • TYPESCRIPT',
+    buildLabel: 'Portfolio Build',
+    image: '/assets/images/work/site-strata-build.webp',
+    imageAlt: 'Live screenshot of Strata Build interactive 3D architectural construction showcase website',
+    shortDesc: 'Scroll-driven 6-stage hillside construction showcase featuring raw-vs-finished comparison slider, interactive 3D Three.js twin, and project dossiers.',
+    tools: ['Vite', 'TypeScript', 'Three.js', 'GLSL Shaders', 'GitHub Pages'],
+    publishPage: true,
+    schemaType: 'CreativeWork',
+    metaTitle: 'Strata Build 3D Showcase Website | Sheharyar Siraj',
+    metaDescription: 'Live AI-built showcase: interactive 3D construction website using Vite, TypeScript, Three.js, scroll-driven build phases, and split comparison slider.',
+    directAnswer: 'Strata Build is an interactive 3D architectural showcase built with Vite, TypeScript, and Three.js that walks visitors through 6 hillside construction phases from raw land to finished residence.',
+    problem: 'Luxury builders and developers struggle to help buyers visualize raw land turning into a finished home using static PDF brochures alone.',
+    solution: 'I created an editorial scroll-driven web experience pairing a 6-stage photographic build timeline, draggable raw-vs-finished slider, interactive 360-degree 3D twin, and structured inquiry specs.',
+    architectureSummary: 'Vite + TypeScript frontend incorporating Three.js OrbitControls, custom GLSL sky/water shaders, Golden Hour vs Dusk lighting toggles, and GitHub Pages automated CI deployment.',
+    highlights: [
+      'Scroll-driven 6-stage construction sequence from raw land to handover',
+      'Draggable before/after comparison slider across limestone ridge and finished house',
+      'Interactive 360-degree Three.js 3D twin with Golden Hour and Dusk lighting',
+      'Clean architectural typography with progress indicator and dossier slide-overs',
+      'Responsive inquiry form and material specification schedule'
+    ],
+    deliverables: [
+      'Scroll-Driven Architectural Showcase Site',
+      'Interactive Three.js 3D Model Viewer',
+      'Before/After Split Comparison Component',
+      'Automated GitHub Pages Deployment'
+    ],
+    outcomeNote: 'Honest build note: Independent live Portfolio Build demonstrating modern AI-assisted frontend and Three.js interactive web design.',
+    relatedServiceSlug: 'vibe-coding-engineering',
+    relatedServiceLabel: 'Vibe Coding Developer',
+    liveUrl: 'https://sheharyar-ans.github.io/strata-build/',
+    githubUrl: 'https://github.com/Sheharyar-ans/strata-build',
+    faqs: [
+      {
+        question: 'Can you build scroll-driven or 3D showcase pages for real estate or products?',
+        answer: 'Yes. Interactive hero sequences and lightweight 3D showcases work well for developers, architects, and flagship product launches.'
+      },
+      {
+        question: 'Does the site work smoothly on regular laptops?',
+        answer: 'Yes. Careful asset compression and selective shader use keep interactions smooth across standard devices.'
+      },
+      {
+        question: 'Can I view the live demo right now?',
+        answer: 'Yes. Use the View live website button above to explore the scroll timeline and 3D model.'
+      }
+    ]
+  },
+  {
+    slug: 'lumiere-dental-studio-demo',
+    category: 'ai-websites',
+    title: 'Lumiere Dental Studio: Luxury AI-Built Clinic Website Concept',
+    shortTitle: 'Lumiere Dental Studio',
+    badge: 'CINEMATIC UI • DENTAL • BOOKING',
+    buildLabel: 'Sample build',
+    image: '/assets/images/work/site-lumiere-dental.webp',
+    imageAlt: 'Live screenshot of Lumiere Dental Studio luxury dental clinic website concept',
+    shortDesc: 'Editorial dental clinic concept built with AI-assisted design combining full-bleed warm arrival visuals, clear treatment hierarchy, and booking CTAs.',
+    tools: ['HTML5', 'CSS3', 'JavaScript', 'Editorial UI', 'Booking Funnel'],
+    publishPage: true,
+    schemaType: 'CreativeWork',
+    metaTitle: 'Lumiere Dental Clinic Web Concept | Sheharyar Siraj',
+    metaDescription: 'Live Sample build: luxury dental clinic website concept designed with clear booking buttons, warm editorial typography, and AI-assisted frontend code.',
+    directAnswer: 'Lumiere Dental Studio is a live speculative Sample build demonstrating how a modern dental practice website combines calm editorial visuals with unmistakable appointment booking actions.',
+    problem: 'Many clinic websites look cluttered and outdated, burying the Book an Appointment button behind complex menus and failing to build patient trust in the first three seconds.',
+    solution: 'I designed and built a clean arrival experience leading with warm studio photography, clear serif/sans hierarchy, prominent booking CTAs, and straightforward treatment exploration.',
+    architectureSummary: 'Lightweight static HTML/CSS/JS frontend hosted on GitHub Pages, ready to adapt directly into WordPress, Elementor, React, or connect to an AI dental voice receptionist.',
+    highlights: [
+      'Full-bleed editorial arrival hero pairing calm luxury aesthetic with clear CTAs',
+      'Dual Book an Appointment and Explore Our Clinic conversion paths',
+      'Clean top navigation focused on Story, Treatments, Dentist, Tech, and Contact',
+      'Ready to pair directly with Vapi/Twilio dental voice receptionist booking',
+      'Clearly labeled Sample build created for portfolio demonstration'
+    ],
+    deliverables: [
+      'Custom Luxury Dental Clinic Frontend',
+      'Responsive Booking-Focused Layout',
+      'WordPress or React Conversion Readiness',
+      'AI Receptionist & WhatsApp Funnel Compatibility'
+    ],
+    outcomeNote: 'Honest build note: Speculative Sample build hosted live on GitHub Pages to showcase clinic web design quality. Not a paid client claim.',
+    relatedServiceSlug: 'ai-voice-agents',
+    relatedServiceLabel: 'AI Receptionist (Voice)',
+    liveUrl: 'https://sheharyar-ans.github.io/dental-clinic-demo/',
+    githubUrl: 'https://github.com/Sheharyar-ans/dental-clinic-demo',
+    faqs: [
+      {
+        question: 'Can you connect this dental site directly to an AI voice receptionist?',
+        answer: 'Yes. Online booking forms and clinic phone numbers can route seamlessly into a Vapi/Twilio AI receptionist and WhatsApp reminder flow.'
+      },
+      {
+        question: 'Can you customize it in WordPress for my clinic?',
+        answer: 'Yes. The layout adapts cleanly to WordPress/Elementor or stays lightweight static HTML.'
+      },
+      {
+        question: 'Is this a real client clinic?',
+        answer: 'No. It is honestly labeled Sample build created to demonstrate design and frontend quality.'
+      }
+    ]
+  },
+  // 4 Curated WordPress / WooCommerce Picks featured inside AI-Powered Websites
+  ...WORDPRESS_PROJECTS.filter((w) =>
+    ['usa-01-beauty-elite', 'ae-01-royal-fitout', 'uk-06-ls-legal-solicitors', 'ca-01-lismont-cpa'].includes(w.id)
+  ).map((w, idx) => {
+    const title = cleanText(w.title);
+    const shortDesc = cleanText(w.shortDesc);
+    return {
+      slug: `ai-${w.id}`,
+      category: 'ai-websites' as WorkCategorySlug,
+      title,
+      shortTitle: title.split(',')[0].trim(),
+      badge: `${cleanText(w.badge)} • WP / AI`,
+      buildLabel: (w.isSample ? 'Sample build' : 'Website Build') as BuildLabel,
+      image: w.image,
+      imageAlt: `${title} website showcase featured in AI-powered websites`,
+      shortDesc,
+      tools: ['WordPress', 'AI-Assisted Build', ...w.tags.slice(0, 3)],
+      featuredOrder: idx + 10,
+      publishPage: false,
+      schemaType: 'CreativeWork' as const,
+      metaTitle: `${title.slice(0, 42)} | Sheharyar Siraj`,
+      metaDescription: shortDesc.slice(0, 152),
+      directAnswer: `${title} showcases a fast, mobile-first business website ready for AI chatbot, WhatsApp, and n8n lead-capture automation.`,
+      problem: 'Service businesses lose mobile leads when pages load slowly, lack visual polish, or bury booking and contact options.',
+      solution: cleanText(w.fullDesc),
+      architectureSummary: cleanText(w.metrics.architecture),
+      highlights: w.features.map(cleanText),
+      deliverables: w.deliverables.map(cleanText),
+      outcomeNote: 'Honest build note: Curated WordPress website build cross-featured under AI-Powered Websites for its speed, clarity, and AI automation readiness.',
+      relatedServiceSlug: 'custom-wordpress-development',
+      relatedServiceLabel: 'Custom WordPress Developer',
+      faqs: []
+    };
+  }),
 
   // ================= AI AUTOMATION & AGENTS (5 Real Builds) =================
   {
