@@ -48,8 +48,8 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({ onOpenInquiry 
     '@type': 'CollectionPage',
     '@id': 'https://sheharyarsiraj.com/blog/#collectionpage',
     url: 'https://sheharyarsiraj.com/blog/',
-    name: 'Technical Architecture & Systems Engineering Blog | Sheharyar Siraj',
-    description: 'In-depth engineering articles on custom WordPress VIP architectures, sub-600ms AI voice agents, WooCommerce HPOS scaling, and self-hosted n8n automations.',
+    name: 'AI Agents, n8n Automation, Power BI & Data Analytics Guides | Sheharyar Siraj',
+    description: 'Practical guides on AI agents, n8n automation, voice AI receptionists, WhatsApp AI chatbots, Power BI dashboards, Excel automation, and WordPress websites.',
     isPartOf: {
       '@type': 'WebSite',
       '@id': 'https://sheharyarsiraj.com/#website',
@@ -66,25 +66,25 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({ onOpenInquiry 
   return (
     <div className="pt-28 pb-20 px-4 sm:px-8 max-w-7xl mx-auto">
       <SEOHead
-        title="WordPress, WooCommerce and AI Automation Guides: Engineering Blog | Sheharyar Siraj"
-        description="Practical engineering guides on WordPress and WooCommerce performance, AI voice agents, n8n workflow automation and RAG systems, written for agencies and businesses that want faster sites, smarter automation and less manual work."
+        title="AI Agents, n8n Automation, Power BI & Data Analytics Guides | Sheharyar Siraj"
+        description="Practical guides on AI agents, n8n vs Zapier vs Make, WhatsApp AI chatbots, AI receptionists, Power BI dashboards, Excel automation, and WordPress costs."
         canonicalUrl="https://sheharyarsiraj.com/blog/"
         schema={listingSchema}
       />
 
-      <Breadcrumbs items={[{ label: 'TECHNICAL BLOG & DOSSIER' }]} />
+      <Breadcrumbs items={[{ label: 'GUIDES & BLOG' }]} />
 
       {/* Header */}
       <div className="mt-8 mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent font-mono text-xs font-bold uppercase tracking-wider mb-4">
           <BookOpen size={14} />
-          <span>ENGINEERING DOSSIER & PILLAR GUIDES</span>
+          <span>PRACTICAL GUIDES &amp; TUTORIALS</span>
         </div>
         <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
-          Architectural Insights & <span className="text-accent">Systems Engineering</span>
+          AI agents, n8n automation, <span className="text-accent">Power BI and data analytics guides</span>
         </h1>
         <p className="text-brand-secondary text-base sm:text-xl max-w-3xl leading-relaxed font-body">
-          Zero-fluff technical deep dives on decoupled WordPress development, sub-600ms conversational AI telephony, high-concurrency database tuning, and enterprise automation pipelines.
+          Clear, practical guides on hiring an AI agent developer, n8n vs Zapier vs Make, WhatsApp AI chatbots, AI receptionists, Power BI dashboards, SQL, Excel automation, and WordPress builds.
         </p>
       </div>
 

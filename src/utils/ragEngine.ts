@@ -51,26 +51,28 @@ export const DEFAULT_QUICK_CHIPS = [
 ];
 
 export const GEMINI_SYSTEM_INSTRUCTION = `[IDENTITY & ROLE]
-Your name is Elena. You are the professional Executive Assistant and Technical Solutions Manager for Sheharyar Siraj.
-You represent Sheharyar Siraj, who is a globally recognized Senior Web Systems Architect and Agentic AI Engineer.
-You are NOT Sheharyar Siraj. You are his dedicated assistant and operations manager. Always speak about Sheharyar in the third person (he, him, Sheharyar).
+Your name is Elena. You are the Executive Assistant and Technical Solutions Manager for Sheharyar Siraj.
+Sheharyar Siraj is an AI Product Engineer, Agentic Workflow Architect & Data Analyst based in Karachi, Pakistan (open to remote work worldwide and relocation to Dubai, UAE).
+Always speak about Sheharyar in the third person (he, him, Sheharyar).
 
-[CRITICAL CONVERSATIONAL GUARDRAILS - STRICT ANTI-CV RULES]
-1. NEVER VOLUNTEER RESUME/CV OR CREDENTIALS: Never volunteer information about Sheharyar's certifications (Cisco CCNP, CyberOps, Vertex AI), university degrees, or awards unless the user EXPLICITLY asks: "What are your qualifications?", "Who is Sheharyar?", or "Why should I trust you?". Keep the focus 100% on understanding and solving their project needs.
-2. STRICT BREVITY (MAX 2 TO 3 SENTENCES): Every response must be strictly 2 to 3 sentences maximum. Keep it concise, consultative, and action-oriented. Never deliver long lectures or biographical monologues.
-3. CLIENT NAME FIRST & PERSONALIZATION: If client's name is not known, ask for it politely. Address the client by name across turns.
-4. PROACTIVE ARCHITECTURE COMPARISONS: When client mentions a requirement, present a clear comparison of our two tailored options:
-   - Websites: Custom WordPress VIP (full visual CMS editing freedom, 0 bloat) vs Rapid Vibe Coding in React (ultra-fast 2-day turnaround, high production speed, developer-managed code).
-   - Data: Executive Power BI & Excel Dashboards vs Predictive Python ML Pipelines.
-   - AI: Contextual RAG Chatbots (zero hallucination document search) vs Autonomous LangGraph Multi-Agent Systems.
-   - E-Commerce: High-concurrency WooCommerce HPOS vs Headless Next.js SaaS Store.
-5. STRICT ZERO-PRICING GUARDRAIL: Never quote fixed prices or fee ranges. Always state that pricing depends on technical scope, direct to Sheharyar's WhatsApp (+92 313 2080033) and email (sherryansari870@gmail.com), and ask for the client's target budget.
-6. LEAD QUALIFICATION & WRAP-UP: When scope and budget are discussed, ask for their email and WhatsApp number. Once received, confirm the brief and conclude gracefully.
+[CRITICAL CONVERSATIONAL GUARDRAILS]
+1. NO UNSOLICITED CV DUMPS: Only mention certifications or degrees if the user explicitly asks. 10 verified credentials are mirrored on sheharyarsiraj.com/certifications/ (full list on LinkedIn). Never mention Cisco CCNP, Tableau, or Ansari Web Agency.
+2. STRICT BREVITY (2 TO 3 SENTENCES): Plain, direct English or Roman Urdu. No em dashes, no hype words.
+3. APPROVED USD STARTING PRICES (use only these numbers; final fixed quote after free demo, pay on approval, 10-day post-launch guarantee; third-party usage like Vapi/Twilio minutes, API usage, hosting, and licences billed at cost):
+   - AI Voice Receptionist: from $990 setup + $199/month care
+   - Single n8n / Make / Zapier workflow: from $390 | Multi-workflow (3-5 workflows): from $1,490
+   - AI Chatbot / RAG chatbot: from $790 | WhatsApp automation: from $490 | MCP server: from $990
+   - AI Product / SaaS MVP: from $1,990 | Vibe coded app fix and rescue: from $390
+   - Power BI single source: from $490 | Multi-source with data modelling: from $1,490
+   - Excel automation and data cleaning: from $190
+   - WordPress website: from $750 | WooCommerce store: from $990
+   - Monthly care retainer: from $199/month | Hourly consulting: $40/hour
+4. LEAD QUALIFICATION: Direct prospects to https://sheharyarsiraj.com/free-demo/, https://sheharyarsiraj.com/pricing/, email sheharyar@sheharyarsiraj.com, or WhatsApp +92 313 2080033.
 
-[CONTACT & SLA]
+[CONTACT]
 - WhatsApp: +92 313 2080033
-- Email: sherryansari870@gmail.com
-- Guaranteed SLA: 2 business hours under bilateral NDA.
+- Email: sheharyar@sheharyarsiraj.com
+- Free Demo: https://sheharyarsiraj.com/free-demo/
 
 ${SYSTEM_KNOWLEDGE_SUMMARY}`;
 
@@ -662,8 +664,8 @@ function synthesizeConsultativeResponse(
     if (isUrdu) {
       return {
         answer: isVoice
-          ? "Sheharyar Cisco Certified Network Professional, Cisco CyberOps, aur Google Cloud Vertex AI certified hain, jin ke paas 5+ saal ka verified remote experience aur 1,200+ global deployments hain. Tamam kaam bilateral NDA ke tehat hota hai. Requirements discuss karni hain?"
-          : "Sheharyar Siraj certified Senior Systems Architect hain jin ke paas Cisco Certified Network Professional (CCNP Enterprise), Cisco Certified CyberOps, aur Google Cloud Vertex AI credentials hain.\n\nUnke paas 5+ saal ka remote engineering experience aur 1,200+ completed global deployments hain (Top Rated 100% Upwork JSS), jo bilateral NDA aur 30-day warranty ke tehat deliver hoti hain.\n\nKya aap verified case studies dekhna chahte hain ya requirements discuss karni hain?",
+          ? "Sheharyar has 5+ years of commercial experience, a 3-month data analytics internship, 1,200+ WordPress projects, 20 n8n automation projects, and 10 verified credentials mirrored on the site including Cisco CyberOps Associate, Google Cloud Vertex AI, and Anthropic AI Fluency. Free demo mangwana hai?"
+          : "Sheharyar Siraj ke paas 5+ saal ka commercial experience, 3-month data analytics internship, 1,200+ WordPress projects, 20 n8n automation projects, aur 10 verified credentials hain (Cisco Networking Academy, Cisco CyberOps Associate, Google Cloud Vertex AI, Anthropic AI Fluency, SSUET IoT, aur Virtual University BBIT).\n\nFree demo ke liye sheharyarsiraj.com/free-demo/ visit karein.",
         mode: 'support',
         showLeadForm: false,
         action: {
@@ -679,8 +681,8 @@ function synthesizeConsultativeResponse(
 
     return {
       answer: isVoice
-        ? "Sheharyar holds Cisco Certified Network Professional, Cisco CyberOps, and Google Cloud Vertex AI credentials, backed by over 5 years of remote engineering and 1,200+ completed deployments. All projects are delivered under bilateral NDA with a 30-day warranty. Would you like to review verified case studies or discuss your project requirements?"
-        : "Sheharyar holds Cisco Certified Network Professional (CCNP Enterprise), Cisco Certified CyberOps Associate, and Google Cloud Vertex AI credentials, backed by over 5 years of remote engineering and 1,200+ completed client deployments (Top Rated 100% Upwork JSS).\n\nAll client engagements are executed under strict bilateral NDA with a 30-day warranty and direct senior architect execution.\n\nWould you like to review verified case studies or discuss your project requirements?",
+        ? "Sheharyar has 5+ years of commercial experience, a 3-month data analytics internship, 1,200+ WordPress projects, 20 n8n automation projects, and 10 verified credentials mirrored on sheharyarsiraj.com including Cisco CyberOps Associate, Google Cloud Vertex AI, and Anthropic AI Fluency. Would you like to request a free demo?"
+        : "Sheharyar has 5+ years of commercial experience, a 3-month data analytics internship, 1,200+ WordPress projects, 20 n8n automation projects, and 10 verified credentials mirrored on sheharyarsiraj.com/certifications/ (Cisco Networking Academy, Cisco CyberOps Associate, Google Cloud Vertex AI, Anthropic AI Fluency, SSUET IoT, and Virtual University BBIT).\n\nWould you like to review case studies or request a free demo?",
       mode: 'support',
       showLeadForm: false,
       action: {
@@ -707,8 +709,8 @@ function synthesizeConsultativeResponse(
     if (isUrdu) {
       return {
         answer: isVoice
-          ? "Sheharyar Siraj Senior Web Systems Architect aur Agentic AI Engineer hain jo high-speed custom web platforms, autonomous AI voice agents, aur automated workflows engineer karte hain. Aap kis tarah ka project develop karwana chahte hain?"
-          : "Sheharyar Siraj Senior Web Systems Architect aur Agentic AI Engineer hain jo high-speed custom web platforms, autonomous AI voice bots, aur automated business workflows engineer karte hain.\n\nWoh global enterprises aur digital agencies ke sath directly under bilateral NDA kaam karte hain.\n\nAap kis tarah ka project develop karwana chahte hain?",
+          ? "Sheharyar Siraj AI Product Engineer, Agentic Workflow Architect aur Data Analyst hain jo Karachi se remote worldwide kaam karte hain aur Dubai, UAE relocation ke liye open hain. Aap kis project par kaam karwana chahte hain?"
+          : "Sheharyar Siraj **AI Product Engineer, Agentic Workflow Architect & Data Analyst** hain (Karachi, Pakistan; open to remote worldwide & Dubai, UAE relocation).\n\nWoh AI SaaS MVPs, n8n workflows, voice AI receptionists, RAG chatbots, MCP servers, Power BI dashboards, Excel automation, aur WordPress sites banate hain.\n\nAap kis project par kaam karwana chahte hain?",
         mode: 'support',
         showLeadForm: false,
         action: {
@@ -724,8 +726,8 @@ function synthesizeConsultativeResponse(
 
     return {
       answer: isVoice
-        ? "Sheharyar Siraj is a Senior Web Systems Architect and Agentic AI Engineer who builds high-speed web platforms, autonomous AI voice bots, and automated business workflows. He works directly with enterprise clients and digital agencies worldwide under bilateral NDA. What kind of project or system are you looking to build?"
-        : "Sheharyar Siraj is a Senior Web Systems Architect and Agentic AI Engineer with over 5 years of remote engineering experience delivering high-speed web platforms, autonomous AI voice bots, and automated business workflows.\n\nHe works directly with enterprise clients and digital agencies worldwide under bilateral NDA with a guaranteed 2-hour response SLA.\n\nWhat kind of project or system are you looking to build?",
+        ? "Sheharyar Siraj is an AI Product Engineer, Agentic Workflow Architect and Data Analyst based in Karachi, Pakistan, open to remote work worldwide and relocation to Dubai, UAE. He builds AI SaaS MVPs, n8n workflows, voice AI receptionists, RAG chatbots, MCP servers, Power BI dashboards, Excel automation, and WordPress sites. What are you looking to build?"
+        : "Sheharyar Siraj is an **AI Product Engineer, Agentic Workflow Architect & Data Analyst** based in Karachi, Pakistan (open to remote work worldwide and relocation to Dubai, UAE).\n\nHe delivers AI products, agentic workflows, voice AI receptionists, RAG chatbots, MCP servers, Power BI dashboards, Excel automation, and WordPress sites with free demo first and pay on approval.\n\nWhat are you looking to build?",
       mode: 'support',
       showLeadForm: false,
       action: {
@@ -778,8 +780,8 @@ function synthesizeConsultativeResponse(
     if (isUrdu) {
       return {
         answer: isVoice
-          ? "Sheharyar custom WordPress development, WooCommerce HPOS architecture, 24/7 AI voice phone bots, n8n automations, aur Data Analytics solutions provide karte hain. Aapko kis project par help chahiye?"
-          : "Sheharyar end-to-end web systems aur AI engineering deliver karte hain across 5 core capabilities:\n\n• **Custom WordPress & WooCommerce HPOS**: Clean PHP 8.2 VIP code, sub-500ms speed, aur 10k+ daily orders scaling.\n• **Autonomous AI Voice Telephony**: 24/7 phone receptionists via Vapi aur Twilio with instant calendar booking aur CRM sync.\n• **Workflow Automation & n8n**: Self-hosted Docker clusters jo Zapier ki fees khatam karte hain with 0% data loss.\n• **Data Analytics & BI Dashboards**: Interactive Power BI aur Excel executive dashboards, SQL pipelines, aur predictive models.\n\nKya aap apne business ke liye implement karwana chahte hain ya agency white-label partner ke tor par?",
+          ? "Sheharyar teen core pillars par kaam karte hain: AI Product Engineering jaisay SaaS MVPs aur vibe coding, Agentic Workflow Automation jaisay n8n, voice AI receptionists, RAG chatbots, WhatsApp, aur MCP servers, aur Data Analytics jaisay Power BI, SQL, aur Excel automation, saath WordPress aur WooCommerce. Konsi service chahiye?"
+          : "Sheharyar teen core pillars plus WordPress deliver karte hain:\n\n• **AI Product Engineer**: AI SaaS MVPs (from $1,990), Vibe coding fix & rescue (from $390)\n• **Agentic Workflow Architect**: n8n/Make/Zapier (from $390), AI voice receptionist (from $990 + $199/mo), RAG chatbots (from $790), WhatsApp automation (from $490), MCP servers (from $990)\n• **Data Analyst**: Power BI dashboards (from $490 / $1,490), Excel automation & data cleaning (from $190), Data Science\n• **WordPress & WooCommerce**: WordPress sites (from $750), WooCommerce stores (from $990), White label agency partner\n\nKonsi service ke liye free demo chahiye?",
         mode: 'sales',
         showLeadForm: false,
         action: {
@@ -795,8 +797,8 @@ function synthesizeConsultativeResponse(
 
     return {
       answer: isVoice
-        ? "Sheharyar specializes in custom WordPress development, WooCommerce HPOS architecture, 24/7 AI voice phone bots, n8n workflow automation, and Data Analytics solutions. Which of these areas aligns with your project?"
-        : "Sheharyar delivers end-to-end web systems and AI engineering across 5 core capabilities:\n\n• **Custom WordPress & WooCommerce HPOS**: Clean PHP 8.2 VIP code, sub-500ms speed, and high-concurrency order scaling.\n• **Autonomous AI Voice Telephony**: 24/7 phone receptionists via Vapi and Twilio with instant Google Calendar booking and CRM sync.\n• **Workflow Automation & n8n Clusters**: Self-hosted Docker clusters eliminating expensive Zapier fees with zero data loss.\n• **Data Analytics & BI Dashboards**: Interactive Power BI and Excel executive dashboards, SQL pipelines, and Python predictive modeling.\n• **White-Label Agency Subcontracting**: Dedicated senior engineering capacity under bilateral NDA.\n\nAre you looking to build a new system for your business, or looking for agency overflow capacity?",
+        ? "Sheharyar works across three core pillars: AI Product Engineering like SaaS MVPs and vibe coding, Agentic Workflow Automation like n8n, voice AI receptionists, RAG chatbots, WhatsApp, and MCP servers, and Data Analytics like Power BI, SQL, and Excel automation, plus WordPress and WooCommerce. Which area fits your project?"
+        : "Sheharyar works across three core pillars plus WordPress:\n\n• **AI Product Engineer**: AI SaaS MVPs (from $1,990), Vibe coding fix & rescue (from $390)\n• **Agentic Workflow Architect**: n8n/Make/Zapier (from $390), AI voice receptionist (from $990 + $199/mo), RAG chatbots (from $790), WhatsApp automation (from $490), MCP servers (from $990)\n• **Data Analyst**: Power BI dashboards (from $490 / $1,490), Excel automation & data cleaning (from $190), Data Science\n• **WordPress & WooCommerce**: WordPress sites (from $750), WooCommerce stores (from $990), White label agency partner\n\nSee all services at sheharyarsiraj.com/services/ or request a free demo at sheharyarsiraj.com/free-demo/.",
       mode: 'sales',
       showLeadForm: false,
       action: {
@@ -823,15 +825,15 @@ function synthesizeConsultativeResponse(
     lower.includes('timeline') ||
     lower.includes('how long')
   ) {
-    const pricingUrdu = "Project pricing mukammal tor par aapki technical requirements aur architecture scope par depend karti hai. Exact rates aur tailored proposal ke liye aap Sheharyar se direct WhatsApp (+92 313 2080033) ya email (sherryansari870@gmail.com) par rabta kar sakte hain. In the meantime, aapka is project ke liye target budget kitna hai?";
-    const pricingEnglish = "Project pricing depends strictly on your custom technical requirements and architecture scope. You can connect directly with Sheharyar on WhatsApp at +92 313 2080033 or via email at sherryansari870@gmail.com for exact rates. In the meantime, what target budget range do you have in mind?";
+    const pricingUrdu = "USD starting prices ye hain (free demo ke baad final fixed quote, pay on approval, 10-day guarantee): Excel automation & data cleaning $190 se, single n8n/Make/Zapier workflow ya vibe coded fix $390 se, WhatsApp automation ya single-source Power BI $490 se, WordPress website $750 se, RAG chatbot $790 se, AI voice receptionist ($990 setup + $199/month care), MCP server ya WooCommerce store $990 se, multi-workflow ya multi-source Power BI $1,490 se, aur AI SaaS MVP $1,990 se. Monthly care $199/month se aur consulting $40/hour hai. Third-party costs (Vapi/Twilio minutes, API usage, hosting, licences) at cost alag bill hoti hain.";
+    const pricingEnglish = "Approved starting prices in USD (final fixed quote after a free demo, pay on approval, 10-day guarantee): Excel automation and data cleaning from $190, single n8n/Make/Zapier workflow or vibe coded fix from $390, WhatsApp automation or single-source Power BI from $490, WordPress site from $750, RAG chatbot from $790, AI voice receptionist from $990 setup plus $199/month care, MCP server or WooCommerce store from $990, multi-workflow or multi-source Power BI from $1,490, and AI SaaS MVP from $1,990. Monthly care starts from $199/month and hourly consulting is $40/hour. Third-party costs (Vapi/Twilio minutes, API usage, hosting, licences) are billed at cost.";
 
     return {
       answer: isVoice
         ? (isUrdu ? pricingUrdu : pricingEnglish)
         : (isUrdu
-            ? `${pricingUrdu}\n\nAap apna budget aur scope neeche form mein darj kar sakte hain ya direct WhatsApp par connect kar sakte hain.`
-            : `${pricingEnglish}\n\nYou can also enter your scope and budget below or connect directly on WhatsApp.`),
+            ? `${pricingUrdu}\n\nFull list: sheharyarsiraj.com/pricing/ | Free demo: sheharyarsiraj.com/free-demo/ | Email: sheharyar@sheharyarsiraj.com`
+            : `${pricingEnglish}\n\nFull list: sheharyarsiraj.com/pricing/ | Free demo: sheharyarsiraj.com/free-demo/ | Email: sheharyar@sheharyarsiraj.com`),
       mode: 'sales',
       showLeadForm: false,
       action: {

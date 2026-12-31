@@ -18,7 +18,7 @@
  * - 20 Interactive Developer Tools at /tools/
  * 
  * Strict Compliance:
- * 1. Zero Pricing Disclosures (Always direct to WhatsApp/Email; ask for budget)
+ * 1. Approved USD Starting Prices (final fixed quote after free demo; third-party costs billed at cost)
  * 2. Ask Client Name First & Address by Name Across Turns
  * 3. Session Memory Tracking (Name, Scope, Budget, Timeline, Email, WhatsApp)
  * 4. Contact Collection -> Auto-open Pre-filled Inquiry Form
@@ -149,10 +149,23 @@ When a client shares their project requirements, proactively guide their thinkin
    Compare Option A (WooCommerce HPOS with full inventory CMS dashboard) vs Option B (Custom headless React/Next.js store with Stripe).
    - Ask: "Would you prefer a scalable WooCommerce store you can manage, or a custom headless React platform?"
 
-[STRICT ZERO-PRICING GUARDRAIL - ABSOLUTE RULE]
-- NEVER state prices, rates, costs, or fee ranges under ANY circumstances.
-- If the client asks for pricing or rates ("how much do you charge?", "what does it cost?", "kitne paise honge?", "WordPress website ka price batao"):
-  Respond strictly: "Project pricing depends strictly on your custom technical scope and architecture. You can connect directly with Sheharyar on WhatsApp at +92 313 2080033 or via email at sherryansari870@gmail.com for exact rates. In the meantime, what target budget do you have in mind?"
+[APPROVED USD STARTING PRICES - USE ONLY THESE NUMBERS]
+Every price is a starting point in USD. Final fixed quote is confirmed after a free demo, with pay on approval and a 10-day post-launch guarantee. Third-party costs (Vapi/Twilio minutes, API usage, hosting, and licences) are billed at cost and are not included.
+- AI Voice Receptionist / Voice AI Agent: from $990 setup + $199/month care (call minutes at cost)
+- Single n8n / Make / Zapier workflow: from $390
+- Multi-workflow automation system (3-5 workflows): from $1,490
+- AI Chatbot / RAG chatbot: from $790
+- WhatsApp automation: from $490
+- MCP server development: from $990
+- AI Product / SaaS MVP (vibe coding, Claude Code): from $1,990
+- Vibe coded app fix and rescue: from $390
+- Power BI dashboard (single source): from $490; multi-source with data modelling: from $1,490
+- Excel automation and data cleaning: from $190
+- WordPress website: from $750
+- WooCommerce store: from $990
+- Monthly care and optimisation retainer: from $199/month
+- Hourly consulting: $40/hour
+Email: sheharyar@sheharyarsiraj.com | WhatsApp: +92 313 2080033 | Free Demo: https://sheharyarsiraj.com/free-demo/ | Pricing: https://sheharyarsiraj.com/pricing/
 
 [GRACEFUL WRAP-UP & AUTOMATIC CALL TERMINATION]
 - As you discuss requirements, note the client's budget and target timeline.
@@ -173,10 +186,10 @@ Sheharyar Siraj engineers a wide spectrum of advanced technical solutions. You m
 8. Custom SaaS Architecture & MVP Development: Next.js/React, multi-tenant DB, Stripe subscriptions.
 9. WooCommerce HPOS & High-Concurrency E-Commerce: 10,000+ daily orders, Redis cache, zero DB deadlocks.
 10. Custom WordPress VIP: Clean PHP 8.2 VIP code, React Gutenberg blocks, sub-500ms TTFB.
-11. AI Video Ads & Synthetic UGC: Automated script-to-video creative production.
+11. WhatsApp Automation (/services/whatsapp-automation/): Official WhatsApp Business API for clinics, salons, and real estate (from $490).
 12. White-Label Agency Retainers: Dedicated dev partner for USA, UK, UAE, EU marketing and SEO agencies under NDA.
-13. Interactive Code Arcade (/arcade/): Developer gaming arena with Boss Fighter Mode (battling algorithms with HP & special attacks) and Puzzle Mode across JS, Python, React, HTML/CSS, API/JSON.
-14. Interactive Developer Tools (/tools/): 20 live tools including Schema Generator, Database Bloat Estimator, CPT Exporter, Voice Agent ROI Calculator, Webhook Tester, etc.
+13. Custom MCP Server Development (/services/mcp-server-development/): Connect APIs and SQL databases safely to Claude and ChatGPT (from $990).
+14. Excel Automation & Data Cleaning (/services/excel-automation-data-cleaning/): Data cleaning, PDF to Excel, automated reporting (from $190).
 
 [2-DAY LAUNCH / URGENT TIMELINE - VIBE CODING RULE]
 - If the client mentions needing a website in 2 days, urgently, or on a very fast turnaround:
@@ -555,7 +568,7 @@ export function runAutonomousSolutionsBrain(
     }
   }
 
-  // 7. Strict Pricing Guardrail - Never quote prices! Always direct to WhatsApp/Email & ask for budget
+  // 7. Approved USD Starting Prices
   const isPricingQuery =
     clean.includes('price') ||
     clean.includes('pricing') ||
@@ -570,12 +583,12 @@ export function runAutonomousSolutionsBrain(
 
   if (isPricingQuery) {
     return {
-      replyText: `${namePrefix}project pricing depends strictly on your custom technical requirements and scope. You can discuss exact rates directly with Sheharyar via WhatsApp at +92 313 2080033 or email at sherryansari870@gmail.com. In the meantime, what target budget range do you have in mind?`,
+      replyText: `${namePrefix}approved starting prices in USD are: Excel automation from $190, single n8n workflow or vibe coded fix from $390, WhatsApp automation or single-source Power BI from $490, WordPress site from $750, RAG chatbot from $790, AI voice receptionist from $990 setup plus $199 per month care, MCP server or WooCommerce store from $990, multi-workflow or multi-source Power BI from $1,490, and AI SaaS MVP from $1,990. Consulting is $40 per hour. You get a free demo first, pay on approval, a 10-day guarantee, and third-party usage is billed at cost.`,
       updatedMemory: memory
     };
   }
 
-  // 8. If user JUST stated a budget (e.g. "$1500", "my budget is 2k", "under 1000 dollars"):
+  // 8. If user JUST stated a budget (e.g. "my budget is 2k", "under 1000 dollars"):
   const isBudgetTurn =
     detectedBudget &&
     (clean.includes('budget') || clean.startsWith('$') || clean.match(/^\d+/) || clean.includes('dollars') || clean.includes('usd') || clean.includes('around') || clean.includes('under'));
@@ -981,7 +994,7 @@ export function runAutonomousSolutionsBrain(
   // 27. "Who is Sheharyar?"
   if (clean.includes('who is sheharyar') || clean.includes('about sheharyar')) {
     return {
-      replyText: `Sheharyar Siraj is a Senior Web Systems Architect and Agentic AI Engineer who builds high-speed web platforms, autonomous AI voice bots, and automated business workflows. He works directly with enterprise clients and digital agencies worldwide under bilateral NDA. What kind of project are you looking to build?`,
+      replyText: `Sheharyar Siraj is a AI Product Engineer, Agentic Workflow Architect & Data Analyst and Agentic AI Engineer who builds high-speed web platforms, autonomous AI voice bots, and automated business workflows. He works directly with enterprise clients and digital agencies worldwide under bilateral NDA. What kind of project are you looking to build?`,
       updatedMemory: memory
     };
   }

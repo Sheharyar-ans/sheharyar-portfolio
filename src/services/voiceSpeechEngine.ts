@@ -92,7 +92,6 @@ export function normalizeTextForSpeech(rawText: string): string {
   text = text.replace(/\bSaaS\b/gi, 'Sass');
   text = text.replace(/\bML\b/gi, 'M. L.');
   text = text.replace(/\bUGC\b/gi, 'U. G. C.');
-  text = text.replace(/\bCCNP\b/gi, 'C. C. N. P.');
   text = text.replace(/\bNDA\b/gi, 'N. D. A.');
   text = text.replace(/\bCRM\b/gi, 'C. R. M.');
   text = text.replace(/\bKPI\b/gi, 'K. P. I.');

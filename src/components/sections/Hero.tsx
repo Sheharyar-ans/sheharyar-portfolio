@@ -370,7 +370,7 @@ export const Hero: React.FC<HeroProps> = () => {
           {/* Screen 1: Original Name + Portrait */}
           <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-accent uppercase px-3 py-1 rounded-full bg-accent/10 border border-accent/25 mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            AI Product Engineer
+            AI Product Engineer • Data Analyst
           </span>
 
           <p
@@ -383,7 +383,7 @@ export const Hero: React.FC<HeroProps> = () => {
           <div className="relative w-[min(270px,64vw)] sm:w-[300px] mx-auto mb-3">
             <img
               src="/assets/images/sheharyar-portrait-nobg.webp"
-              alt="Sheharyar Siraj, AI Product Engineer and Agentic Workflow Architect"
+              alt="Sheharyar Siraj, AI Product Engineer, Agentic Workflow Architect and Data Analyst"
               width={300}
               height={300}
               fetchPriority="high"
@@ -397,8 +397,8 @@ export const Hero: React.FC<HeroProps> = () => {
           </div>
 
           <p className="text-xs sm:text-sm text-[#D7E2EA] leading-relaxed max-w-md mb-1.5">
-            AI agent developer building agentic workflows, voice AI agents, RAG chatbots, data
-            analytics, and WordPress and WooCommerce systems.
+            AI Product Engineer, Agentic Workflow Architect &amp; Data Analyst building AI agents,
+            n8n workflows, voice AI, Power BI dashboards, SQL, Excel automation, and WordPress sites.
           </p>
           <p className="text-[11px] font-mono text-brand-muted mb-5">
             Open to remote work worldwide and relocation to Dubai, UAE.
@@ -528,14 +528,13 @@ export const Hero: React.FC<HeroProps> = () => {
             <div className="flex justify-between items-end gap-4 relative z-40 pb-[clamp(3.1rem,7.2vh,4.75rem)]">
               <div className="max-w-[min(360px,29vw)] space-y-1">
                 <p className="text-[11px] xl:text-xs font-mono text-accent uppercase tracking-wider">
-                  AI Product Engineer &amp; Agentic Workflow Architect
+                  AI Product Engineer, Agentic Workflow Architect &amp; Data Analyst
                 </p>
                 <p
                   className="text-[#D7E2EA] font-light tracking-wide leading-snug"
                   style={{ fontSize: 'clamp(0.74rem, min(0.96vw, 1.8vh), 0.95rem)' }}
                 >
-                  AI automation, voice AI agents, RAG chatbots, data analytics, and WordPress and
-                  WooCommerce builds. 1,200+ WordPress projects, 20 n8n projects, 5+ years.
+                  AI products, n8n workflows, voice AI agents, RAG chatbots, Power BI dashboards, SQL, Excel automation, and WordPress builds. 1,200+ WP projects, 20 n8n projects, 5+ years.
                 </p>
                 <p className="text-[10px] xl:text-[11px] font-mono text-brand-muted">
                   Open to remote work worldwide and relocation to Dubai, UAE.
@@ -578,7 +577,7 @@ export const Hero: React.FC<HeroProps> = () => {
             >
               <img
                 src="/assets/images/sheharyar-portrait-nobg.webp"
-                alt="Sheharyar Siraj, AI Product Engineer and Agentic Workflow Architect"
+                alt="Sheharyar Siraj, AI Product Engineer, Agentic Workflow Architect and Data Analyst"
                 className="w-full h-auto object-contain drop-shadow-[0_24px_75px_rgba(0,0,0,0.92)] select-none"
                 draggable={false}
               />
@@ -603,7 +602,7 @@ export const Hero: React.FC<HeroProps> = () => {
                 style={{ fontSize: 'clamp(2.35rem, min(6.4vw, 11.2vh), 6.5rem)' }}
               >
                 AI Product Engineer
-                <span className="sr-only"> &amp; Agentic Workflow Architect</span>
+                <span className="sr-only">, Agentic Workflow Architect &amp; Data Analyst</span>
               </h1>
             </div>
 

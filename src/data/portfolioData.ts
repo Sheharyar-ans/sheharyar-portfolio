@@ -80,9 +80,9 @@ export interface FaqItem {
 
 export const CONTACT_INFO = {
   name: 'Sheharyar Siraj',
-  title: 'AI Product Engineer & Agentic Workflow Architect',
-  secondaryTitle: 'AI Agent Developer | n8n, Voice AI, RAG, Vibe Coding, Power BI & WordPress',
-  tagline: 'AI Product Engineer & Agentic Workflow Architect with 5+ years of experience. 1,200+ WordPress projects and 20 n8n automation projects delivered worldwide.',
+  title: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
+  secondaryTitle: 'AI Agent Developer, n8n Automation, Power BI & Excel Automation',
+  tagline: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst with 5+ years of experience. 1,200+ WordPress projects and 20 n8n automation projects delivered worldwide.',
   phone: '+92 313 2080033',
   phoneRaw: '923132080033',
   whatsappUrl: 'https://wa.me/923132080033?text=Hi%20Sheharyar,%20I%20would%20like%20to%20request%20a%20free%20demo.',
@@ -534,10 +534,6 @@ export const TECH_CATEGORIES: TechCategory[] = [
 
 export const CERTIFICATIONS: Certification[] = [
   {
-    title: 'Cisco Certified Network Professional (CCNP)',
-    issuer: 'Cisco Systems',
-  },
-  {
     title: 'Networking Academy Learn-A-Thon 2022',
     issuer: 'Cisco Networking Academy',
   },
@@ -606,7 +602,7 @@ export const EDUCATION: EducationItem[] = [
 export const TIMELINE: TimelineItem[] = [
   {
     year: 'March 2024 - Present',
-    title: 'AI Product Engineer & Agentic Workflow Architect',
+    title: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
     company: 'Upwork',
     role: 'AI Agent Developer (n8n, Make.com) & WordPress Developer',
     location: 'Remote (Serving Global Clients: US, UK, UAE, EU)',
@@ -720,7 +716,7 @@ export const TESTIMONIALS: Testimonial[] = [];
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What does Sheharyar Siraj do?',
-    answer: 'I am an AI Product Engineer & Agentic Workflow Architect based in Karachi, Pakistan. I build agentic workflows with n8n, Make.com, and Zapier, voice AI agents with Vapi and Twilio, RAG chatbots and custom MCP servers, complete AI products via vibe coding and Claude Code, Power BI, SQL, and Python dashboards, and WordPress and WooCommerce sites.',
+    answer: 'I am an AI Product Engineer, Agentic Workflow Architect & Data Analyst based in Karachi, Pakistan. I build AI SaaS MVPs via vibe coding and Claude Code, agentic workflows with n8n, Make.com, and Zapier, voice AI receptionists with Vapi and Twilio, RAG chatbots, custom MCP servers, WhatsApp automation, Power BI dashboards, SQL reporting, Excel automation, data cleaning, and WordPress and WooCommerce sites.',
   },
   {
     question: 'How much experience do you have?',

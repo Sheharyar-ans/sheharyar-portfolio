@@ -20,7 +20,11 @@ const SITEMAP_CONFIG = [
   { url: '/services/', priority: '0.9', changefreq: 'weekly' },
   { url: '/locations/', priority: '0.8', changefreq: 'weekly' },
 
-  // Core Services (11)
+  // Core Services (15)
+  { url: '/services/ai-product-engineering/', priority: '0.9', changefreq: 'weekly' },
+  { url: '/services/mcp-server-development/', priority: '0.9', changefreq: 'weekly' },
+  { url: '/services/whatsapp-automation/', priority: '0.9', changefreq: 'weekly' },
+  { url: '/services/excel-automation-data-cleaning/', priority: '0.9', changefreq: 'weekly' },
   { url: '/services/data-analytics-power-bi/', priority: '0.9', changefreq: 'weekly' },
   { url: '/services/data-science/', priority: '0.9', changefreq: 'weekly' },
   { url: '/services/workflow-automation-n8n/', priority: '0.9', changefreq: 'weekly' },
@@ -53,6 +57,7 @@ const SITEMAP_CONFIG = [
 
   // Active Tools (SEO tools removed/noindexed)
   { url: '/tools/', priority: '0.8', changefreq: 'weekly' },
+  { url: '/tools/local-schema-generator/', priority: '0.75', changefreq: 'monthly' },
   { url: '/tools/wordpress-database-bloat-estimator/', priority: '0.8', changefreq: 'monthly' },
   { url: '/tools/wordpress-cpt-code-exporter/', priority: '0.8', changefreq: 'monthly' },
   { url: '/tools/wordpress-plugin-boilerplate-generator/', priority: '0.8', changefreq: 'monthly' },
@@ -87,6 +92,11 @@ const SITEMAP_CONFIG = [
   { url: '/blog/the-invisible-technical-partner-how-digital-agencies-scale-development/', priority: '0.75', changefreq: 'monthly' },
   { url: '/blog/eliminating-wordpress-database-bloat-autoload-optimization-security/', priority: '0.75', changefreq: 'monthly' },
   { url: '/blog/automating-b2b-executive-intelligence-event-driven-etl-pipelines-bi/', priority: '0.75', changefreq: 'monthly' },
+  { url: '/blog/learn-sql-in-browser-interactive-sql-games-and-query-drills/', priority: '0.75', changefreq: 'monthly' },
+  { url: '/blog/learn-python-and-javascript-logic-browser-coding-challenges/', priority: '0.75', changefreq: 'monthly' },
+  { url: '/blog/best-browser-coding-games-learn-python-javascript-2d-arena/', priority: '0.7', changefreq: 'monthly' },
+  { url: '/blog/ai-search-agentic-discovery-llms-txt-seo-aeo-geo-aio-wordpress-2026/', priority: '0.75', changefreq: 'monthly' },
+  { url: '/blog/generative-engine-optimization-geo-schema-knowledge-graphs-ai-search/', priority: '0.75', changefreq: 'monthly' },
 
   // Architecture Guides (kept as credibility content)
   { url: '/architecture/sub-500ms-voice-ai-sip-telephony/', priority: '0.75', changefreq: 'monthly' },
@@ -150,7 +160,7 @@ ${itemsXml}
 }
 
 export function generateSitemap() {
-  const currentDate = '2026-12-25';
+  const currentDate = '2026-12-31';
   const domain = 'https://sheharyarsiraj.com';
 
   const urlsXml = SITEMAP_CONFIG.map(

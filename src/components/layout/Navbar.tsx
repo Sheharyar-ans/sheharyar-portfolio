@@ -28,18 +28,22 @@ export const Navbar: React.FC<NavbarProps> = () => {
   }, [location.pathname]);
 
   const dataAndAiServices = [
+    { label: 'AI Product Engineering & MVPs', desc: 'SaaS MVPs, Claude Code, rescue', slug: 'ai-product-engineering', icon: Sparkles },
     { label: 'Power BI Dashboard Developer', desc: 'Power BI, SQL, Excel KPI reports', slug: 'data-analytics-power-bi', icon: BarChart3 },
+    { label: 'Excel Automation & Cleaning', desc: 'Excel data cleaning, PDF to Excel', slug: 'excel-automation-data-cleaning', icon: BarChart3 },
     { label: 'Data Science & ML Services', desc: 'Churn prediction and Python models', slug: 'data-science', icon: FlaskConical },
     { label: 'n8n Automation Expert', desc: 'n8n, Make.com, Zapier, CRM sync', slug: 'workflow-automation-n8n', icon: Workflow },
     { label: 'AI Receptionist (Voice)', desc: 'Vapi, Retell, phone booking', slug: 'ai-voice-agents', icon: Mic },
-    { label: 'AI Chatbot Developer', desc: 'RAG and WhatsApp AI chatbots', slug: 'ai-chatbots-rag', icon: Bot },
-    { label: 'Agentic AI Developer', desc: 'Autonomous business AI agents', slug: 'agentic-ai-applications', icon: Sparkles },
+    { label: 'AI Chatbot Developer', desc: 'RAG and WooCommerce chatbots', slug: 'ai-chatbots-rag', icon: Bot },
+    { label: 'WhatsApp Automation', desc: 'Clinics, real estate, booking', slug: 'whatsapp-automation', icon: Bot },
   ];
 
   const webAndEngServices = [
+    { label: 'MCP Server Development', desc: 'Connect APIs & SQL to Claude', slug: 'mcp-server-development', icon: Cpu },
+    { label: 'Agentic AI Developer', desc: 'Autonomous business AI agents', slug: 'agentic-ai-applications', icon: Sparkles },
     { label: 'AI Engineering Services', desc: 'LLM APIs, RAG, and backend logic', slug: 'ai-engineering', icon: Cpu },
     { label: 'Vibe Coding Developer', desc: 'Claude Code, Lovable to WP, rescue', slug: 'vibe-coding-engineering', icon: Terminal },
-    { label: 'Custom WordPress Developer', desc: 'Elementor, Figma to WP, plugins', slug: 'custom-wordpress-development', icon: Layers },
+    { label: 'Custom WordPress Developer', desc: 'Elementor, Figma to WP, AI add-ons', slug: 'custom-wordpress-development', icon: Layers },
     { label: 'WooCommerce Developer', desc: 'Store setup and speed work', slug: 'woocommerce-systems-architecture', icon: Cpu },
     { label: 'White Label for Agencies', desc: 'WordPress and AI under NDA', slug: 'white-label-agency-automation', icon: Boxes },
   ];

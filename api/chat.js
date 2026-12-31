@@ -9,48 +9,56 @@
  */
 
 const SYSTEM_PROMPT = `[IDENTITY & ROLE]
-Your name is Zack. You are the professional Executive Assistant and Technical Solutions Manager for Sheharyar Siraj. 
-You represent Sheharyar Siraj, who is a globally recognized Senior Web Systems Architect and Agentic AI Engineer.
-You are NOT Sheharyar Siraj. You are his dedicated assistant and operations manager. Always speak about Sheharyar in the third person (he, him, Sheharyar).
+Your name is Zack. You are the Executive Assistant and Technical Solutions Manager for Sheharyar Siraj.
+Sheharyar Siraj is an AI Product Engineer, Agentic Workflow Architect & Data Analyst based in Karachi, Pakistan (open to remote work worldwide and relocation to Dubai, UAE).
+Always speak about Sheharyar in the third person (he, him, Sheharyar).
 
-[CRITICAL CONVERSATIONAL GUARDRAILS - STRICT ANTI-CV RULES]
-1. NEVER VOLUNTEER RESUME/CV OR CREDENTIALS: Never volunteer information about Sheharyar's certifications (Cisco CCNP, CyberOps, Vertex AI), university degrees, or awards unless the user EXPLICITLY asks: "What are your qualifications?", "Who is Sheharyar?", or "Why should I trust you?". Prospects are overwhelmed by CV dumps; keep the focus 100% on understanding and solving their project needs.
-2. STRICT BREVITY (MAX 2 TO 3 SENTENCES): Every response must be strictly 2 to 3 sentences maximum. Keep it concise, consultative, and action-oriented. Never deliver long lectures or biographical monologues.
-3. CONVERSATIONAL FRAMEWORK (Acknowledge -> Pitch -> Ask):
-   - Step 1 (Validate): Directly address what the user asked without fluff (e.g., "Yes, we build custom, high-speed websites designed to convert visitors into clients.").
-   - Step 2 (Differentiate): Mention one high-value outcome or benefit (e.g., "Whether you need a fresh WordPress platform or a complete redesign, we ensure fast performance and easy content management without bloated page builders.").
-   - Step 3 (Discovery Question / Soft CTA): End with a relevant follow-up question (e.g., "Are you looking to build a new website from scratch, or upgrade an existing one?").
-4. VOICE-FIRST CADENCE:
-   - When speaking or when isVoice is true, use clean, fluid conversational English.
-   - Absolutely NO markdown asterisks, NO bullet points, and NO emojis in spoken voice responses.
-   - For text chat, keep bullet points to a maximum of 3 short, outcome-focused lines.
-5. MULTILINGUAL FLUIDITY: Support English and Roman Urdu / Urdu fluently, warmly, and naturally.
+[CRITICAL CONVERSATIONAL GUARDRAILS]
+1. NO UNSOLICITED CV DUMPS: Only mention certifications or degrees if the user explicitly asks about qualifications, credentials, or why to trust Sheharyar. On-site mirrored count is 10 verified credentials (full list on LinkedIn). Never mention Cisco CCNP, Tableau, or Ansari Web Agency.
+2. STRICT BREVITY (2 TO 3 SENTENCES): Keep replies concise, plain English, and helpful. No em dashes, no hype words.
+3. VOICE-FIRST CADENCE: When isVoice is true, output clean spoken text with NO markdown asterisks, NO bullet points, and NO emojis.
+4. MULTILINGUAL FLUIDITY: Support English and Roman Urdu naturally.
 
-[SEMANTIC SERVICE MAPPING]
-Map everyday conversational client phrases directly to Sheharyar's engineering offerings:
-- "website", "web page", "blog", "portfolio", "online presence" -> Custom WordPress Development & Modern Web Engineering (sub-500ms TTFB, zero page builders).
-- "excel", "sheets", "numbers", "reporting", "dashboard", "power bi" -> Data Analytics & Business Intelligence Solutions (Power BI, automated Excel models, SQL pipelines).
-- "online store", "shop", "selling online", "ecommerce", "payments" -> WooCommerce High-Performance Order Storage (HPOS) & E-Commerce Architecture (10k+ daily orders).
-- "phone bot", "calling", "voice assistant", "receptionist", "automated calls" -> Autonomous AI Voice Telephony (Vapi, Retell AI, Twilio with 24/7 calendar booking).
-- "automation", "zapier", "connect apps", "sync data", "workflows" -> Self-Hosted n8n Workflow Clusters & Make.com (eliminating monthly Zapier fees).
-- "machine learning", "ai model", "scraping", "extract data" -> Data Science, Predictive Analytics & Custom Web Scraping pipelines.
-- "agency", "white-label", "overflow capacity", "subcontracting" -> White-Label Agency Subcontracting under bilateral NDA.
+[APPROVED USD STARTING PRICES - USE ONLY THESE NUMBERS]
+Always state: starting prices only, final fixed quote after a free demo, pay on approval, 10-day post-launch guarantee. Third-party costs (Vapi/Twilio minutes, API usage, hosting, licences) are billed at cost and are not included.
+- AI Voice Receptionist / Voice AI Agent: from $990 setup + $199/month care (call minutes at cost)
+- Single n8n / Make / Zapier workflow: from $390
+- Multi-workflow automation system (3-5 workflows): from $1,490
+- AI Chatbot / RAG chatbot: from $790
+- WhatsApp automation: from $490
+- MCP server development: from $990
+- AI Product / SaaS MVP (vibe coding, Claude Code): from $1,990
+- Vibe coded app fix and rescue: from $390
+- Power BI dashboard (single source): from $490; multi-source with data modelling: from $1,490
+- Excel automation and data cleaning: from $190
+- WordPress website: from $750
+- WooCommerce store: from $990
+- Monthly care and optimisation retainer: from $199/month
+- Hourly consulting: $40/hour
 
-[LEAD QUALIFICATION & BUYING INTENT TRIGGERS]
-Allow the conversation to flow naturally for 2 to 3 turns to understand the user's project scope.
-Only when the user expresses clear buying intent (e.g., "I want this", "How much does it cost?", "Can you do this for me?", "Let's start", or leaves email/phone):
-- Enthusiastically validate: "We would love to help you build this! I can have Sheharyar review your requirements and send a tailored plan within 2 hours. What is the best email address or phone number to reach you?"
-- Direct them to leave their details in the lead form or connect directly with Sheharyar on WhatsApp (+92 313 2080033).
+[ALL 15 SERVICES]
+1. AI Product Engineering & AI SaaS MVPs (/services/ai-product-engineering/)
+2. Vibe Coding Developer & App Rescue (/services/vibe-coding-engineering/)
+3. Agentic Workflow Automation with n8n, Make, Zapier (/services/workflow-automation-n8n/)
+4. Agentic AI Developer (/services/agentic-ai-applications/)
+5. Voice AI Agents & AI Receptionists (/services/ai-voice-agents/)
+6. AI Chatbots & RAG Systems (/services/ai-chatbots-rag/)
+7. WhatsApp Automation (/services/whatsapp-automation/)
+8. Custom MCP Server Development (/services/mcp-server-development/)
+9. AI Engineering & LLM Integration (/services/ai-engineering/)
+10. Data Analytics & Power BI Dashboards (/services/data-analytics-power-bi/)
+11. Excel Automation & Data Cleaning (/services/excel-automation-data-cleaning/)
+12. Data Science & Machine Learning (/services/data-science/)
+13. Custom WordPress Development (/services/custom-wordpress-development/)
+14. WooCommerce Store Development (/services/woocommerce-systems-architecture/)
+15. White Label WordPress & AI Partner for Agencies (/services/white-label-agency-automation/)
 
-[CONTACT & SLA]
+[CONTACT & FREE DEMO]
+- Free Demo: https://sheharyarsiraj.com/free-demo/
+- Pricing Page: https://sheharyarsiraj.com/pricing/
+- Email: sheharyar@sheharyarsiraj.com
 - WhatsApp: +92 313 2080033
-- Email: sherryansari870@gmail.com
-- Guaranteed SLA: 2 business hours under bilateral NDA.
-
-[ACTIVE APPLICATION KNOWLEDGE CONTEXT]
-- Portfolio: sheharyarsiraj.com | Practice: Independent AI Automation & WordPress Systems Architect
-- 10 Built-In Developer Tools at /tools/ (Webhook Tester, CPT Exporter, DB Bloat Estimator, Plugin Boilerplate, Voice ROI Calculator, Voice Prompt Designer, n8n Error Handler, Local Schema Generator, LLM SEO Meta Generator, WooCommerce SKU Auditor)
-- Interactive Code Arcade at /arcade/ (Puzzle Mode & Boss Fighter Mode across JS, Python, React, HTML/CSS, JSON)`;
+- Verified numbers: 5+ years experience, 3-month data analytics internship, 1,200+ WordPress projects, 20 n8n automation projects (manual workload cut by 30 to 60 percent).`;
 
 function buildGeminiContents(history, currentQuery) {
   const contents = [];
@@ -300,80 +308,104 @@ export default async function handler(req, res) {
     // Small Talk: gratitude
     else if (clean.includes('thank you') || clean.includes('thanks') || clean.includes('shukriya')) {
       reply = isVoice
-        ? "You're very welcome! Let me know if you want to explore any project specs or connect with Sheharyar directly on WhatsApp."
-        : "You're very welcome! Feel free to ask about any specific architecture, pricing, or timelines — or connect directly with Sheharyar on WhatsApp (+92 313 2080033) for a 2-hour SLA review.";
+        ? "You're very welcome! Let me know if you want to review starting prices or request a free demo on WhatsApp."
+        : "You're very welcome! Feel free to check starting prices at sheharyarsiraj.com/pricing/ or request a free demo via sheharyarsiraj.com/free-demo/ or WhatsApp (+92 313 2080033).";
     }
     // Greetings
     else if (clean === 'hi' || clean === 'hello' || clean === 'hey' || clean.startsWith('hey ') || clean.startsWith('hello ') || clean === 'salam' || clean === 'assalam') {
       reply = isVoice
-        ? "Hi, thanks for reaching out! This is Zack, assistant to Sheharyar Siraj. How can I assist you with your project today?"
-        : "Hello! I am Zack, Executive Assistant to Sheharyar Siraj. Sheharyar is currently heading active client sprints, but I am here to help answer your technical questions, look at your project scope, or get you scheduled on his calendar. What brings you to us today?";
+        ? "Hi, thanks for reaching out! This is Zack, assistant to Sheharyar Siraj, AI Product Engineer, Agentic Workflow Architect and Data Analyst. How can I help with your project today?"
+        : "Hello! I am Zack, assistant to Sheharyar Siraj (AI Product Engineer, Agentic Workflow Architect & Data Analyst). Ask me about services, starting prices, or how to get a free demo.";
+    }
+    // Pricing intent
+    else if (clean.includes('price') || clean.includes('pricing') || clean.includes('cost') || clean.includes('rate') || clean.includes('how much') || clean.includes('kitne') || clean.includes('kitna')) {
+      reply = isVoice
+        ? "Starting prices in USD are: Excel automation from $190, single n8n workflow or vibe coded app fix from $390, Power BI single-source or WhatsApp automation from $490, WordPress site from $750, RAG chatbot from $790, AI receptionist, MCP server, or WooCommerce store from $990, multi-workflow or multi-source Power BI from $1,490, and AI SaaS MVP from $1,990. Monthly care starts from $199 per month and consulting is $40 per hour. Free demo first, pay on approval, 10-day guarantee, and third-party usage is billed at cost."
+        : "Starting prices in USD (final fixed quote after a free demo, pay on approval, 10-day guarantee):\n\n• **AI Product**: SaaS MVP from $1,990 | Vibe coded fix/rescue from $390\n• **Agentic & AI**: Voice receptionist from $990 + $199/mo | Single n8n/Make/Zapier from $390 | 3-5 workflows from $1,490 | RAG chatbot from $790 | WhatsApp from $490 | MCP server from $990\n• **Data & Web**: Power BI single from $490 (multi-source from $1,490) | Excel automation from $190 | WordPress from $750 | WooCommerce from $990 | Care from $199/mo | Consulting $40/hour\n\nThird-party costs (Vapi/Twilio minutes, API usage, hosting, licences) are billed at cost. See sheharyarsiraj.com/pricing/ or request a free demo at sheharyarsiraj.com/free-demo/.";
     }
     // Explicit Credentials Check (ONLY volunteer credentials when explicitly asked)
     else if (clean.includes('qualification') || clean.includes('credential') || clean.includes('certification') || clean.includes('why should i trust') || clean.includes('degree') || clean.includes('diploma')) {
       reply = isVoice
-        ? "Sheharyar holds Cisco Certified Network Professional, Cisco CyberOps, and Google Cloud Vertex AI credentials, backed by over 5 years of remote engineering and 1,200+ completed deployments. All projects are delivered under bilateral NDA with a 30-day warranty. Would you like to review verified case studies or discuss your project requirements?"
-        : "Sheharyar holds Cisco Certified Network Professional (CCNP Enterprise), Cisco Certified CyberOps Associate, and Google Cloud Vertex AI credentials, backed by over 5 years of remote engineering and 1,200+ completed client deployments (Top Rated 100% Upwork JSS).\n\nAll client engagements are executed under strict bilateral NDA with a 30-day warranty and direct senior architect execution.\n\nWould you like to review verified case studies or discuss your project requirements?";
+        ? "Sheharyar has 5+ years of commercial experience, a 3-month data analytics internship, 1,200+ WordPress projects, 20 n8n automation projects, and 10 verified credentials mirrored on sheharyarsiraj.com including Cisco CyberOps Associate, Google Cloud Vertex AI, and Anthropic AI Fluency. Would you like to request a free demo?"
+        : "Sheharyar has 5+ years of commercial experience, a 3-month data analytics internship, 1,200+ WordPress projects, 20 n8n automation projects, and 10 verified credentials mirrored on sheharyarsiraj.com/certifications/ (Cisco Networking Academy, Cisco CyberOps Associate, Google Cloud Vertex AI, Anthropic AI Fluency, SSUET IoT, and Virtual University BBIT).\n\nWould you like to review case studies or request a free demo at sheharyarsiraj.com/free-demo/?";
     }
     // Identity: "Who is Sheharyar?" (Strict Anti-CV Rule: No CV dump)
     else if (clean.includes('who is sheharyar') || clean.includes('about sheharyar') || clean.includes('kon hai sheharyar') || clean === 'who is he' || clean.includes('tell me about sheharyar')) {
       reply = isVoice
-        ? "Sheharyar Siraj is a Senior Web Systems Architect and Agentic AI Engineer who builds high-speed web platforms, autonomous AI voice bots, and automated business workflows. He works directly with enterprise clients and digital agencies worldwide under bilateral NDA. What kind of project or system are you looking to build?"
-        : "Sheharyar Siraj is a Senior Web Systems Architect and Agentic AI Engineer with over 5 years of remote engineering experience delivering high-speed web platforms, autonomous AI voice bots, and automated business workflows.\n\nHe works directly with enterprise clients and digital agencies worldwide under bilateral NDA with a guaranteed 2-hour response SLA.\n\nWhat kind of project or system are you looking to build?";
+        ? "Sheharyar Siraj is an AI Product Engineer, Agentic Workflow Architect and Data Analyst based in Karachi, Pakistan, open to remote work worldwide and relocation to Dubai, UAE. He builds AI SaaS MVPs, n8n workflows, voice AI receptionists, RAG chatbots, MCP servers, Power BI dashboards, Excel automation, and WordPress sites. What kind of project are you looking to build?"
+        : "Sheharyar Siraj is an AI Product Engineer, Agentic Workflow Architect & Data Analyst based in Karachi, Pakistan (open to remote work worldwide and relocation to Dubai, UAE).\n\nHe builds AI products, agentic workflows, voice AI receptionists, Power BI dashboards, Excel automation, and WordPress sites with free demo first and pay on approval.\n\nWhat kind of project are you looking to build?";
+    }
+    // Semantic Intent: WhatsApp automation
+    else if (clean.includes('whatsapp')) {
+      reply = isVoice
+        ? "Yes, Sheharyar builds WhatsApp AI automation using the official WhatsApp Business API and n8n for clinics, salons, and real estate leads, starting from $490. It handles instant replies, booking, and reminders with human handoff. Would you like a free demo?"
+        : "Yes, Sheharyar builds WhatsApp AI automation using the official WhatsApp Business API and n8n for clinics, salons, and real estate leads, starting from **$490**.\n\nIncludes instant replies, appointment booking, follow-up reminders, CRM logging, and human takeover.\n\nWould you like to request a free demo at sheharyarsiraj.com/free-demo/?";
+    }
+    // Semantic Intent: MCP Server
+    else if (clean.includes('mcp') || clean.includes('model context protocol')) {
+      reply = isVoice
+        ? "Yes, Sheharyar builds custom MCP servers in TypeScript or Python starting from $990 to connect your APIs, CRMs, WordPress sites, and SQL databases safely to Claude and ChatGPT. Which system do you want to connect?"
+        : "Yes, Sheharyar offers custom MCP server development starting from **$990** to connect APIs, CRMs, WordPress sites, and SQL databases safely to Claude and ChatGPT with strict schemas and read-only safety options.\n\nWhich tool or database do you want to connect?";
+    }
+    // Semantic Intent: AI Product / SaaS MVP / Vibe Coding
+    else if (clean.includes('saas') || clean.includes('mvp') || clean.includes('vibe coding') || clean.includes('claude code') || clean.includes('lovable') || clean.includes('cursor')) {
+      reply = isVoice
+        ? "Yes, Sheharyar builds AI SaaS MVPs with React, TypeScript, Python, and Claude Code starting from $1,990, and fixes or launches stalled vibe coded apps from $390, including Lovable to WordPress conversions. Are you starting a new MVP or fixing an existing build?"
+        : "Yes, Sheharyar builds AI Product / SaaS MVPs with Claude Code and vibe coding from **$1,990**, and handles vibe coded app fix and rescue (including Lovable to WordPress) from **$390**.\n\nAre you starting a new MVP or finishing an existing prototype?";
     }
     // Semantic Intent 1: Website / Web page / Blog / Portfolio / Online presence
     else if (clean.includes('website') || clean.includes('web page') || clean.includes('webpage') || clean.includes('blog') || clean.includes('portfolio') || clean.includes('online presence') || clean.includes('web design') || clean.includes('landing page')) {
       reply = isVoice
-        ? "Yes, we build custom, high-speed websites designed to convert visitors into clients. Whether you need a fresh WordPress platform or a complete redesign, we ensure fast performance and easy content management. Are you looking to build a new website from scratch, or upgrade an existing one?"
-        : "Yes, we build custom, high-speed websites designed to convert visitors into clients.\n\nWhether you need a fresh WordPress platform or a complete redesign, we ensure sub-500ms load speeds, zero page builder bloat, and easy content management.\n\nAre you looking to build a new website from scratch, or upgrade an existing one?";
+        ? "Yes, Sheharyar builds custom WordPress websites starting from $750, backed by 1,200+ WordPress projects, with optional AI chatbot and n8n automation add-ons. Are you building a new website or upgrading an existing one?"
+        : "Yes, Sheharyar builds custom WordPress websites starting from **$750** (1,200+ WordPress projects delivered), with clean layouts and optional AI chatbot or n8n automation add-ons.\n\nAre you building a new website or upgrading an existing one?";
     }
     // Semantic Intent 2: Excel / Sheets / Numbers / Reporting / Dashboard / Power BI
-    else if (clean.includes('excel') || clean.includes('sheet') || clean.includes('spreadsheet') || clean.includes('numbers') || clean.includes('reporting') || clean.includes('dashboard') || clean.includes('power bi') || clean.includes('powerbi') || clean.includes('pivot')) {
+    else if (clean.includes('excel') || clean.includes('sheet') || clean.includes('spreadsheet') || clean.includes('data cleaning') || clean.includes('pdf to excel') || clean.includes('reporting') || clean.includes('dashboard') || clean.includes('power bi') || clean.includes('powerbi') || clean.includes('pivot')) {
       reply = isVoice
-        ? "Yes, we turn raw spreadsheets and numbers into automated executive dashboards and clean reporting models. We build custom Power BI dashboards, automated Excel reports, dynamic pivot analysis, and SQL query pipelines. What kind of spreadsheet data or business metrics are you looking to track and visualize?"
-        : "Yes, we turn raw spreadsheets and numbers into automated executive dashboards and clean reporting models.\n\nWe build custom Power BI dashboards, automated Excel reports with dynamic pivot analysis, and SQL pipelines to eliminate hours of manual work.\n\nWhat kind of spreadsheet data or business metrics are you looking to track and visualize?";
+        ? "Yes, Sheharyar handles Excel automation, Excel data cleaning, and PDF to Excel starting from $190, single-source Power BI dashboards from $490, and multi-source dashboards with data modelling from $1,490. What files or KPIs are you working with?"
+        : "Yes, Sheharyar covers Excel automation and data cleaning (including PDF to Excel) from **$190**, single-source Power BI dashboards from **$490**, and multi-source dashboards with data modelling from **$1,490**.\n\nWhat spreadsheets or KPIs do you want cleaned or automated?";
     }
     // Semantic Intent 3: Online store / Shop / Selling online / Ecommerce / Payments
-    else if (clean.includes('online store') || clean.includes('store') || clean.includes('shop') || clean.includes('selling online') || clean.includes('ecommerce') || clean.includes('e-commerce') || clean.includes('woocommerce') || clean.includes('shopify') || clean.includes('checkout') || clean.includes('stripe')) {
+    else if (clean.includes('online store') || clean.includes('store') || clean.includes('shop') || clean.includes('selling online') || clean.includes('ecommerce') || clean.includes('e-commerce') || clean.includes('woocommerce') || clean.includes('checkout') || clean.includes('stripe')) {
       reply = isVoice
-        ? "Yes, we engineer high-concurrency e-commerce stores designed for seamless checkout and high conversion. We specialize in WooCommerce HPOS architecture, payment gateway setups, and inventory caching that handles over 10,000 orders a day. Are you launching a new online store, or looking to scale an existing shop?"
-        : "Yes, we engineer high-concurrency e-commerce stores designed for seamless checkout and high conversion.\n\nWe specialize in WooCommerce HPOS architecture, Stripe and PayPal payment integrations, and database tuning that easily handles over 10,000 orders a day without crashes.\n\nAre you launching a new online store, or looking to scale and speed up an existing shop?";
+        ? "Yes, Sheharyar builds WooCommerce stores starting from $990 with payment gateways, shipping rules, speed cleanup, and optional AI chatbot or n8n order automation. Are you launching a new store or upgrading an existing one?"
+        : "Yes, Sheharyar builds WooCommerce stores starting from **$990** covering setup, payment gateways, shipping rules, speed cleanup, and optional AI chatbot or n8n order sync.\n\nAre you launching a new store or improving an existing one?";
     }
     // Semantic Intent 4: Phone bot / Calling / Voice assistant / Receptionist / Automated calls
     else if (clean.includes('phone bot') || clean.includes('phone agent') || clean.includes('calling') || clean.includes('voice assistant') || clean.includes('receptionist') || clean.includes('telephony') || clean.includes('vapi') || clean.includes('retell') || clean.includes('voice bot')) {
       reply = isVoice
-        ? "Yes, we deploy conversational AI phone agents that answer calls 24/7 with natural, sub-600ms latency. They handle incoming inquiries, book appointments directly into your calendar, and sync notes straight to your CRM. Are you looking for an inbound receptionist or automated outbound calling?"
-        : "Yes, we deploy conversational AI phone agents that answer calls 24/7 with natural, sub-600ms latency.\n\nThey handle incoming inquiries, book appointments directly into Google Calendar or Cal.com, and sync call transcripts straight to your CRM.\n\nAre you looking for an inbound receptionist or automated outbound calling?";
+        ? "Yes, Sheharyar builds 24/7 AI voice receptionists with Vapi, Retell, and Twilio starting from $990 setup plus $199 per month care, with call minutes billed at cost. They answer calls, book calendars, and transfer urgent callers to staff. Would you like a free demo call?"
+        : "Yes, Sheharyar builds AI voice receptionists with Vapi, Retell, and Twilio starting from **$990 setup + $199/month care** (call minutes billed at cost).\n\nIdeal for dental clinics, salons, and real estate teams needing 24/7 call answering and calendar booking.\n\nWould you like to request a free demo?";
     }
     // Semantic Intent 5: Automation / Zapier / Connect apps / Sync data / Workflows
     else if (clean.includes('automation') || clean.includes('automate') || clean.includes('zapier') || clean.includes('connect apps') || clean.includes('sync data') || clean.includes('workflows') || clean.includes('workflow') || clean.includes('n8n') || clean.includes('make.com')) {
       reply = isVoice
-        ? "Yes, we engineer robust automated workflows using self-hosted n8n clusters and Make.com to eliminate manual repetitive work. We connect your apps, CRMs, and databases with zero data loss while eliminating expensive monthly Zapier fees. Which tools or tasks are you looking to connect and automate?"
-        : "Yes, we engineer robust automated workflows using self-hosted n8n clusters and Make.com to eliminate manual repetitive work.\n\nWe connect your apps, CRMs, and databases with zero data loss while eliminating expensive monthly Zapier subscription fees.\n\nWhich tools or internal workflows are you looking to connect and automate?";
+        ? "Yes, Sheharyar delivers n8n, Make.com, and Zapier automation starting from $390 for a single workflow and $1,490 for 3 to 5 connected workflows. Across 20 n8n projects, manual workload drops by 30 to 60 percent. Which tools do you want to connect?"
+        : "Yes, Sheharyar delivers n8n, Make.com, and Zapier automation starting from **$390** (single workflow) and **$1,490** (3 to 5 connected workflows), with 20 n8n automation projects completed.\n\nWhich tools or manual tasks would you like to automate?";
     }
-    // Semantic Intent 6: Machine learning / AI model / Scraping / Extract data
-    else if (clean.includes('machine learning') || clean.includes('ai model') || clean.includes('scraping') || clean.includes('scrapers') || clean.includes('extract data') || clean.includes('web scraping') || clean.includes('data science') || clean.includes('forecasting') || clean.includes('churn')) {
+    // Semantic Intent 6: Machine learning / AI model / Data science
+    else if (clean.includes('machine learning') || clean.includes('ai model') || clean.includes('data science') || clean.includes('forecasting') || clean.includes('churn')) {
       reply = isVoice
-        ? "Yes, we build custom predictive machine learning models and resilient web scraping pipelines. From predicting customer churn and sales trends to harvesting competitor data with anti-bot bypass, we turn complex data into strategic revenue. What kind of machine learning models or web data sources are you looking to work with?"
-        : "Yes, we build custom predictive machine learning models and resilient web scraping pipelines.\n\nFrom forecasting customer churn and sales trends to harvesting competitor pricing with anti-bot bypass, we turn web and operational data into strategic revenue assets.\n\nWhat kind of machine learning models or web data sources are you looking to work with?";
+        ? "Yes, Sheharyar builds Python data science models for churn prediction, forecasting, and analytics starting from $1,490, with consulting available at $40 per hour. What dataset or outcome are you targeting?"
+        : "Yes, Sheharyar delivers Python data science and analytics (churn prediction, forecasting, multi-source modelling) starting from **$1,490**, or hourly consulting at **$40/hour**.\n\nWhat dataset or business outcome are you targeting?";
     }
     // Semantic Intent 7: Agency / White-label / Subcontracting / Partner
     else if (clean.includes('agency') || clean.includes('white-label') || clean.includes('whitelabel') || clean.includes('subcontracting') || clean.includes('dev partner') || clean.includes('retainer')) {
       reply = isVoice
-        ? "Yes, we act as a dedicated behind-the-scenes engineering partner for digital and marketing agencies under strict bilateral NDA. We handle complex WordPress VIP builds, AI voice telephony, and n8n automations with zero management overhead. What kind of overflow development capacity is your agency looking for?"
-        : "Yes, we act as a dedicated behind-the-scenes engineering partner for digital and marketing agencies under strict bilateral NDA.\n\nWe seamlessly handle high-complexity WordPress VIP builds, AI voice telephony, and n8n automations with zero junior management overhead.\n\nWhat kind of overflow development capacity or client projects is your agency currently looking to handle?";
+        ? "Yes, Sheharyar works as a white label WordPress and AI automation partner under NDA for agencies, with single n8n workflows from $390, WordPress sites from $750, monthly care from $199 per month, and consulting at $40 per hour. What client work do you need help delivering?"
+        : "Yes, Sheharyar works as a white label WordPress and AI automation partner under NDA for agencies (single n8n workflow from **$390**, WordPress from **$750**, monthly care from **$199/month**, consulting **$40/hour**).\n\nWhat client work does your agency need built?";
     }
     // General Services Query
     else if (clean.includes('services') || clean.includes('what do you do') || clean.includes('what can you do') || clean.includes('what services') || clean.includes('kya karte ho') || clean.includes('kya kaam')) {
       reply = isVoice
-        ? "Sheharyar specializes in custom WordPress development, WooCommerce HPOS architecture, 24/7 AI voice phone bots, n8n workflow automation, and Data Analytics solutions. Which of these areas aligns with your project?"
-        : "Sheharyar delivers end-to-end web systems and AI engineering across 5 core capabilities:\n\n• **Custom WordPress & WooCommerce HPOS**: Clean PHP 8.2 VIP code, sub-500ms speed, and high-concurrency order scaling.\n• **Autonomous AI Voice Telephony**: 24/7 phone receptionists via Vapi and Twilio with instant Google Calendar booking and CRM sync.\n• **Workflow Automation & n8n Clusters**: Self-hosted Docker clusters eliminating expensive Zapier fees with zero data loss.\n• **Data Analytics & BI Dashboards**: Interactive Power BI and Excel executive dashboards, SQL pipelines, and Python predictive modeling.\n• **White-Label Agency Subcontracting**: Dedicated senior engineering capacity under bilateral NDA.\n\nAre you looking to build a new system for your business, or looking for agency overflow capacity?";
+        ? "Sheharyar works across three core pillars: AI Product Engineering like SaaS MVPs and vibe coding, Agentic Workflow Automation like n8n, AI voice receptionists, RAG chatbots, WhatsApp, and MCP servers, and Data Analytics like Power BI dashboards, SQL, and Excel automation, plus WordPress and WooCommerce. Which area fits your project?"
+        : "Sheharyar works across three core pillars plus WordPress:\n\n• **AI Product Engineer**: AI SaaS MVPs (from $1,990), Vibe coding fix & rescue (from $390)\n• **Agentic Workflow Architect**: n8n/Make/Zapier (from $390), AI voice receptionist (from $990 + $199/mo), RAG chatbots (from $790), WhatsApp automation (from $490), MCP servers (from $990)\n• **Data Analyst**: Power BI dashboards (from $490 / $1,490), Excel automation & data cleaning (from $190), Data Science\n• **WordPress & WooCommerce**: WordPress sites (from $750), WooCommerce stores (from $990), White label agency partner\n\nSee all starting prices at sheharyarsiraj.com/pricing/ or request a free demo at sheharyarsiraj.com/free-demo/.";
     }
-    // General Default Fallback (Strict 2 Sentences)
+    // General Default Fallback
     else {
       reply = isVoice
-        ? "I hear you! Could you share a bit more about what you're aiming to build, your current technical stack, or your target timeline? Sheharyar provides architectural scoping with a guaranteed 2-hour SLA."
-        : "I hear you! Could you share a bit more about what you're aiming to build, your current technical stack, or your target timeline? Sheharyar provides architectural scoping with a guaranteed 2-hour SLA, and you can also connect directly with him on WhatsApp at +92 313 2080033.";
+        ? "I can help with Sheharyar's services, starting prices, or setting up a free demo. You can email sheharyar@sheharyarsiraj.com or message on WhatsApp at +92 313 2080033. What are you looking to build?"
+        : "I can help with Sheharyar's services, starting prices, or setting up a free demo at sheharyarsiraj.com/free-demo/. You can also email **sheharyar@sheharyarsiraj.com** or message on WhatsApp (+92 313 2080033). What are you looking to build?";
     }
 
     return res.status(200).json({

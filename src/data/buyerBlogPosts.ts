@@ -2,7 +2,7 @@ import type { BlogPost } from './blogData';
 
 const AUTHOR = {
   name: 'Sheharyar Siraj',
-  role: 'AI Product Engineer & Agentic Workflow Architect',
+  role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
   avatar: '/assets/images/sheharyar-portrait-nobg.webp',
   bio: '5+ years building Power BI dashboards, n8n workflows, AI agents, and WordPress sites. 1,200+ WordPress projects and 20 n8n automation projects delivered worldwide.',
 };
@@ -178,7 +178,7 @@ Share that process on the [free demo page](/free-demo/) and I will walk through 
     content: `
 <p>Most small businesses do not need a 20-page enterprise BI system. They need one clean screen that answers what sold, what stayed profitable, and what needs attention this week.</p>
 
-<p>If you want help building one from your own spreadsheets or SQL database, visit my <a href="/services/data-analytics-power-bi/">Power BI dashboard developer</a> service page or <a href="/free-demo/">get a free demo</a>.</p>
+<p>If you want help building one from your own spreadsheets or SQL database, visit my <a href="/services/data-analytics-power-bi/">Power BI dashboard developer</a> or <a href="/services/excel-automation-data-cleaning/">Excel automation and data cleaning</a> service page or <a href="/free-demo/">get a free demo</a>.</p>
 
 <h2 id="sales-kpi">1. Sales and Revenue KPI Dashboard</h2>
 <p>Show total revenue, gross profit, order count, and average order value across the top row. Below it, place a monthly trend chart and a breakdown by product or service category. Owners use this every Monday morning to compare this month against last month without opening five CSV exports.</p>
@@ -471,7 +471,7 @@ Share that process on the [free demo page](/free-demo/) and I will walk through 
     content: `
 <p>In Dubai and other fast-moving property markets, buyers rarely wait on a contact form email. They click a WhatsApp button from your ad or portal listing and expect a quick reply about price, location, and viewing times.</p>
 
-<p>A grounded <a href="/services/ai-chatbots-rag/">AI chatbot developer</a> setup connects the official WhatsApp Business API to your listing sheet so every inquiry gets an accurate answer right away. Serving agencies across the region through my <a href="/locations/dubai/">Dubai, UAE page</a>.</p>
+<p>A grounded <a href="/services/ai-chatbots-rag/">AI chatbot developer</a> and <a href="/services/whatsapp-automation/">WhatsApp AI automation for clinics and real estate leads</a> setup connects the official WhatsApp Business API to your listing sheet so every inquiry gets an accurate answer right away. Serving agencies across the region through my <a href="/locations/dubai/">Dubai, UAE page</a>.</p>
 
 <h2 id="why-whatsapp">Why speed matters on WhatsApp</h2>
 <p>When an agent is inside a viewing or driving between buildings, messages pile up. Answering within seconds with clear details keeps serious buyers chatting instead of moving on to the next brokerage.</p>

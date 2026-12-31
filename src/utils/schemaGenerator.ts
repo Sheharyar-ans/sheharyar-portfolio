@@ -3,6 +3,11 @@ import { OPTIMIZED_SUB_SERVICES, OPTIMIZED_WHITE_LABEL, OPTIMIZED_LOCATIONS } fr
 import { FAQ_ITEMS } from '../data/portfolioData';
 import { TOOLS_TAXONOMY, TOOLS_LIST } from '../data/toolsData';
 import { ARCHITECTURE_GUIDES } from '../data/architectureData';
+import {
+  PRICING_FAQS,
+  SERVICE_STARTING_PRICES,
+  getAllPricingOffers,
+} from '../data/pricingData';
 
 export const SITE_URL = 'https://sheharyarsiraj.com';
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -91,8 +96,8 @@ export const BASE_PERSON_ENTITY = {
   name: 'Sheharyar Siraj',
   givenName: 'Sheharyar',
   familyName: 'Siraj',
-  jobTitle: 'AI Product Engineer & Agentic Workflow Architect',
-  description: 'AI Product Engineer & Agentic Workflow Architect and ai agent developer building agentic workflows, voice AI agents, RAG chatbots, AI SaaS products, and WordPress systems with n8n, LangGraph, and vibe coding for agencies and businesses in the US, UK, and Gulf. 5+ years experience, 1,200+ WordPress projects, and 20 n8n automation projects.',
+  jobTitle: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
+  description: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst building AI products, agentic workflows, voice AI agents, RAG chatbots, custom MCP servers, WhatsApp automation, Power BI dashboards, SQL reporting, Excel automation, data cleaning, and WordPress systems for agencies and businesses in the US, UK, Dubai, Canada, Australia, and Europe.',
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/og-image.png`,
   email: 'sheharyar@sheharyarsiraj.com',
@@ -122,16 +127,6 @@ export const BASE_PERSON_ENTITY = {
     }
   ],
   hasCredential: [
-    {
-      '@type': 'EducationalOccupationalCredential',
-      name: 'Cisco Certified Network Professional (CCNP)',
-      credentialCategory: 'Professional Certification',
-      recognizedBy: {
-        '@type': 'Organization',
-        name: 'Cisco Systems',
-        url: 'https://www.cisco.com/'
-      }
-    },
     {
       '@type': 'EducationalOccupationalCredential',
       name: 'Networking Academy Learn-A-Thon 2022',
@@ -229,7 +224,14 @@ export const BASE_PERSON_ENTITY = {
     'RAG Chatbots & Custom MCP Servers (Pinecone, pgvector)',
     'Workflow Automation (n8n, Make.com, Zapier)',
     'LangGraph Multi-Agent Orchestration',
+    'Data Analytics',
+    'Power BI Dashboard Development',
+    'Excel Automation',
+    'Business Intelligence',
+    'Data Visualization',
     'SQL, Power BI, Excel & Python Data Analytics',
+    'Custom MCP Server Development',
+    'WhatsApp AI Automation',
     'PHP 8.2+ Object-Oriented Development',
     'TypeScript & React Systems',
     'WordPress Database Cleanup & Security Hardening'
@@ -239,8 +241,8 @@ export const BASE_PERSON_ENTITY = {
 export const BASE_BUSINESS_ENTITY = {
   '@type': 'ProfessionalService',
   '@id': BUSINESS_ID,
-  name: 'Sheharyar Siraj - AI Product Engineer & Agentic Workflow Architect',
-  description: 'AI agent developer building agentic workflows, voice AI agents, RAG chatbots, custom MCP servers, AI SaaS products, data analytics dashboards, and WordPress and WooCommerce sites.',
+  name: 'Sheharyar Siraj - AI Product Engineer, Agentic Workflow Architect & Data Analyst',
+  description: 'AI agent developer and data analyst building AI products, agentic workflows, voice AI agents, RAG chatbots, custom MCP servers, WhatsApp automation, Power BI dashboards, SQL reporting, Excel automation, and WordPress and WooCommerce sites.',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/favicon.svg`,
   image: `${SITE_URL}/og-image.webp`,
@@ -284,8 +286,8 @@ export const BASE_WEBSITE_ENTITY = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   url: `${SITE_URL}/`,
-  name: 'Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
-  description: 'AI agent developer building agentic workflows, voice AI agents, RAG chatbots and complete AI products with n8n, LangGraph and vibe coding for agencies and businesses in the US, UK and Gulf.',
+  name: 'Sheharyar Siraj | AI Product Engineer, Agentic Workflow Architect & Data Analyst',
+  description: 'AI agent developer & data analyst: agentic workflows, voice AI agents, RAG chatbots, n8n, vibe coding, Power BI dashboards, SQL & Excel automation.',
   publisher: {
     '@id': PERSON_ID
   }
@@ -335,8 +337,8 @@ export function generateSchemaGraph(route: string): { '@context': string; '@grap
       '@type': 'ProfilePage',
       '@id': `${SITE_URL}/#webpage`,
       url: `${SITE_URL}/`,
-      name: 'Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
-      description: 'AI agent developer building agentic workflows, voice AI agents, RAG chatbots and complete AI products with n8n, LangGraph and vibe coding for agencies and businesses in the US, UK and Gulf.',
+      name: 'Sheharyar Siraj | AI Product Engineer, Agentic Workflow Architect & Data Analyst',
+      description: 'AI agent developer & data analyst: agentic workflows, voice AI agents, RAG chatbots, n8n, vibe coding, Power BI dashboards, SQL & Excel automation.',
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': PERSON_ID },
       mainEntity: {
@@ -354,14 +356,44 @@ export function generateSchemaGraph(route: string): { '@context': string; '@grap
     return { '@context': 'https://schema.org', '@graph': graphNodes };
   }
 
-  // 2. Services Hub Page (/services/)
+  // 2. Pricing Page (/pricing/)
+  if (cleanRoute === '/pricing') {
+    graphNodes.push({
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: 'AI Automation, Voice AI and Data Analytics Pricing | Sheharyar Siraj',
+      description: 'Transparent USD starting prices for AI voice receptionists, n8n workflows, RAG chatbots, SaaS MVPs, Power BI dashboards, Excel automation, and WordPress. Free demo first, pay on approval.',
+      isPartOf: { '@id': WEBSITE_ID }
+    });
+
+    graphNodes.push(
+      formatBreadcrumbs([
+        { name: 'Home', item: `${SITE_URL}/` },
+        { name: 'Pricing', item: canonicalUrl }
+      ])
+    );
+
+    graphNodes.push({
+      '@type': 'OfferCatalog',
+      '@id': `${canonicalUrl}#offers`,
+      name: 'Starting Prices (USD) for AI Automation, Voice AI, Data Analytics & WordPress',
+      provider: { '@id': BUSINESS_ID },
+      itemListElement: getAllPricingOffers()
+    });
+
+    graphNodes.push(formatFaqEntity(canonicalUrl, PRICING_FAQS));
+    return { '@context': 'https://schema.org', '@graph': graphNodes };
+  }
+
+  // 2b. Services Hub Page (/services/)
   if (cleanRoute === '/services') {
     graphNodes.push({
       '@type': 'CollectionPage',
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
-      name: 'WordPress & AI Systems Services Hub | Sheharyar Siraj',
-      description: 'Comprehensive B2B systems engineering taxonomy: custom WordPress VIP architectures, sub-600ms AI voice agents, contextual RAG chatbots, and n8n workflow automations.',
+      name: 'AI Product Engineering, Agentic Automation & Data Analytics Services | Sheharyar Siraj',
+      description: 'AI product engineering, agentic workflow automation, n8n, voice AI receptionists, RAG chatbots, MCP servers, WhatsApp automation, Power BI dashboards, SQL, Excel automation, and WordPress services.',
       isPartOf: { '@id': WEBSITE_ID }
     });
 
@@ -408,6 +440,7 @@ export function generateSchemaGraph(route: string): { '@context': string; '@grap
         ])
       );
 
+      const priceInfo = SERVICE_STARTING_PRICES[slug];
       graphNodes.push({
         '@type': 'Service',
         '@id': `${canonicalUrl}#service`,
@@ -417,6 +450,20 @@ export function generateSchemaGraph(route: string): { '@context': string; '@grap
         category: 'Web Engineering & Artificial Intelligence',
         provider: { '@id': BUSINESS_ID },
         areaServed: BASE_BUSINESS_ENTITY.areaServed,
+        ...(priceInfo
+          ? {
+              offers: {
+                '@type': 'Offer',
+                url: canonicalUrl,
+                priceCurrency: 'USD',
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  priceCurrency: 'USD',
+                  minPrice: priceInfo.minPrice,
+                },
+              },
+            }
+          : {}),
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: `${service.title} Capabilities`,
@@ -1279,7 +1326,7 @@ export function generateSchemaGraph(route: string): { '@context': string; '@grap
       '@id': `${canonicalUrl}#webpage`,
       url: canonicalUrl,
       name: 'Verified Technical Certifications & Credentials | Sheharyar Siraj',
-      description: 'Audited technical certifications in Cisco Enterprise Networking (CCNP), Artificial Intelligence engineering, IoT systems, and academic software engineering.',
+      description: 'Verified credentials mirrored on sheharyarsiraj.com: Cisco Networking Academy, Cisco CyberOps Associate, Google Cloud Vertex AI, Anthropic AI Fluency, AI for App Building and Data Analysis, SSUET IoT, and Virtual University BBIT.',
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': PERSON_ID },
       mainEntity: {

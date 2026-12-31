@@ -29,7 +29,7 @@ export const AboutTimeline: React.FC = () => {
             <div className="space-y-4 text-sm sm:text-base text-brand-secondary leading-relaxed">
               <p>
                 I&apos;m <strong className="text-white font-semibold">Sheharyar Siraj</strong>, an
-                AI Product Engineer &amp; Agentic Workflow Architect based in Karachi,
+                AI Product Engineer, Agentic Workflow Architect &amp; Data Analyst based in Karachi,
                 Pakistan.
               </p>
               <p>
@@ -64,7 +64,7 @@ export const AboutTimeline: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2 text-emerald-400 font-semibold">
                   <Globe2 size={15} className="shrink-0" />
-                  <span>Open to remote work &amp; relocation / on-site in Dubai &amp; Saudi Arabia</span>
+                  <span>Open to remote work worldwide &amp; relocation to Dubai, UAE</span>
                 </div>
               </SpotlightCard>
 

@@ -38,15 +38,6 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenIn
 
   const credentialsWithMeta = [
     {
-      title: 'Cisco Certified Network Professional (CCNP)',
-      issuer: 'Cisco Systems',
-      category: 'networking',
-      badge: 'Enterprise Networking',
-      credentialType: 'Professional Engineering Certification',
-      skills: ['Routing & Switching', 'Enterprise Network Design', 'BGP / OSPF', 'Network Troubleshooting', 'Infrastructure Security'],
-      description: 'Advanced networking credential verifying rigorous capabilities in planning, configuring, securing, and troubleshooting high-concurrency enterprise routing, switching, and distributed network architectures.'
-    },
-    {
       title: 'Networking Academy Learn-A-Thon 2022',
       issuer: 'Cisco Networking Academy',
       category: 'networking',
@@ -152,7 +143,7 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenIn
       '@type': 'Person',
       '@id': 'https://sheharyarsiraj.com/#person',
       name: 'Sheharyar Siraj',
-      jobTitle: 'AI Product Engineer & Agentic Workflow Architect',
+      jobTitle: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       hasCredential: credentialsWithMeta.map((cred) => ({
         '@type': 'EducationalOccupationalCredential',
         name: cred.title,
@@ -168,8 +159,8 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenIn
   return (
     <div className="pt-28 pb-20 px-4 sm:px-8 max-w-7xl mx-auto">
       <SEOHead
-        title="Verified Certifications & Credentials | Sheharyar Siraj (CCNP & AI)"
-        description="Explore Sheharyar Siraj's verified certifications: Cisco Certified Network Professional (CCNP), AI for App Building & Data Analysis, SSUET IoT, and Virtual University BBIT."
+        title="Verified Certifications & Credentials | Sheharyar Siraj"
+        description="Verified credentials mirrored on sheharyarsiraj.com: Cisco Networking Academy, Cisco CyberOps Associate, Google Cloud Vertex AI, Anthropic AI Fluency, AI for App Building and Data Analysis, SSUET IoT, and Virtual University BBIT."
         canonicalUrl="https://sheharyarsiraj.com/certifications/"
         schema={certSchema}
       />
@@ -191,18 +182,18 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenIn
           Certifications & <span className="text-accent">Technical Credentials</span>
         </h1>
         <p className="text-brand-secondary text-base sm:text-xl max-w-3xl leading-relaxed font-body">
-          Formally audited credentials spanning enterprise networking (Cisco CCNP), agentic AI workflows, data analysis pipelines, IoT hardware telemetry, and academic software engineering.
+          Verified credentials spanning networking and cybersecurity (Cisco Networking Academy and CyberOps Associate), AI engineering, data analysis pipelines, IoT hardware telemetry, and academic software engineering.
         </p>
 
         {/* Status Pills */}
         <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono">
           <span className="px-3 py-1 rounded-md bg-accent/15 border border-accent/30 text-accent flex items-center gap-1.5 font-bold">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-            100% AUDITED & VERIFIED CREDENTIALS
+            10 VERIFIED CREDENTIALS LISTED BELOW
           </span>
           <span className="px-3 py-1 rounded-md bg-surface-2 border border-brand-border/60 text-white flex items-center gap-1.5">
             <ShieldCheck size={13} className="text-accent" />
-            Cisco Certified Network Professional (CCNP)
+            Google Cloud Vertex AI &amp; Anthropic AI Fluency
           </span>
           <span className="px-3 py-1 rounded-md bg-surface-2 border border-brand-border/60 text-white flex items-center gap-1.5">
             <GraduationCap size={13} className="text-accent" />
@@ -213,10 +204,10 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenIn
 
       {/* AEO Direct Answer */}
       <AeoDirectAnswer
-        summary="Sheharyar Siraj holds verified professional credentials across Cisco Enterprise Networking (CCNP & Learn-A-Thon), Artificial Intelligence (AI for App Building, AI for Data Analysis, AI for Content Creation), Internet of Things (SSUET IoT Systems), and Cloud AI (Google Vertex AI & Anthropic AI Fluency). He is completing a Bachelor of Business and Information Technology (BBIT, Computer Software Engineering) at Virtual University of Pakistan."
+        summary="Sheharyar Siraj holds verified credentials across Networking and Security (Cisco Networking Academy Learn-A-Thon and Cisco CyberOps Associate), Artificial Intelligence (AI for App Building, AI for Data Analysis, AI for Content Creation), Internet of Things (SSUET IoT Systems), and Cloud AI (Google Vertex AI & Anthropic AI Fluency). He is completing a Bachelor of Business and Information Technology (BBIT, Computer Software Engineering) at Virtual University of Pakistan."
         keyTakeaways={[
-          'Cisco Certified Network Professional (CCNP) verifying enterprise routing, switching, and distributed systems architecture.',
-          'Comprehensive AI certifications in autonomous agent development, Python data analytics, and generative media creation.',
+          'Cisco Networking Academy Learn-A-Thon 2022 and Cisco CyberOps Associate credentials.',
+          'AI certifications in app building, Python data analytics, Google Cloud Vertex AI, and Anthropic AI Fluency.',
           '6-Month university specialization in Internet of Things (IoT) Systems Architecture from Sir Syed University (SSUET).',
           'Bachelor of Business & IT (BBIT) in Computer Software Engineering from Virtual University of Pakistan.'
         ]}
@@ -243,8 +234,8 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenIn
       {/* Filter Tabs */}
       <div className="my-10 flex flex-wrap items-center gap-2 border-b border-brand-border/50 pb-4">
         {[
-          { id: 'all', label: 'All Credentials (11)' },
-          { id: 'networking', label: 'Cisco & Networking (3)' },
+          { id: 'all', label: 'All Credentials (10)' },
+          { id: 'networking', label: 'Cisco & Networking (2)' },
           { id: 'ai', label: 'AI & Automation (5)' },
           { id: 'iot', label: 'IoT & Hardware (1)' },
           { id: 'business', label: 'Business & Digital (2)' }
@@ -417,7 +408,7 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenIn
       </div>
 
       <div className="mt-10 p-5 rounded-2xl bg-accent/[0.05] border border-accent/20 text-sm text-brand-secondary leading-relaxed">
-        The full list of 30 certificates (including Google AI) is kept up to date on{' '}
+        The complete up-to-date certificate list is maintained on{' '}
         <a
           href={CONTACT_INFO.linkedin}
           target="_blank"
@@ -426,7 +417,7 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenIn
         >
           LinkedIn
         </a>
-        . Below are the verified credentials currently mirrored on this site.
+        . Above are the 10 verified credentials currently mirrored on this site.
       </div>
 
       <FreeDemoCta />

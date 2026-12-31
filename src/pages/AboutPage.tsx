@@ -41,12 +41,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
     '@type': 'ProfilePage',
     '@id': 'https://sheharyarsiraj.com/about/#profilepage',
     url: 'https://sheharyarsiraj.com/about/',
-    name: 'About Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
+    name: 'About Sheharyar Siraj | AI Product Engineer, Agentic Workflow Architect & Data Analyst',
     mainEntity: {
       '@type': 'Person',
       '@id': 'https://sheharyarsiraj.com/#person',
       name: 'Sheharyar Siraj',
-      jobTitle: 'AI Product Engineer & Agentic Workflow Architect',
+      jobTitle: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       email: 'sheharyar@sheharyarsiraj.com',
       telephone: '+923132080033',
       address: {
@@ -73,15 +73,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
         }
       ],
       hasCredential: [
-        {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'Cisco Certified Network Professional (CCNP)',
-          credentialCategory: 'Professional Certification',
-          recognizedBy: {
-            '@type': 'Organization',
-            name: 'Cisco Systems'
-          }
-        },
         {
           '@type': 'EducationalOccupationalCredential',
           name: 'Networking Academy Learn-A-Thon 2022',
@@ -147,6 +138,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
         'Vector Search & RAG Knowledge Bases (Pinecone)',
         'Event-Driven Workflow Automation (n8n, Make.com)',
         'Power BI Dashboards, DAX & Executive Business Intelligence',
+        'Excel Automation, Data Cleaning & Automated Reporting',
+        'Data Analytics & Data Visualization',
         'Python Data Science, SQL ETL Pipelines & Predictive Analytics',
         'Technical SEO, Answer Engine Optimization (AEO) & Generative Engine Optimization (GEO)',
         'WordPress Security Hardening & Malware Recovery'
@@ -157,8 +150,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
   return (
     <div className="pt-28 pb-20 px-4 sm:px-8 max-w-7xl mx-auto">
       <SEOHead
-        title="About Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect"
-        description="AI Product Engineer & Agentic Workflow Architect shipping complete AI products, agentic workflows, voice AI agents, RAG chatbots, and WordPress systems for US, UK, and Gulf clients."
+        title="About Sheharyar Siraj | AI Product Engineer, Agentic Workflow Architect & Data Analyst"
+        description="AI Product Engineer, Agentic Workflow Architect & Data Analyst delivering AI products, agentic workflows, voice AI agents, Power BI dashboards, SQL reporting, and Excel automation."
         canonicalUrl="https://sheharyarsiraj.com/about/"
         schema={aboutSchema}
       />
@@ -169,13 +162,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
       <div className="mt-8 mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent font-mono text-xs font-bold uppercase tracking-wider mb-4">
           <Award size={14} />
-          <span>AI PRODUCT ENGINEER &amp; AGENTIC WORKFLOW ARCHITECT</span>
+          <span>AI PRODUCT ENGINEER, AGENTIC WORKFLOW ARCHITECT &amp; DATA ANALYST</span>
         </div>
         <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
-          About <span className="text-accent">Sheharyar Siraj</span>
+          AI Product Engineer, Agentic Workflow Architect &amp; <span className="text-accent">Data Analyst</span>
         </h1>
         <p className="text-brand-secondary text-base sm:text-xl max-w-4xl leading-relaxed font-body">
-          I am an AI Product Engineer &amp; Agentic Workflow Architect shipping complete AI products end to end. My own websites and client systems are built with AI-assisted development, paired with agentic workflows, voice AI agents, RAG chatbots, data analytics dashboards, and WordPress and WooCommerce builds for businesses and agencies across the US, UK, Dubai, Canada, Australia, and Europe.
+          I work across three core pillars: building complete AI products end to end, architecting agentic automation workflows, and delivering practical Data Analytics with SQL, Power BI, Excel automation, and Python. Backed by a 3-month data analytics internship, 5+ years of commercial work, 1,200+ WordPress projects, and 20 n8n automation projects, I help businesses and agencies in the US, UK, Dubai, Canada, Australia, and Europe replace manual work with reliable systems.
         </p>
 
         {/* Relocation & Status Banner */}
@@ -197,15 +190,40 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenInquiry }) => {
 
       {/* AEO Direct Answer */}
       <AeoDirectAnswer
-        summary="Sheharyar Siraj is an AI Product Engineer & Agentic Workflow Architect with 5+ years of commercial experience delivering 1,200+ WordPress projects and 20 n8n automation projects worldwide. He ships complete AI products end to end using AI-assisted development (vibe coding and Claude Code), agentic workflow automation with n8n, Make.com, Zapier, and LangGraph, voice AI agents with Vapi and Twilio, RAG chatbots and custom MCP servers, SQL, Power BI, and Python data analytics, and WordPress and WooCommerce development."
+        summary="Sheharyar Siraj is an AI Product Engineer, Agentic Workflow Architect & Data Analyst with 5+ years of commercial experience, a 3-month data analytics internship, 1,200+ WordPress projects, and 20 n8n automation projects delivered worldwide. His three core pillars cover AI product engineering (AI SaaS MVPs, vibe coding, Claude Code), agentic workflow automation (n8n, Make.com, Zapier, LangGraph, Vapi/Twilio voice AI, RAG chatbots, MCP servers, WhatsApp automation), and data analytics (SQL, Power BI dashboards, Excel automation, data cleaning, and Python)."
         keyTakeaways={[
-          '5+ years of commercial delivery for businesses and agencies in the US, UK, Dubai, Canada, Australia, and Europe.',
-          '1,200+ WordPress projects and 20 n8n automation projects delivered worldwide.',
-          'Real outcomes: manual workload cut by 30 to 60 percent, up to 30% organic traffic growth, and 40% faster page loads.',
+          'AI Product Engineer: end-to-end AI SaaS MVPs, vibe coding with Claude Code, AI website development, and Lovable to WordPress conversions.',
+          'Agentic Workflow Architect: n8n, Make.com, Zapier, LangGraph agents, Vapi/Twilio voice AI receptionists, RAG chatbots, MCP servers, and WhatsApp automation.',
+          'Data Analyst: SQL reporting, Power BI dashboards, Excel automation, data cleaning, Python analytics, and a 3-month data analytics internship.',
           'Open to remote work worldwide and relocation to Dubai, UAE.'
         ]}
         badge="AEO PROFILE SUMMARY: SHEHARYAR SIRAJ"
       />
+
+      {/* Three Core Pillars Equal Weight Breakdown */}
+      <div className="my-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="glass-panel p-6 rounded-2xl border border-brand-border/70 space-y-3">
+          <div className="text-xs font-mono font-bold text-accent uppercase tracking-wider">Pillar 01</div>
+          <h2 className="font-heading text-xl font-bold text-white">AI Product Engineer</h2>
+          <p className="text-sm text-brand-secondary leading-relaxed">
+            I ship complete AI products and startup MVPs using React, TypeScript, Python, Claude Code, and vibe coding workflows. That includes fixing and launching vibe coded apps, adding production LLM features, and converting Lovable prototypes to WordPress.
+          </p>
+        </div>
+        <div className="glass-panel p-6 rounded-2xl border border-brand-border/70 space-y-3">
+          <div className="text-xs font-mono font-bold text-accent uppercase tracking-wider">Pillar 02</div>
+          <h2 className="font-heading text-xl font-bold text-white">Agentic Workflow Architect</h2>
+          <p className="text-sm text-brand-secondary leading-relaxed">
+            I build autonomous AI agents with LangGraph, n8n, Make.com, and Zapier across 20 n8n automation projects that cut manual workload by 30 to 60 percent. Services include voice AI receptionists (Vapi, Twilio), RAG chatbots, custom MCP servers, and WhatsApp automation.
+          </p>
+        </div>
+        <div className="glass-panel p-6 rounded-2xl border border-brand-border/70 space-y-3">
+          <div className="text-xs font-mono font-bold text-accent uppercase tracking-wider">Pillar 03</div>
+          <h2 className="font-heading text-xl font-bold text-white">Data Analyst</h2>
+          <p className="text-sm text-brand-secondary leading-relaxed">
+            Grounded in a 3-month data analytics internship and real reporting engagements, I build Power BI dashboards, SQL reporting views, Excel automation, Excel data cleaning pipelines, PDF to Excel workflows, and Python analytics models that give owners clear KPI visibility every morning.
+          </p>
+        </div>
+      </div>
 
       {/* Visual Workstation & Engineering Laboratory Banner (0 CLS / Responsive 16:9) */}
       <div className="my-10 w-full aspect-[16/9] sm:aspect-[21/9] rounded-3xl overflow-hidden border border-brand-border/80 shadow-2xl relative bg-surface-1 group">

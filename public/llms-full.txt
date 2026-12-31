@@ -1,21 +1,27 @@
 # Sheharyar Siraj | Complete Knowledge Base (llms-full.txt)
 
-> AI Product Engineer & Agentic Workflow Architect based in Karachi, Pakistan. 5+ years of experience, 1,200+ WordPress projects, and 20 n8n automation projects delivered for clients in the US, UK, Dubai, Canada, Australia, and Europe. Open to remote work worldwide and relocation to Dubai, UAE.
+> AI Product Engineer, Agentic Workflow Architect & Data Analyst based in Karachi, Pakistan. 5+ years of experience, 1,200+ WordPress projects, and 20 n8n automation projects delivered for clients in the US, UK, Dubai, Canada, Australia, and Europe. Open to remote work worldwide and relocation to Dubai, UAE.
 
 ## Canonical Identity & Contact
 
 - **Name**: Sheharyar Siraj
-- **Primary Title**: AI Product Engineer & Agentic Workflow Architect
+- **Primary Title**: AI Product Engineer, Agentic Workflow Architect & Data Analyst
 - **Primary Email**: sheharyar@sheharyarsiraj.com
 - **WhatsApp / Phone**: +92 313 2080033 (https://wa.me/923132080033)
 - **Website**: https://sheharyarsiraj.com/
 - **Free Demo**: https://sheharyarsiraj.com/free-demo/
-- **Pricing**: https://sheharyarsiraj.com/pricing/
-- **LinkedIn**: https://www.linkedin.com/in/sheharyar-siraj/ (30 certificates, including Google AI)
+- **Certifications**: https://sheharyarsiraj.com/certifications/ (verified credentials mirrored on site; full list on LinkedIn)
+- **LinkedIn**: https://www.linkedin.com/in/sheharyar-siraj/
 - **Upwork**: https://www.upwork.com/freelancers/sheharyarsiraj
 - **Fiverr**: https://www.fiverr.com/sellers/mr_shehary/
 - **Location**: Karachi, Pakistan
 - **Relocation**: Open to remote work worldwide and relocation to Dubai, UAE.
+
+## Core Positioning Pillars
+
+1. **AI Product Engineer**: End-to-end AI SaaS MVPs, vibe coding with Claude Code, AI website development, fixing and launching vibe coded apps, and Lovable to WordPress conversions.
+2. **Agentic Workflow Architect**: Autonomous AI agents with LangGraph, n8n, Make.com, and Zapier automations, custom MCP server development, voice AI receptionists with Vapi and Twilio, RAG chatbots, and WhatsApp AI automation.
+3. **Data Analyst**: Power BI dashboards, SQL reporting, Excel automation, Excel data cleaning, PDF to Excel conversion, Python analytics, and automated business intelligence reporting backed by a 3-month data analytics internship and commercial delivery.
 
 ## Verified Numbers
 
@@ -24,21 +30,25 @@
 - 20 n8n automation projects delivered
 - Manual workload cut by 30 to 60 percent
 - Up to 30% organic traffic growth
-- 40% faster page loads
+- 3-month data analytics internship completed
 
 ## Core Services
 
-1. **Power BI Dashboard Developer**: https://sheharyarsiraj.com/services/data-analytics-power-bi/ (Power BI, SQL, Excel, KPI dashboards)
-2. **Data Science and Machine Learning Services**: https://sheharyarsiraj.com/services/data-science/ (Python, Pandas, Scikit-learn, churn prediction model, forecasting)
-3. **n8n Automation Expert**: https://sheharyarsiraj.com/services/workflow-automation-n8n/ (n8n, Make.com, Zapier, CRM and lead follow-up automation)
-4. **AI Receptionist for Small Business**: https://sheharyarsiraj.com/services/ai-voice-agents/ (Vapi, Retell, ElevenLabs, Twilio for dental clinics, real estate, and small businesses)
-5. **AI Chatbot Developer**: https://sheharyarsiraj.com/services/ai-chatbots-rag/ (RAG chatbots, WhatsApp AI chatbots, website chat agents)
-6. **Agentic AI Developer**: https://sheharyarsiraj.com/services/agentic-ai-applications/ (Autonomous AI agents for business with human approval gates)
-7. **AI Engineering Services**: https://sheharyarsiraj.com/services/ai-engineering/ (LLM integration, RAG pipelines, AI API integration)
-8. **Vibe Coding Developer**: https://sheharyarsiraj.com/services/vibe-coding-engineering/ (Claude Code, Lovable to WordPress, AI app rescue)
-9. **Custom WordPress Developer**: https://sheharyarsiraj.com/services/custom-wordpress-development/ (Elementor, Figma to WordPress, custom plugins)
-10. **WooCommerce Developer**: https://sheharyarsiraj.com/services/woocommerce-systems-architecture/ (WooCommerce store setup, speed optimization, order sync)
-11. **White Label WordPress Developer for Agencies**: https://sheharyarsiraj.com/services/white-label-agency-automation/ (Behind-the-scenes WordPress and AI automation under NDA)
+1. **AI Product Engineering & AI SaaS MVPs**: https://sheharyarsiraj.com/services/ai-product-engineering/
+2. **Vibe Coding Developer**: https://sheharyarsiraj.com/services/vibe-coding-engineering/
+3. **Agentic AI Developer**: https://sheharyarsiraj.com/services/agentic-ai-applications/
+4. **n8n Automation Expert**: https://sheharyarsiraj.com/services/workflow-automation-n8n/
+5. **AI Receptionist for Small Business**: https://sheharyarsiraj.com/services/ai-voice-agents/
+6. **AI Chatbot Developer & RAG**: https://sheharyarsiraj.com/services/ai-chatbots-rag/
+7. **MCP Server Development**: https://sheharyarsiraj.com/services/mcp-server-development/
+8. **WhatsApp Automation**: https://sheharyarsiraj.com/services/whatsapp-automation/
+9. **AI Engineering Services**: https://sheharyarsiraj.com/services/ai-engineering/
+10. **Power BI Dashboard Developer**: https://sheharyarsiraj.com/services/data-analytics-power-bi/
+11. **Excel Automation & Data Cleaning**: https://sheharyarsiraj.com/services/excel-automation-data-cleaning/
+12. **Data Science and Machine Learning Services**: https://sheharyarsiraj.com/services/data-science/
+13. **Custom WordPress Developer**: https://sheharyarsiraj.com/services/custom-wordpress-development/
+14. **WooCommerce Developer**: https://sheharyarsiraj.com/services/woocommerce-systems-architecture/
+15. **White Label WordPress & AI Partner for Agencies**: https://sheharyarsiraj.com/services/white-label-agency-automation/
 
 ## White Label Agency Portals
 
@@ -47,7 +57,7 @@
 
 ## Regions Served
 
-- **Dubai, UAE**: https://sheharyarsiraj.com/locations/dubai/ (WordPress developer Dubai, AI automation Dubai, relocation available)
+- **Dubai, UAE**: https://sheharyarsiraj.com/locations/dubai/ (open to relocation to Dubai, UAE)
 - **United States**: https://sheharyarsiraj.com/locations/usa/
 - **United Kingdom**: https://sheharyarsiraj.com/locations/uk/
 - **Canada**: https://sheharyarsiraj.com/locations/canada/

@@ -12,6 +12,10 @@ import { generateSchemaGraph } from './utils/schemaGenerator';
 export const ROUTES = [
   '/',
   '/services/',
+  '/services/ai-product-engineering/',
+  '/services/mcp-server-development/',
+  '/services/whatsapp-automation/',
+  '/services/excel-automation-data-cleaning/',
   '/services/data-analytics-power-bi/',
   '/services/data-science/',
   '/services/workflow-automation-n8n/',
@@ -67,8 +71,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '' || cleanUrl === '/') {
     return {
-      title: 'Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
-      description: 'AI agent developer building agentic workflows, voice AI agents, RAG chatbots and complete AI products with n8n, LangGraph and vibe coding for agencies and businesses in the US, UK and Gulf.',
+      title: 'Sheharyar Siraj | AI Product Engineer, Agentic Workflow Architect & Data Analyst',
+      description: 'AI agent developer & data analyst: agentic workflows, voice AI agents, RAG chatbots, n8n, vibe coding, Power BI dashboards, SQL & Excel automation.',
       canonical: 'https://sheharyarsiraj.com/',
       schema,
     };
@@ -85,8 +89,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/pricing') {
     return {
-      title: 'Pricing and Guarantee | Sheharyar Siraj',
-      description: 'Transparent pricing model for WordPress websites, n8n automation, Power BI dashboards, and AI receptionists. Pay on approval with a 10-day guarantee.',
+      title: 'AI Automation, Voice AI and Data Analytics Pricing | Sheharyar Siraj',
+      description: 'Transparent USD starting prices for AI voice receptionists, n8n workflows, RAG chatbots, SaaS MVPs, Power BI dashboards, Excel automation, and WordPress. Free demo first, pay on approval.',
       canonical: 'https://sheharyarsiraj.com/pricing/',
       schema,
     };
@@ -94,8 +98,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/services') {
     return {
-      title: 'Services: Power BI, n8n, AI & WordPress | Sheharyar',
-      description: 'Data analytics, Power BI dashboards, data science, n8n automation, AI receptionists, chatbots, agentic AI, WordPress, and WooCommerce services.',
+      title: 'AI Product Engineering, Agentic Automation & Data Analytics Services | Sheharyar Siraj',
+      description: 'AI product engineering, agentic workflow automation, voice AI receptionists, RAG chatbots, MCP servers, WhatsApp automation, Power BI dashboards, SQL, Excel automation, and WordPress services.',
       canonical: 'https://sheharyarsiraj.com/services/',
       schema,
     };
@@ -204,8 +208,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/blog') {
     return {
-      title: 'Guides on Power BI, n8n, AI & WordPress | Sheharyar Siraj',
-      description: 'Practical guides on Power BI dashboards, Excel switching, n8n vs Zapier vs Make, AI receptionists, WhatsApp chatbots, and WordPress costs.',
+      title: 'AI Agents, n8n Automation, Power BI & Data Analytics Guides | Sheharyar Siraj',
+      description: 'Practical guides on AI agents, n8n vs Zapier vs Make, WhatsApp AI chatbots, AI receptionists, Power BI dashboards, Excel automation, and WordPress costs.',
       canonical: 'https://sheharyarsiraj.com/blog/',
       schema,
     };
@@ -269,8 +273,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/about') {
     return {
-      title: 'About Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
-      description: 'AI Product Engineer & Agentic Workflow Architect shipping complete AI products, agentic workflows, voice AI agents, RAG chatbots, and WordPress systems for US, UK, and Gulf clients.',
+      title: 'About Sheharyar Siraj | AI Product Engineer, Agentic Workflow Architect & Data Analyst',
+      description: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst delivering AI products, agentic workflows, voice AI agents, Power BI dashboards, SQL reporting, and Excel automation.',
       canonical: 'https://sheharyarsiraj.com/about/',
       schema,
     };
@@ -278,8 +282,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/certifications') {
     return {
-      title: 'Certifications | Sheharyar Siraj',
-      description: 'Verified certifications including Google AI, Cisco CCNP, and IoT training, aligned with Sheharyar Siraj LinkedIn profile (30 certificates).',
+      title: 'Verified Certifications & Credentials | Sheharyar Siraj',
+      description: 'Verified credentials mirrored on sheharyarsiraj.com: Cisco Networking Academy, Cisco CyberOps Associate, Google Cloud Vertex AI, Anthropic AI Fluency, AI for App Building and Data Analysis, SSUET IoT, and Virtual University BBIT.',
       canonical: 'https://sheharyarsiraj.com/certifications/',
       schema,
     };
@@ -322,8 +326,8 @@ export function getRouteMetadata(url: string) {
   }
 
   return {
-    title: 'Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect',
-    description: 'AI agent developer building agentic workflows, voice AI agents, RAG chatbots and complete AI products with n8n, LangGraph and vibe coding for agencies and businesses in the US, UK and Gulf.',
+    title: 'Sheharyar Siraj | AI Product Engineer, Agentic Workflow Architect & Data Analyst',
+    description: 'AI agent developer & data analyst: agentic workflows, voice AI agents, RAG chatbots, n8n, vibe coding, Power BI dashboards, SQL & Excel automation.',
     canonical: 'https://sheharyarsiraj.com/',
     schema,
   };

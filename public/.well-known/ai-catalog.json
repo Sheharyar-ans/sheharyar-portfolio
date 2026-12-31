@@ -1,18 +1,21 @@
 {
   "specVersion": "1.0",
   "host": {
-    "displayName": "Sheharyar Siraj - AI Product Engineer & Agentic Workflow Architect",
+    "displayName": "Sheharyar Siraj - AI Product Engineer, Agentic Workflow Architect & Data Analyst",
     "identifier": "did:web:sheharyarsiraj.com",
     "documentationUrl": "https://sheharyarsiraj.com/llms.txt",
     "logoUrl": "https://sheharyarsiraj.com/og-image.png",
-    "description": "AI agent developer building agentic workflows, voice AI agents, RAG chatbots, custom MCP servers, AI SaaS products, Power BI and SQL data analytics, and WordPress and WooCommerce systems with n8n, LangGraph, and vibe coding for agencies and businesses in the US, UK, and Gulf.",
+    "description": "AI agent developer and data analyst building AI products, agentic workflows, voice AI agents, RAG chatbots, custom MCP servers, WhatsApp automation, Power BI dashboards, SQL reporting, Excel automation, data cleaning, and WordPress and WooCommerce systems with n8n, LangGraph, and vibe coding for agencies and businesses in the US, UK, and Gulf.",
     "keywords": [
       "ai product engineer",
       "agentic workflow architect",
+      "data analyst",
+      "power bi dashboard developer",
+      "excel automation",
+      "excel data cleaning",
+      "sql data analyst",
       "ai agent developer",
       "agentic ai engineer",
-      "ai automation architect",
-      "ai solution architect",
       "ai saas developer",
       "ai integration services",
       "ai workflow automation",
@@ -22,6 +25,7 @@
       "ai voice agent developer",
       "claude code developer",
       "custom mcp server development",
+      "whatsapp ai automation",
       "rag chatbot development services"
     ]
   },
@@ -130,10 +134,10 @@
       ]
     },
     {
-      "identifier": "urn:air:sheharyarsiraj.com:service:data-science-analytics",
+      "identifier": "urn:air:sheharyarsiraj.com:service:data-analytics-power-bi",
       "displayName": "Data Science, Analytics & Predictive AI Models",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
-      "url": "https://sheharyarsiraj.com/services/data-science-analytics/",
+      "url": "https://sheharyarsiraj.com/services/data-analytics-power-bi/",
       "capabilities": [
         "predictive-modeling",
         "customer-churn-analysis",
@@ -189,7 +193,7 @@
       "url": "https://sheharyarsiraj.com/privacy-policy/",
       "capabilities": [
         "zero-public-llm-training",
-        "gdpr-ccpa-pipeda-uae-saudi-compliance",
+        "gdpr-ccpa-pipeda-uae-pdpl-compliance",
         "full-client-ip-ownership",
         "bilateral-non-disclosure-nda",
         "30-day-production-warranty"

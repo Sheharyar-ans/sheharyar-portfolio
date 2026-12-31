@@ -47,14 +47,13 @@ export interface ArchitectIdentity {
 
 export const ARCHITECT_IDENTITY: ArchitectIdentity = {
   name: 'Sheharyar Siraj',
-  title: 'Principal Systems Architect & Agentic AI Automation Engineer',
+  title: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
   agency: 'Sheharyar Siraj Systems',
   experienceYears: 5,
   completedDeployments: 1200,
-  upworkRating: '5.0 Star Top Rated',
-  jss: '100% Job Success Score',
+  upworkRating: 'Upwork Profile Verified',
+  jss: 'Free demo first, pay on approval',
   certifications: [
-    'Cisco Certified Network Professional (CCNP Enterprise Infrastructure)',
     'Cisco Certified CyberOps Associate',
     'Google Cloud Vertex AI Certified Professional',
     'DeepLearning.AI - Building Agentic Workflows'
@@ -73,12 +72,12 @@ export const ARCHITECT_IDENTITY: ArchitectIdentity = {
     'Bilateral Non-Disclosure Agreement (NDA) executed before deep-dive code reviews',
     'Zero junior account manager friction — clients work 100% directly with Senior Architect',
     'Full source code and Intellectual Property (IP) ownership transferred on milestone completion',
-    '30-day post-deployment staging warranty and bug-fix guarantee'
+    '10-day post-launch fix guarantee on agreed scope'
   ],
   contactEndpoints: {
     whatsapp: 'https://wa.me/923132080033',
     whatsappFormatted: '+92 313 2080033',
-    email: 'sherryansari870@gmail.com',
+    email: 'sheharyar@sheharyarsiraj.com',
     upwork: 'https://www.upwork.com/freelancers/~015f8e658392d0c2ee',
     github: 'https://github.com/Sheharyar-ans'
   }
@@ -104,7 +103,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Strict security hardening & REST API authentication'
     ],
     typicalTimeline: '1 to 3 weeks',
-    pricingRange: '$1,200 – $3,500',
+    pricingRange: 'from $750',
     discoveryQuestions: [
       'Are you experiencing slow mobile load times or bloat from page builders like Elementor?',
       'Do you require custom Gutenberg blocks tailored to your editorial team workflow?'
@@ -132,7 +131,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Live call recordings, transcripts, and sentiment webhook dispatches'
     ],
     typicalTimeline: '1 to 2 weeks',
-    pricingRange: '$1,500 – $4,000',
+    pricingRange: 'from $990 setup + $199/month care',
     discoveryQuestions: [
       'Are you looking to handle inbound reception, qualify sales leads, or automate booking calls?',
       'What CRM or scheduling calendar does the voice agent need to read and write to?'
@@ -160,7 +159,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Real-time Telegram/Slack incident monitoring and automated alerting'
     ],
     typicalTimeline: '3 to 7 business days',
-    pricingRange: '$800 – $2,500',
+    pricingRange: 'from $390 (single) / from $1,490 (3-5 workflows)',
     discoveryQuestions: [
       'Are you spending hundreds of dollars every month on Zapier tasks?',
       'Do you handle sensitive client data that requires self-hosted, GDPR-compliant automation?'
@@ -188,7 +187,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Automated stock reservation and real-time ERP inventory sync'
     ],
     typicalTimeline: '1 to 2 weeks',
-    pricingRange: '$1,500 – $3,500',
+    pricingRange: 'See /pricing/ (final quote after free demo)',
     discoveryQuestions: [
       'Does your store experience database timeouts or cart lag during flash sales or heavy promotions?',
       'Have you migrated your WooCommerce store to native HPOS custom order tables yet?'
@@ -216,7 +215,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Direct human escalation routing to live support or WhatsApp'
     ],
     typicalTimeline: '1 to 2 weeks',
-    pricingRange: '$1,200 – $3,000',
+    pricingRange: 'See /pricing/ (final quote after free demo)',
     discoveryQuestions: [
       'Are your support reps answering the same repetitive documentation questions all day?',
       'Do you need a secure chatbot that answers strictly from internal PDFs without making up answers?'
@@ -244,7 +243,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Comprehensive tracing, logging, and evaluation via LangSmith'
     ],
     typicalTimeline: '2 to 4 weeks',
-    pricingRange: '$2,500 – $6,000',
+    pricingRange: 'See /pricing/ (final quote after free demo)',
     discoveryQuestions: [
       'Are you trying to automate complex multi-step reasoning tasks that simple prompts cannot handle?',
       'Do you need autonomous agents that reliably call external tools with strict error handling?'
@@ -272,7 +271,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Clean developer documentation and CI/CD GitHub Actions pipelines'
     ],
     typicalTimeline: '3 to 6 weeks',
-    pricingRange: '$3,500 – $8,000',
+    pricingRange: 'See /pricing/ (final quote after free demo)',
     discoveryQuestions: [
       'Are you validating a new software concept that needs a fast, production-ready MVP?',
       'Do you require seamless Stripe recurring billing and user role-based access control?'
@@ -300,7 +299,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Reliable on-time delivery across WordPress, AI, and complex automations'
     ],
     typicalTimeline: 'Ongoing weekly / monthly retainers',
-    pricingRange: '$1,500 – $3,500 per week',
+    pricingRange: 'See /pricing/ (final quote after free demo)',
     discoveryQuestions: [
       'Is your agency turning away complex AI or custom development projects due to in-house capacity?',
       'Do you need a trusted technical partner who operates invisibly behind your brand under strict NDA?'
@@ -328,7 +327,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Multi-lingual voiceover variants for international markets'
     ],
     typicalTimeline: '1 to 2 weeks',
-    pricingRange: '$1,000 – $3,000',
+    pricingRange: 'from $790',
     discoveryQuestions: [
       'Are you looking to scale video creative testing on Meta and TikTok without expensive video shoots?',
       'Do you need automated video pipelines that generate dozens of ad variations on demand?'
@@ -356,7 +355,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Continuous scraper monitoring with auto-remediation'
     ],
     typicalTimeline: '3 to 10 business days',
-    pricingRange: '$800 – $2,500',
+    pricingRange: 'from $390 (single) / from $1,490 (3-5 workflows)',
     discoveryQuestions: [
       'Do you need automated data collection from dynamic, JavaScript-heavy sites behind anti-bot shields?',
       'Are you building competitive pricing monitors or industry intelligence databases?'
@@ -384,7 +383,7 @@ export const CORE_10_SERVICES: Record<string, ServiceDefinition> = {
       'Automated web data scrapers delivering clean structured CSV/JSON feeds'
     ],
     typicalTimeline: '1 to 3 weeks',
-    pricingRange: '$1,200 – $4,000',
+    pricingRange: 'See /pricing/ (final quote after free demo)',
     discoveryQuestions: [
       'Are you tracking business KPIs in scattered spreadsheets or looking for an automated Power BI dashboard?',
       'Do you need predictive analytics like customer churn prediction, sales forecasting, or automated web scraping?'
@@ -894,29 +893,25 @@ export const REPOSITORY_KNOWLEDGE_CONTEXT: RepositoryKnowledgeContext = compileR
  * Concise, structured markdown system context passed to Gemini / LLMs
  */
 export const SYSTEM_KNOWLEDGE_SUMMARY = `[ACTIVE APPLICATION KNOWLEDGE CONTEXT]
-- Architect: Sheharyar Siraj | Practice: Independent AI Automation & WordPress Systems Architect | Portfolio: sheharyarsiraj.com
-- Contact: WhatsApp: +92 313 2080033 | Email: sherryansari870@gmail.com | SLA: Guaranteed 2-Hour Response under Bilateral NDA
+- Name: Sheharyar Siraj | Title: AI Product Engineer, Agentic Workflow Architect & Data Analyst | Portfolio: https://sheharyarsiraj.com/
+- Location: Karachi, Pakistan | Relocation: Open to remote work worldwide and relocation to Dubai, UAE.
+- Contact: Free Demo: https://sheharyarsiraj.com/free-demo/ | Pricing: https://sheharyarsiraj.com/pricing/ | WhatsApp: +92 313 2080033 | Email: sheharyar@sheharyarsiraj.com
+- Verified track record: 5+ years commercial experience, 3-month data analytics internship, 1,200+ WordPress projects, 20 n8n automation projects (manual workload cut by 30 to 60 percent), 10 verified credentials mirrored on /certifications/ (full list on LinkedIn).
+- Payment terms: Free demo first, final fixed quote after demo, pay on approval, 10-day post-launch guarantee. Third-party costs (Vapi/Twilio minutes, API usage, hosting, licences) are billed at cost and are not included.
 
-CORE CAPABILITIES & SOLUTIONS:
-1. Custom WordPress Development: Zero-builder, clean PHP 8.2 VIP, custom Gutenberg blocks, sub-500ms TTFB, 95+ Core Web Vitals ($1,200–$3,500; 1–3 weeks).
-2. Autonomous AI Voice Telephony: Sub-600ms conversational phone receptionists via Vapi and Twilio SIP with 24/7 Google Calendar / Cal.com booking & CRM sync ($1,500–$4,000; 1–2 weeks).
-3. Workflow Automation & n8n: Self-hosted multi-worker Docker clusters with Redis queues, eliminating expensive Zapier fees with 0% data loss ($800–$2,500; 3–7 days).
-4. WooCommerce HPOS Architecture: High-Performance Order Storage scaling past 10,000 orders/day with zero DB deadlocks ($1,500–$3,500; 1–2 weeks).
-5. Data Analytics & Business Intelligence: Power BI dashboards, automated Excel dynamic reporting models, SQL ETL pipelines, and Python predictive modeling ($1,200–$4,000; 1–3 weeks).
-6. White-Label Agency Subcontracting: Behind-the-scenes senior engineering partner for USA, UK, UAE, and EU agencies under strict bilateral NDA ($1,500–$3,500/week).
-
-ALL 10 INTERACTIVE DEVELOPER UTILITY TOOLS (Live at /tools/):
-- Webhook Payload Tester (/tools/webhook-payload-tester/)
-- WordPress Database Bloat Estimator (/tools/wordpress-database-bloat-estimator/)
-- Custom Post Type Code Exporter (/tools/wordpress-cpt-code-exporter/)
-- PSR-4 WordPress Plugin Boilerplate Generator (/tools/wordpress-plugin-boilerplate-generator/)
-- AI Voice Agent ROI Calculator (/tools/voice-agent-roi-calculator/)
-- AI Voice Prompt Designer (/tools/ai-voice-prompt-designer/)
-- n8n Error Handler Generator (/tools/n8n-error-handler-generator/)
-- Local Schema & Entity Generator (/tools/local-schema-generator/)
-- LLM SEO Meta Generator (/tools/llm-seo-meta-generator/)
-- WooCommerce SKU & Catalog Auditor (/tools/woocommerce-seo-sku-auditor/)
-
-INTERACTIVE CODE ARCADE (Live at /arcade/):
-- Browser developer arena featuring Puzzle Mode and Boss Fighter Mode across JavaScript, Python, React, HTML/CSS, and API/JSON.`;
-
+ALL 15 CORE SERVICES & APPROVED USD STARTING PRICES:
+1. AI Product Engineering & AI SaaS MVPs (/services/ai-product-engineering/): from $1,990
+2. Vibe Coding Developer & App Rescue (/services/vibe-coding-engineering/): from $390
+3. Single n8n / Make / Zapier workflow (/services/workflow-automation-n8n/): from $390
+4. Multi-workflow automation system, 3-5 workflows (/services/agentic-ai-applications/): from $1,490
+5. AI Voice Receptionist / Voice AI Agent (/services/ai-voice-agents/): from $990 setup + $199/month care (call minutes at cost)
+6. AI Chatbot / RAG chatbot (/services/ai-chatbots-rag/): from $790
+7. WhatsApp Automation (/services/whatsapp-automation/): from $490
+8. Custom MCP Server Development (/services/mcp-server-development/): from $990
+9. AI Engineering & LLM Integration (/services/ai-engineering/): from $990 (consulting $40/hour)
+10. Power BI Dashboard Developer (/services/data-analytics-power-bi/): single source from $490; multi-source with data modelling from $1,490
+11. Excel Automation & Data Cleaning (/services/excel-automation-data-cleaning/): from $190
+12. Data Science & ML Services (/services/data-science/): from $1,490 (consulting $40/hour)
+13. Custom WordPress Website (/services/custom-wordpress-development/): from $750
+14. WooCommerce Store (/services/woocommerce-systems-architecture/): from $990
+15. White Label WordPress & AI Partner for Agencies (/services/white-label-agency-automation/): n8n from $390, WordPress from $750, monthly care from $199/month, consulting $40/hour`;

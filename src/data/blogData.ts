@@ -230,7 +230,7 @@ export const BLOG_POSTS: BlogPost[] = [
   "readTime": "16 min read",
   "author": {
     "name": "Sheharyar Siraj",
-    "role": "AI Product Engineer & Agentic Workflow Architect",
+    "role": "AI Product Engineer, Agentic Workflow Architect & Data Analyst",
     "avatar": "/assets/images/sheharyar-siraj-ai-automation.webp",
     "bio": "Senior systems architect specializing in sub-600ms conversational AI voice agents, event-driven n8n telephony workflows, high-concurrency SIP trunking, and enterprise CRM orchestration."
   },
@@ -323,7 +323,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '9 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: '5+ years engineering high-concurrency custom WordPress architectures and AI automation pipelines with 1,200+ delivered projects worldwide.'
     },
@@ -482,7 +482,7 @@ When your web foundation is fast by default, search engines reward your domain w
     readTime: '11 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: 'Pioneering production conversational AI voice pipelines and real-time CRM webhook integrations for enterprise service companies.'
     },
@@ -677,7 +677,7 @@ Vapi and Twilio solve different layers of the same system, so the comparison is 
     readTime: '10 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: 'Enterprise WooCommerce architect specializing in HPOS migrations, Redis object caching clusters, and checkout funnel optimization.'
     },
@@ -836,7 +836,7 @@ We eliminate cart fragments entirely, replacing them with modern HTML5 LocalStor
     readTime: '10 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: 'Enterprise automation architect building high-throughput n8n workflow clusters and custom API orchestration pipelines.'
     },
@@ -1011,7 +1011,7 @@ A global logistics agency operating across the UK and UAE migrated 42 multi-step
     readTime: '12 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: 'AI systems architect engineering zero-hallucination contextual RAG applications, vector knowledge bases, and multi-agent systems.'
     },
@@ -1151,7 +1151,7 @@ With these four layers in place, your business chatbot ceases to be a liability 
     readTime: '11 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: 'Technical SEO and AEO architect engineering structured data graphs and machine-readable web interfaces for generative search engines.'
     },
@@ -1195,7 +1195,7 @@ We engineer a single, unified JSON-LD \`@graph\` on every page that binds the au
       "@type": "Person",
       "@id": "https://sheharyarsiraj.com/#person",
       "name": "Sheharyar Siraj",
-      "jobTitle": "AI Product Engineer & Agentic Workflow Architect",
+      "jobTitle": "AI Product Engineer, Agentic Workflow Architect & Data Analyst",
       "sameAs": [
         "https://www.linkedin.com/in/sheharyar-siraj/",
         "https://github.com/sheharyarsiraj",
@@ -1247,7 +1247,7 @@ In 2026, progressive web engineering treats LLM crawlers as first-class citizens
 
 \`\`\`markdown
 # Sheharyar Siraj — Machine-Readable LLM Interface
-> AI Product Engineer & Agentic Workflow Architect
+> AI Product Engineer, Agentic Workflow Architect & Data Analyst
 
 ## Core Capabilities
 - Custom WordPress & WooCommerce: Clean PHP 8.2 VIP architectures, sub-600ms TTFB.
@@ -1303,7 +1303,7 @@ Websites engineered with solid entity foundations, verified credentials, and mac
     readTime: '13 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: 'Multi-agent systems architect specializing in LangGraph state machines, cyclical agent orchestration, and deterministic enterprise execution.'
     },
@@ -1493,7 +1493,7 @@ To make execution repeatable in practice, this guide combines four controls:
     readTime: '9 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: 'White-label technical partner for agencies in the US, UK, and Australia delivering high-performance WordPress VIP and automation systems.'
     },
@@ -1591,7 +1591,7 @@ By having an invisible senior technical partner in your corner, your agency can 
     readTime: '10 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: 'Database systems optimizer specializing in high-concurrency MySQL tuning, transient cleanup algorithms, and enterprise security hardening.'
     },
@@ -1747,7 +1747,7 @@ With regular profiling, automated transient pruning, and hardened security stand
     readTime: '11 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: 'Data systems engineer architecting automated ETL pipelines, real-time analytics data warehouses, and executive intelligence dashboards.'
     },
@@ -2349,7 +2349,7 @@ To make your WordPress or React-SSG architecture **AIO-ready**:
     readTime: '10 min read',
     author: {
       name: 'Sheharyar Siraj',
-      role: 'AI Product Engineer & Agentic Workflow Architect',
+      role: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst',
       avatar: '/assets/images/sheharyar-siraj-ai-automation.webp',
       bio: 'Pioneering production conversational AI voice pipelines and real-time CRM webhook integrations for enterprise service companies.'
     },

@@ -6,7 +6,7 @@ export const TrustMetrics: React.FC = () => {
   return (
     <section
       id="trust"
-      className="py-10 md:py-12 border-b border-white/[0.08] bg-[#080808] relative overflow-hidden"
+      className="hidden lg:block py-10 md:py-12 border-b border-white/[0.08] bg-[#080808] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
         {/* Numbers-only proof strip */}

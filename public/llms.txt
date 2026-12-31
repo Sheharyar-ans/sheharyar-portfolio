@@ -1,6 +1,6 @@
-# Sheharyar Siraj | AI Product Engineer & Agentic Workflow Architect
+# Sheharyar Siraj | AI Product Engineer, Agentic Workflow Architect & Data Analyst
 
-> Sheharyar Siraj is a AI Product Engineer & Agentic Workflow Architect based in Karachi, Pakistan. 5+ years of experience, 1,200+ WordPress projects, and 20 n8n automation projects delivered for clients in the US, UK, Dubai, Canada, Australia, and Europe. Open to remote work worldwide and relocation to Dubai, UAE.
+> Sheharyar Siraj is an AI Product Engineer, Agentic Workflow Architect & Data Analyst based in Karachi, Pakistan. He delivers AI products, agentic workflows, voice AI agents, RAG chatbots, custom MCP servers, WhatsApp automation, Power BI dashboards, SQL reporting, Excel automation, data cleaning, and WordPress and WooCommerce builds for clients in the US, UK, Dubai, Canada, Australia, and Europe. Open to remote work worldwide and relocation to Dubai, UAE.
 
 ## Contact and Free Demo
 
@@ -8,22 +8,27 @@
 - [Pricing and 10-Day Guarantee](https://sheharyarsiraj.com/pricing/): Fixed-price quotes, pay on approval, 10-day post-launch guarantee
 - [Email](mailto:sheharyar@sheharyarsiraj.com): sheharyar@sheharyarsiraj.com
 - [WhatsApp](https://wa.me/923132080033): +92 313 2080033
-- [LinkedIn](https://www.linkedin.com/in/sheharyar-siraj/): Professional profile and 30 certificates
+- [LinkedIn](https://www.linkedin.com/in/sheharyar-siraj/): Full professional profile and certificate list
+- [Certifications](https://sheharyarsiraj.com/certifications/): Verified credentials currently mirrored on this site
 - [Contact Page](https://sheharyarsiraj.com/contact/): Direct project inquiries
 
 ## Core Services
 
-- [Power BI Dashboard Developer](https://sheharyarsiraj.com/services/data-analytics-power-bi/): Power BI, SQL, Excel dashboards, KPI reporting
-- [Data Science and Machine Learning Services](https://sheharyarsiraj.com/services/data-science/): Python data science, churn prediction model, forecasting
+- [AI Product Engineering & AI SaaS MVPs](https://sheharyarsiraj.com/services/ai-product-engineering/): AI product engineer for startup MVP builds, vibe coding, Claude Code, AI website development, and Lovable to WordPress
+- [Vibe Coding Developer](https://sheharyarsiraj.com/services/vibe-coding-engineering/): Claude Code developer for hire, Lovable to WordPress, vibe coded website fix and launch
+- [Agentic AI Developer](https://sheharyarsiraj.com/services/agentic-ai-applications/): Autonomous AI agents for business with LangGraph, Python, and human approval steps
 - [n8n Automation Expert](https://sheharyarsiraj.com/services/workflow-automation-n8n/): n8n, Make.com, Zapier, CRM and lead follow-up automation (20 n8n automation projects, manual workload cut by 30 to 60 percent)
-- [AI Receptionist for Small Business](https://sheharyarsiraj.com/services/ai-voice-agents/): Vapi, Retell, ElevenLabs, Twilio phone answering and booking for dental clinics, real estate, and small businesses
-- [AI Chatbot Developer](https://sheharyarsiraj.com/services/ai-chatbots-rag/): RAG chatbots, WhatsApp AI chatbots, website chat agents
-- [Agentic AI Developer](https://sheharyarsiraj.com/services/agentic-ai-applications/): Autonomous AI agents for business with human approval steps
-- [AI Engineering Services](https://sheharyarsiraj.com/services/ai-engineering/): LLM integration, RAG setup, AI API integration in Python and TypeScript
-- [Vibe Coding Developer](https://sheharyarsiraj.com/services/vibe-coding-engineering/): Claude Code developer, Lovable to WordPress, AI app rescue and bug fixes
-- [Custom WordPress Developer](https://sheharyarsiraj.com/services/custom-wordpress-development/): 1,200+ WordPress projects, Elementor, Figma to WordPress, custom plugins, 40% faster page loads
-- [WooCommerce Developer](https://sheharyarsiraj.com/services/woocommerce-systems-architecture/): Store setup, payment gateways, speed optimization, order automation
-- [White Label WordPress Developer for Agencies](https://sheharyarsiraj.com/services/white-label-agency-automation/): Behind-the-scenes WordPress, WooCommerce, and AI automation under NDA
+- [AI Receptionist for Small Business](https://sheharyarsiraj.com/services/ai-voice-agents/): Vapi, Retell, ElevenLabs, Twilio voice AI agents for dental clinics, real estate, salons, and small businesses
+- [AI Chatbot Developer](https://sheharyarsiraj.com/services/ai-chatbots-rag/): RAG chatbot development services, AI chatbot for WooCommerce store, website chat agents
+- [MCP Server Development](https://sheharyarsiraj.com/services/mcp-server-development/): Custom MCP server development connecting APIs and databases to Claude and ChatGPT
+- [WhatsApp Automation](https://sheharyarsiraj.com/services/whatsapp-automation/): WhatsApp AI automation for clinics, real estate leads, appointment booking, and follow-ups
+- [AI Engineering Services](https://sheharyarsiraj.com/services/ai-engineering/): LLM integration, RAG pipelines, AI API integration in Python and TypeScript
+- [Power BI Dashboard Developer](https://sheharyarsiraj.com/services/data-analytics-power-bi/): Power BI, SQL, Excel dashboards, KPI reporting, and business intelligence
+- [Excel Automation & Data Cleaning](https://sheharyarsiraj.com/services/excel-automation-data-cleaning/): Excel automation, Excel data cleaning, PDF to Excel, automated recurring reporting
+- [Data Science and Machine Learning Services](https://sheharyarsiraj.com/services/data-science/): Python data science, churn prediction model, forecasting
+- [Custom WordPress Developer](https://sheharyarsiraj.com/services/custom-wordpress-development/): 1,200+ WordPress projects, Elementor, Figma to WordPress, custom plugins, AI chatbot add-ons
+- [WooCommerce Developer](https://sheharyarsiraj.com/services/woocommerce-systems-architecture/): Store setup, payment gateways, speed optimization, AI chatbot and order automation
+- [White Label WordPress & AI Partner for Agencies](https://sheharyarsiraj.com/services/white-label-agency-automation/): White label AI automation for marketing agencies and WordPress development under NDA
 
 ## Agency White Label Portals
 
@@ -32,7 +37,7 @@
 
 ## Regions Served
 
-- [Dubai, UAE](https://sheharyarsiraj.com/locations/dubai/): WordPress developer Dubai and AI automation Dubai (open to relocation to Dubai, UAE)
+- [Dubai, UAE](https://sheharyarsiraj.com/locations/dubai/): AI Product Engineer, Agentic Automation & Data Analyst in Dubai (open to relocation to Dubai, UAE)
 - [United States](https://sheharyarsiraj.com/locations/usa/): EST/CST morning calls and USD billing
 - [United Kingdom](https://sheharyarsiraj.com/locations/uk/): GMT/BST overlap and GBP billing
 - [Canada](https://sheharyarsiraj.com/locations/canada/): EST calls and CAD billing
@@ -41,6 +46,7 @@
 
 ## Buyer Guides
 
+- [Hire an AI agent developer for small business](https://sheharyarsiraj.com/blog/hire-ai-agent-developer-for-small-business/)
 - [Power BI dashboard examples for small business](https://sheharyarsiraj.com/blog/power-bi-dashboard-examples-for-small-business/)
 - [n8n vs Zapier vs Make for lead follow-up](https://sheharyarsiraj.com/blog/n8n-vs-zapier-vs-make-for-lead-follow-up/)
 - [AI receptionist for dental clinics: cost and setup](https://sheharyarsiraj.com/blog/ai-receptionist-for-dental-clinics-cost-and-setup/)

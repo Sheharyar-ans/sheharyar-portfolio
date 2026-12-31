@@ -74,9 +74,9 @@ export const RAG_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     keywords: [
       'sheharyar', 'siraj', 'who is', 'about', 'experience', 'credentials', 'bio', 
       'background', 'profile', 'kon hai', 'intro', 'taruf', 'qualification', 'certifications',
-      'ccnp', 'cyberops', 'vertex ai', 'upwork', 'jss', 'rating'
+      'cyberops', 'vertex ai', 'upwork', 'jss', 'rating'
     ],
-    content: 'Sheharyar Siraj is an Enterprise WordPress Systems Architect & Agentic AI Automation Engineer with 5+ years of commercial remote engineering experience, 1,200+ delivered projects worldwide, and a 100% Job Success Score (JSS) on Upwork with Top Rated status. His verified credentials include Cisco Certified Network Professional (CCNP), Cisco Certified CyberOps Associate, Google Cloud Vertex AI Certified Professional, AI for App Building, and a Bachelor of Business & Information Technology (BBIT, Computer Software Engineering) from Virtual University of Pakistan. Clients work directly with Sheharyar with zero junior account manager friction, protected by bilateral NDAs and a guaranteed sub-2 hour technical scoping SLA.',
+    content: 'Sheharyar Siraj is an AI Product Engineer, Agentic Workflow Architect & Data Analyst with 5+ years of commercial remote engineering experience, 1,200+ delivered projects worldwide, and a 100% Job Success Score (JSS) on Upwork with Top Rated status. His verified credentials include Cisco Certified CyberOps Associate, Google Cloud Vertex AI Certified Professional, AI for App Building, and a Bachelor of Business & Information Technology (BBIT, Computer Software Engineering) from Virtual University of Pakistan. Clients work directly with Sheharyar with zero junior account manager friction, protected by bilateral NDAs and a guaranteed sub-2 hour technical scoping SLA.',
     suggestedAction: {
       type: 'inquiry',
       label: 'View Credentials & Timeline'
@@ -339,10 +339,10 @@ export const RAG_KNOWLEDGE_BASE: KnowledgeChunk[] = [
     category: 'certifications',
     title: 'Verified Professional Certifications & Credentials',
     keywords: [
-      'certifications', 'certificate', 'ccnp', 'cisco', 'networking academy', 
+      'certifications', 'certificate', 'cisco', 'networking academy',
       'learn-a-thon', 'sanad', 'credentials', 'certified', 'digiskills', 'iot'
     ],
-    content: 'Sheharyar holds multiple audited professional certifications: Cisco Certified Network Professional (CCNP); Cisco Networking Academy Learn-A-Thon 2022; AI for App Building; AI for Data Analysis; AI for Content Creation; IoT Systems Architecture from SSUET; DigiSkills Professional Certificate; Information Technology and Business World Certificate; Google Cloud Vertex AI Certified Specialist; Anthropic AI Fluency; and Cisco Certified CyberOps Associate.',
+    content: 'Sheharyar holds multiple verified professional credentials mirrored on the site: Cisco Networking Academy Learn-A-Thon 2022; AI for App Building; AI for Data Analysis; AI for Content Creation; IoT Systems Architecture from SSUET; DigiSkills Professional Certificate; Information Technology and Business World Certificate; Google Cloud Vertex AI Certified Specialist; Anthropic AI Fluency; and Cisco Certified CyberOps Associate.',
     suggestedAction: {
       type: 'inquiry',
       label: 'Inspect Certifications'
@@ -370,7 +370,7 @@ export const RAG_KNOWLEDGE_BASE: KnowledgeChunk[] = [
       'work experience', 'history', 'companies', 'jobs', 'upwork', 'fiverr', 
       'endeonline', 'umw media', 'digitizal', 'sintech', 'meer group'
     ],
-    content: 'Sheharyar Siraj\'s professional career trajectory spans over 5 years: (1) Upwork (March 2024 - Present): AI Product Engineer & Agentic Workflow Architect; (2) Fiverr (January 2022 - Present): WordPress, Elementor & Speed Optimization Specialist; (3) Independent Practice (April 2021 - Present): AI Product Engineer & Agentic Workflow Architect; (4) EndeOnline (January 2023 - October 2026): Full-Stack WordPress Developer (Netherlands); (5) UMW Media (January 2023 - April 2024): Lead WordPress Developer; (6) Digitizal (February 2022 - January 2023): WordPress & Frontend Developer; (7) Sintech (March 2021 - January 2022): WordPress Developer; and (8) Meer Group (2024 - 2025): Business Coordinator & Digital Systems Optimizer (Dubai, UAE).',
+    content: 'Sheharyar Siraj\'s professional career trajectory spans over 5 years: (1) Upwork (March 2024 - Present): AI Product Engineer, Agentic Workflow Architect & Data Analyst; (2) Fiverr (January 2022 - Present): WordPress, Elementor & Speed Optimization Specialist; (3) Independent Practice (April 2021 - Present): AI Product Engineer, Agentic Workflow Architect & Data Analyst; (4) EndeOnline (January 2023 - October 2026): Full-Stack WordPress Developer (Netherlands); (5) UMW Media (January 2023 - April 2024): Lead WordPress Developer; (6) Digitizal (February 2022 - January 2023): WordPress & Frontend Developer; (7) Sintech (March 2021 - January 2022): WordPress Developer; and (8) Meer Group (2024 - 2025): Business Coordinator & Digital Systems Optimizer (Dubai, UAE).',
     suggestedAction: {
       type: 'inquiry',
       label: 'Explore Complete Career Timeline'

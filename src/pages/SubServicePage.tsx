@@ -7,6 +7,11 @@ import { WordPressShowcase } from '../components/sections/WordPressShowcase';
 import { DashboardShowcase } from '../components/sections/DashboardShowcase';
 import { FreeDemoCta } from '../components/sections/FreeDemoCta';
 import { OPTIMIZED_SUB_SERVICES, SERVICE_EXTRAS } from '../data/optimizedServices';
+import {
+  SERVICE_STARTING_PRICES,
+  PRICING_POLICY_NOTE,
+  THIRD_PARTY_COSTS_NOTE,
+} from '../data/pricingData';
 import { generateSchemaGraph } from '../utils/schemaGenerator';
 
 interface SubServicePageProps {
@@ -35,6 +40,7 @@ export const SubServicePage: React.FC<SubServicePageProps> = () => {
 
   const data = OPTIMIZED_SUB_SERVICES[serviceSlug];
   const extra = SERVICE_EXTRAS[serviceSlug];
+  const priceInfo = SERVICE_STARTING_PRICES[serviceSlug];
   const pageSchema = generateSchemaGraph(`/services/${data.slug}/`);
   const related = data.relatedSlugs
     .slice(0, 2)
@@ -133,6 +139,39 @@ export const SubServicePage: React.FC<SubServicePageProps> = () => {
           </div>
         </div>
       </section>
+
+      {/* Starting Price Block */}
+      {priceInfo && (
+        <section className="my-10 p-6 sm:p-8 rounded-3xl bg-surface-1 border border-accent/30 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-accent">
+              Starting from (USD)
+            </span>
+            <div className="font-heading text-2xl sm:text-3xl font-black text-white">
+              {priceInfo.label}: <span className="text-accent">{priceInfo.priceDisplay}</span>
+            </div>
+            <p className="text-sm text-brand-secondary leading-relaxed">{priceInfo.note}</p>
+            <p className="text-xs font-mono text-brand-muted leading-relaxed">
+              {PRICING_POLICY_NOTE} {THIRD_PARTY_COSTS_NOTE}
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-2.5 shrink-0">
+            <Link
+              to="/free-demo/"
+              className="px-6 py-3 rounded-full bg-accent text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-white transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+            >
+              <span>Get a free demo</span>
+              <ArrowRight size={14} />
+            </Link>
+            <Link
+              to="/pricing/"
+              className="text-xs font-mono text-brand-secondary hover:text-accent underline text-center md:text-right whitespace-nowrap"
+            >
+              See all starting prices
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Proof / Benchmarks */}
       <section className="my-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -277,9 +316,9 @@ export const SubServicePage: React.FC<SubServicePageProps> = () => {
         </section>
       )}
 
-      {/* Internal links: 2 related services, 1 tool, 1 blog post */}
+      {/* Internal links: 1-2 related services, 1 tool, 2 related blog posts */}
       <section className="my-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {related.map((rel) => (
+        {related.slice(0, 1).map((rel) => (
           <Link
             key={rel.slug}
             to={`/services/${rel.slug}/`}
@@ -300,17 +339,23 @@ export const SubServicePage: React.FC<SubServicePageProps> = () => {
             <div className="font-heading font-bold text-sm text-white">{extra.toolLink.label}</div>
           </Link>
         )}
-        {extra?.blogLink && (
+        {(extra?.blogLinks && extra.blogLinks.length > 0
+          ? extra.blogLinks.slice(0, 2)
+          : extra?.blogLink
+            ? [extra.blogLink]
+            : []
+        ).map((blog) => (
           <Link
-            to={extra.blogLink.to}
+            key={blog.to}
+            to={blog.to}
             className="p-5 rounded-2xl bg-surface-1 border border-brand-border/60 hover:border-accent/50 transition-colors"
           >
             <div className="text-[10px] font-mono text-accent uppercase mb-1 flex items-center gap-1">
               <BookOpen size={11} /> Guide
             </div>
-            <div className="font-heading font-bold text-sm text-white">{extra.blogLink.label}</div>
+            <div className="font-heading font-bold text-sm text-white">{blog.label}</div>
           </Link>
-        )}
+        ))}
       </section>
 
       {/* Single CTA block */}

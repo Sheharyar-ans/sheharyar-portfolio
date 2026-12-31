@@ -1,21 +1,28 @@
 import { SubServiceData, WhiteLabelData, LocationData } from './taxonomyData';
+import { NEW_SERVICE_EXTRAS, NEW_OPTIMIZED_SUB_SERVICES } from './newServices';
 
 export interface OptimizedServiceExtra {
   primaryKeyword: string;
   secondaryKeywords: string[];
   toolLink: { label: string; to: string };
   blogLink: { label: string; to: string };
+  blogLinks?: { label: string; to: string }[];
   showcaseType: 'dashboard' | 'wordpress' | 'none';
   deliverables: string[];
   whoItIsFor: string;
 }
 
 export const SERVICE_EXTRAS: Record<string, OptimizedServiceExtra> = {
+  ...NEW_SERVICE_EXTRAS,
   'data-analytics-power-bi': {
     primaryKeyword: 'Power BI dashboard developer',
     secondaryKeywords: ['data analyst for hire', 'Excel dashboard', 'SQL reporting', 'KPI dashboard'],
     toolLink: { label: 'RAG Context Token Calculator', to: '/tools/rag-context-token-calculator/' },
     blogLink: { label: 'Power BI dashboard examples for small business', to: '/blog/power-bi-dashboard-examples-for-small-business/' },
+    blogLinks: [
+      { label: 'Power BI dashboard examples for small business', to: '/blog/power-bi-dashboard-examples-for-small-business/' },
+      { label: 'Excel to Power BI: when to switch', to: '/blog/excel-to-power-bi-when-to-switch/' },
+    ],
     showcaseType: 'dashboard',
     whoItIsFor: 'Small business owners, finance leads, and operations managers tired of manual monthly Excel reports.',
     deliverables: [
@@ -31,6 +38,10 @@ export const SERVICE_EXTRAS: Record<string, OptimizedServiceExtra> = {
     secondaryKeywords: ['churn prediction model', 'Python data science', 'predictive analytics'],
     toolLink: { label: 'RAG Context Token Calculator', to: '/tools/rag-context-token-calculator/' },
     blogLink: { label: 'Excel to Power BI: when to switch', to: '/blog/excel-to-power-bi-when-to-switch/' },
+    blogLinks: [
+      { label: 'Excel to Power BI: when to switch', to: '/blog/excel-to-power-bi-when-to-switch/' },
+      { label: 'SQL for data analysts: joins and window functions', to: '/blog/sql-for-data-analysts-joins-window-functions-real-examples/' },
+    ],
     showcaseType: 'dashboard',
     whoItIsFor: 'Subscription companies, eCommerce brands, and SaaS teams that want to predict churn, demand, or lead quality.',
     deliverables: [
@@ -46,6 +57,10 @@ export const SERVICE_EXTRAS: Record<string, OptimizedServiceExtra> = {
     secondaryKeywords: ['Make.com automation', 'Zapier expert', 'CRM automation', 'lead follow-up automation'],
     toolLink: { label: 'n8n Error Handler Generator', to: '/tools/n8n-error-handler-generator/' },
     blogLink: { label: 'n8n vs Zapier vs Make for lead follow-up', to: '/blog/n8n-vs-zapier-vs-make-for-lead-follow-up/' },
+    blogLinks: [
+      { label: 'n8n vs Zapier vs Make for lead follow-up', to: '/blog/n8n-vs-zapier-vs-make-for-lead-follow-up/' },
+      { label: 'Hire an AI agent developer for small business', to: '/blog/hire-ai-agent-developer-for-small-business/' },
+    ],
     showcaseType: 'none',
     whoItIsFor: 'Agencies, service businesses, and online stores spending hours moving data between forms, spreadsheets, and CRMs.',
     deliverables: [
@@ -61,8 +76,12 @@ export const SERVICE_EXTRAS: Record<string, OptimizedServiceExtra> = {
     secondaryKeywords: ['AI voice agent', 'Vapi voice agent', 'AI phone answering service'],
     toolLink: { label: 'Voice Agent ROI Calculator', to: '/tools/voice-agent-roi-calculator/' },
     blogLink: { label: 'AI receptionist for dental clinics: cost and setup', to: '/blog/ai-receptionist-for-dental-clinics-cost-and-setup/' },
+    blogLinks: [
+      { label: 'AI receptionist for dental clinics: cost and setup', to: '/blog/ai-receptionist-for-dental-clinics-cost-and-setup/' },
+      { label: 'Hire an AI agent developer for small business', to: '/blog/hire-ai-agent-developer-for-small-business/' },
+    ],
     showcaseType: 'none',
-    whoItIsFor: 'Dental clinics, real estate agencies, medical offices, and local service businesses missing phone calls.',
+    whoItIsFor: 'Dental clinics, real estate agencies, salons, medical offices, and local service businesses missing phone calls.',
     deliverables: [
       'Inbound AI phone answering service built with Vapi or Retell',
       'Natural voice setup and clear call script based on your services and hours',
@@ -76,21 +95,29 @@ export const SERVICE_EXTRAS: Record<string, OptimizedServiceExtra> = {
     secondaryKeywords: ['RAG chatbot', 'WhatsApp AI chatbot', 'website chat agent'],
     toolLink: { label: 'RAG Context Token Calculator', to: '/tools/rag-context-token-calculator/' },
     blogLink: { label: 'WhatsApp AI chatbot for real estate leads', to: '/blog/whatsapp-ai-chatbot-for-real-estate-leads/' },
+    blogLinks: [
+      { label: 'WhatsApp AI chatbot for real estate leads', to: '/blog/whatsapp-ai-chatbot-for-real-estate-leads/' },
+      { label: 'Production RAG with hybrid search', to: '/blog/production-rag-zero-hallucination-vector-architecture-hybrid-search/' },
+    ],
     showcaseType: 'none',
-    whoItIsFor: 'Real estate teams, clinics, SaaS businesses, and stores getting the same customer questions every day.',
+    whoItIsFor: 'Real estate teams, clinics, SaaS businesses, and WooCommerce stores getting the same customer questions every day.',
     deliverables: [
       'Website chat agent trained only on your approved docs, FAQs, and pages',
       'WhatsApp AI chatbot connected through the WhatsApp Business API',
+      'AI chatbot for WooCommerce store product Q&A and order help',
       'Lead capture questions that push qualified contacts into your CRM',
       'Safe fallback replies and handoff to your human team when needed',
-      'Simple dashboard or spreadsheet log of common buyer questions',
     ],
   },
   'agentic-ai-applications': {
     primaryKeyword: 'agentic AI developer',
     secondaryKeywords: ['AI agent development', 'autonomous AI agents for business'],
     toolLink: { label: 'Webhook Payload Tester', to: '/tools/webhook-payload-tester/' },
-    blogLink: { label: 'n8n vs Zapier vs Make for lead follow-up', to: '/blog/n8n-vs-zapier-vs-make-for-lead-follow-up/' },
+    blogLink: { label: 'Hire an AI agent developer for small business', to: '/blog/hire-ai-agent-developer-for-small-business/' },
+    blogLinks: [
+      { label: 'Hire an AI agent developer for small business', to: '/blog/hire-ai-agent-developer-for-small-business/' },
+      { label: 'n8n vs Zapier vs Make for lead follow-up', to: '/blog/n8n-vs-zapier-vs-make-for-lead-follow-up/' },
+    ],
     showcaseType: 'none',
     whoItIsFor: 'Operations teams and founders who want AI agents that complete multi-step business tasks, not just chat.',
     deliverables: [
@@ -106,6 +133,10 @@ export const SERVICE_EXTRAS: Record<string, OptimizedServiceExtra> = {
     secondaryKeywords: ['LLM integration', 'RAG architecture', 'AI API integration'],
     toolLink: { label: 'RAG Context Token Calculator', to: '/tools/rag-context-token-calculator/' },
     blogLink: { label: 'Production RAG with hybrid search', to: '/blog/production-rag-zero-hallucination-vector-architecture-hybrid-search/' },
+    blogLinks: [
+      { label: 'Production RAG with hybrid search', to: '/blog/production-rag-zero-hallucination-vector-architecture-hybrid-search/' },
+      { label: 'Production MCP servers for agentic AI', to: '/blog/production-model-context-protocol-mcp-servers-agentic-ai-architecture/' },
+    ],
     showcaseType: 'none',
     whoItIsFor: 'Product teams, startups, and businesses adding OpenAI, Claude, or Gemini features into existing software.',
     deliverables: [
@@ -121,6 +152,10 @@ export const SERVICE_EXTRAS: Record<string, OptimizedServiceExtra> = {
     secondaryKeywords: ['Claude Code developer', 'Lovable to WordPress', 'AI app rescue/fix'],
     toolLink: { label: 'WordPress Plugin Boilerplate Generator', to: '/tools/wordpress-plugin-boilerplate-generator/' },
     blogLink: { label: 'How much does a WordPress website cost in 2027', to: '/blog/how-much-does-a-wordpress-website-cost-in-2027/' },
+    blogLinks: [
+      { label: 'How much does a WordPress website cost in 2027', to: '/blog/how-much-does-a-wordpress-website-cost-in-2027/' },
+      { label: 'Hire an AI agent developer for small business', to: '/blog/hire-ai-agent-developer-for-small-business/' },
+    ],
     showcaseType: 'wordpress',
     whoItIsFor: 'Founders and agencies who built a prototype with Claude Code, Lovable, Cursor, or v0 and need it fixed for real users.',
     deliverables: [
@@ -136,41 +171,53 @@ export const SERVICE_EXTRAS: Record<string, OptimizedServiceExtra> = {
     secondaryKeywords: ['Elementor developer', 'Figma to WordPress', 'custom WordPress plugin developer'],
     toolLink: { label: 'WordPress Database Bloat Estimator', to: '/tools/wordpress-database-bloat-estimator/' },
     blogLink: { label: 'How much does a WordPress website cost in 2027', to: '/blog/how-much-does-a-wordpress-website-cost-in-2027/' },
+    blogLinks: [
+      { label: 'How much does a WordPress website cost in 2027', to: '/blog/how-much-does-a-wordpress-website-cost-in-2027/' },
+      { label: 'Eliminating WordPress database bloat', to: '/blog/eliminating-wordpress-database-bloat-autoload-optimization-security/' },
+    ],
     showcaseType: 'wordpress',
-    whoItIsFor: 'Business owners and agencies needing a fast, clean, easy-to-edit WordPress site or custom plugin.',
+    whoItIsFor: 'Business owners and agencies needing a fast, clean, easy-to-edit WordPress site with optional AI chatbot and n8n automation add-ons.',
     deliverables: [
       'Pixel-accurate Figma to WordPress or Elementor builds',
       'Custom WordPress themes and custom plugins written in clean PHP',
-      'Speed and Core Web Vitals tuning targeting 40% faster page loads',
-      'Form setup, WhatsApp chat buttons, CRM webhooks, and basic security hardening',
+      'Core Web Vitals cleanup, WebP media compression, caching, and bloat removal',
+      'Optional AI chatbot, WhatsApp button, CRM webhook, and n8n automation add-ons',
       'Editor walkthrough so your team can update text and images easily',
     ],
   },
   'woocommerce-systems-architecture': {
     primaryKeyword: 'WooCommerce developer',
-    secondaryKeywords: ['WooCommerce store setup', 'WooCommerce speed optimization'],
+    secondaryKeywords: ['WooCommerce store setup', 'WooCommerce speed optimization', 'AI chatbot for WooCommerce store'],
     toolLink: { label: 'WordPress Database Bloat Estimator', to: '/tools/wordpress-database-bloat-estimator/' },
     blogLink: { label: 'How much does a WordPress website cost in 2027', to: '/blog/how-much-does-a-wordpress-website-cost-in-2027/' },
+    blogLinks: [
+      { label: 'How much does a WordPress website cost in 2027', to: '/blog/how-much-does-a-wordpress-website-cost-in-2027/' },
+      { label: 'Scaling WooCommerce HPOS checkout', to: '/blog/scaling-woocommerce-hpos-10000-daily-orders-architecture/' },
+    ],
     showcaseType: 'wordpress',
-    whoItIsFor: 'Online store owners who need a reliable WooCommerce setup, faster checkout, or payment and order automation.',
+    whoItIsFor: 'Online store owners who need a reliable WooCommerce setup, faster checkout, AI chatbot support, or automated order sync.',
     deliverables: [
       'Complete WooCommerce store setup with clean product and category pages',
       'Payment gateway, shipping zone, and tax rule configuration',
       'WooCommerce speed optimization, HPOS readiness, and database cleanup',
-      'Custom checkout tweaks and automated order sync to CRM or Google Sheets',
+      'Optional AI chatbot for product Q&A and automated n8n order sync to Sheets or CRM',
       'Mobile checkout testing and handover checklist',
     ],
   },
   'white-label-agency-automation': {
     primaryKeyword: 'white label WordPress developer for agencies',
-    secondaryKeywords: ['white label AI automation', 'agency development partner'],
+    secondaryKeywords: ['white label AI automation for marketing agencies', 'agency development partner'],
     toolLink: { label: 'WordPress CPT Code Exporter', to: '/tools/wordpress-cpt-code-exporter/' },
     blogLink: { label: 'The invisible technical partner for agencies', to: '/blog/the-invisible-technical-partner-how-digital-agencies-scale-development/' },
+    blogLinks: [
+      { label: 'The invisible technical partner for agencies', to: '/blog/the-invisible-technical-partner-how-digital-agencies-scale-development/' },
+      { label: 'n8n vs Zapier vs Make for lead follow-up', to: '/blog/n8n-vs-zapier-vs-make-for-lead-follow-up/' },
+    ],
     showcaseType: 'wordpress',
     whoItIsFor: 'Digital, marketing, design, and web agencies in the US, UK, Dubai, Canada, Australia, and Europe.',
     deliverables: [
       'Behind-the-scenes WordPress, Elementor, and WooCommerce builds under NDA',
-      'White label AI automation (n8n, Make.com, Zapier, chatbots, voice agents)',
+      'White label AI automation for marketing agencies (n8n, Make.com, Zapier, chatbots, voice agents)',
       'Clean staging links with zero personal branding',
       'Direct updates inside your agency Slack, ClickUp, or Trello',
       'Fixed quote before each build and 10-day post-launch fix guarantee',
@@ -179,6 +226,7 @@ export const SERVICE_EXTRAS: Record<string, OptimizedServiceExtra> = {
 };
 
 export const OPTIMIZED_SUB_SERVICES: Record<string, SubServiceData> = {
+  ...NEW_OPTIMIZED_SUB_SERVICES,
   'data-analytics-power-bi': {
     slug: 'data-analytics-power-bi',
     title: 'Power BI dashboard developer',
@@ -799,40 +847,40 @@ export const OPTIMIZED_SUB_SERVICES: Record<string, SubServiceData> = {
     slug: 'custom-wordpress-development',
     title: 'Custom WordPress developer',
     badge: 'WORDPRESS DEVELOPMENT',
-    shortDesc: 'Custom WordPress sites, Elementor builds, Figma-to-WordPress conversion, and custom plugins built for speed.',
+    shortDesc: 'Custom WordPress sites, Elementor builds, Figma-to-WordPress conversion, custom plugins, and AI chatbot or n8n automation add-ons.',
     metaTitle: 'Custom WordPress Developer | Sheharyar Siraj',
-    metaDescription: 'Custom WordPress developer with 1,200+ WordPress projects and 40% faster page loads. Elementor, Figma to WordPress, and custom plugins. Get a free demo.',
-    aeoDirectAnswer: 'I am a custom WordPress developer with 1,200+ WordPress projects delivered over 5+ years. I build clean Elementor sites, Figma-to-WordPress themes, and custom plugins that achieve 40% faster page loads and up to 30% organic traffic growth.',
+    metaDescription: 'Custom WordPress developer with 1,200+ WordPress projects. Elementor, Figma to WordPress, custom plugins, and AI chatbot add-ons. Get a free demo.',
+    aeoDirectAnswer: 'I am a custom WordPress developer with 1,200+ WordPress projects delivered over 5+ years. I build clean Elementor sites, Figma-to-WordPress themes, custom plugins, Core Web Vitals optimizations, and optional AI chatbot and n8n automation add-ons.',
     keyTakeaways: [
       '1,200+ WordPress projects delivered for businesses and agencies.',
-      '40% faster page loads and up to 30% organic traffic growth on optimized sites.',
       'Clean Elementor builds, Figma-to-WordPress conversions, and custom PHP plugins.',
-      'Direct connections to forms, WhatsApp, CRMs, and n8n automation.',
+      'Core Web Vitals cleanup, WebP images, caching, and low plugin counts.',
+      'Optional AI chatbot, WhatsApp button, CRM webhook, and n8n automation add-ons.',
     ],
     specs: [
       { label: 'Core Tools', value: 'WordPress, Elementor, PHP, MySQL, REST API' },
-      { label: 'Project Types', value: 'Business sites, Figma to WP, custom plugins, fixes' },
-      { label: 'Performance', value: '40% faster page loads, mobile Core Web Vitals focus' },
+      { label: 'Project Types', value: 'Business sites, Figma to WP, custom plugins, AI add-ons' },
+      { label: 'Performance', value: 'Core Web Vitals cleanup, WebP media, lean plugin stack' },
       { label: 'Guarantee', value: 'Free demo first, pay on approval, 10-day guarantee' },
     ],
     coreCapabilities: [
       'Figma to WordPress pixel-accurate builds',
       'Elementor developer work with clean, lightweight layouts',
       'Custom WordPress plugin developer for forms, APIs, and business rules',
-      'Speed optimization, Core Web Vitals fixes, and malware cleanup',
+      'Optional RAG AI chatbot and n8n lead follow-up automation add-ons',
     ],
-    techStack: ['WordPress', 'Elementor', 'PHP', 'MySQL', 'JavaScript', 'Tailwind CSS', 'REST API'],
-    architectureOverview: 'I keep plugin counts low, compress images properly, configure clean caching, build reusable templates your staff can edit, and wire forms directly to your email, WhatsApp, or CRM.',
+    techStack: ['WordPress', 'Elementor', 'PHP', 'MySQL', 'JavaScript', 'Tailwind CSS', 'n8n'],
+    architectureOverview: 'I keep plugin counts low, compress images properly, configure clean caching, build reusable templates your staff can edit, and wire forms directly to your email, WhatsApp, AI chatbot, or CRM.',
     contentSections: [
       {
         h2Question: 'What kind of WordPress projects do you deliver?',
-        capsuleAnswer: 'New business websites, full redesigns, Figma-to-WordPress builds, Elementor fixes, custom plugins, speed cleanups, and hacked site recovery.',
+        capsuleAnswer: 'New business websites, full redesigns, Figma-to-WordPress builds, Elementor fixes, custom plugins, speed cleanups, hacked site recovery, and AI chatbot or n8n automation add-ons.',
         technicalBreakdown: 'With 1,200+ WordPress projects completed, I spot plugin conflicts, bloated themes, and layout issues quickly and keep sites simple enough that your team can update text and images without breaking the layout.',
       },
       {
-        h2Question: 'How do you achieve 40% faster page loads on WordPress?',
-        capsuleAnswer: 'Remove unused plugins and heavy scripts, compress images to WebP with lazy loading, clean bloated database options, and set up proper caching.',
-        technicalBreakdown: 'Faster pages keep mobile visitors from bouncing and support up to 30% organic traffic growth when paired with clean headings and structured site pages.',
+        h2Question: 'How do you keep WordPress pages fast and reliable?',
+        capsuleAnswer: 'Remove unused plugins and heavy scripts, compress images to WebP with lazy loading, clean bloated database options, and configure proper page caching.',
+        technicalBreakdown: 'Every optimized site is tested on mobile and desktop layouts so visitors load pages cleanly and convert through connected forms, WhatsApp buttons, or AI chat widgets.',
       },
     ],
     comparisonH2: 'Bloated template site vs clean custom WordPress build',
@@ -840,13 +888,13 @@ export const OPTIMIZED_SUB_SERVICES: Record<string, SubServiceData> = {
     comparisonTitle: 'Heavy Template vs Clean WordPress Build',
     comparisonItems: [
       { feature: 'Plugin load', standard: '30 to 50 overlapping plugins', engineered: 'Only essential plugins plus clean custom code' },
-      { feature: 'Mobile speed', standard: 'Slow loads from unoptimized images and scripts', engineered: '40% faster page loads with WebP and caching' },
-      { feature: 'Lead capture', standard: 'Forms lost in spam or unread inbox', engineered: 'Connected to email, WhatsApp, and CRM via webhooks' },
+      { feature: 'Mobile speed', standard: 'Slow loads from unoptimized images and scripts', engineered: 'Clean caching, WebP images, and trimmed scripts' },
+      { feature: 'Lead capture', standard: 'Forms lost in spam or unread inbox', engineered: 'Connected to email, WhatsApp, AI chatbot, and CRM via n8n' },
     ],
     benchmarks: [
       { metric: '1,200+', value: 'Projects', label: 'WordPress projects delivered' },
-      { metric: '40%', value: 'Faster Loads', label: 'Faster page loads on optimized sites' },
-      { metric: 'Up to 30%', value: 'Traffic Growth', label: 'Organic traffic growth on optimized builds' },
+      { metric: '5+ years', value: 'Experience', label: 'Custom WordPress and PHP delivery' },
+      { metric: '10 days', value: 'Guarantee', label: 'Post-launch fix guarantee' },
     ],
     faqH2: 'Frequently asked questions about custom WordPress development',
     faqCapsule: 'Practical answers on Elementor, custom plugins, speed work, and handover.',
@@ -1170,12 +1218,12 @@ export const OPTIMIZED_LOCATIONS: Record<string, LocationData> = {
     country: 'Dubai, UAE',
     regionCode: 'AE',
     flag: '🇦🇪',
-    title: 'WordPress developer Dubai and AI automation Dubai',
+    title: 'AI Product Engineer, Agentic Automation & Data Analyst in Dubai',
     badge: 'DUBAI, UAE • RELOCATION READY',
-    metaTitle: 'WordPress Developer Dubai | Sheharyar Siraj',
-    metaDescription: 'WordPress developer Dubai and AI automation Dubai. Power BI, n8n, WhatsApp AI chatbots, and relocation available. Get a free demo.',
-    regionalIntro: 'Helping Dubai businesses, clinics, real estate agencies, and digital teams build fast WordPress sites, WhatsApp AI chatbots, n8n workflows, and Power BI dashboards. Open to remote work worldwide and relocation to Dubai, UAE.',
-    aeoDirectAnswer: 'I offer WordPress development, WooCommerce setup, AI automation, WhatsApp AI chatbots, AI receptionists, and Power BI dashboards for Dubai and UAE businesses. I am based in Karachi (just 1 hour behind Dubai GST) and open to relocation to Dubai, UAE.',
+    metaTitle: 'AI Product Engineer, Agentic Automation & Data Analyst in Dubai | Sheharyar Siraj',
+    metaDescription: 'Hire an AI Product Engineer, AI agent developer, n8n automation expert, and Power BI data analyst in Dubai. WhatsApp AI, voice receptionists, Excel automation, and relocation ready.',
+    regionalIntro: 'Helping Dubai businesses, dental clinics, real estate agencies, and digital teams ship AI products, deploy n8n automation and voice AI receptionists, build Power BI dashboards and Excel automation, and run fast WordPress sites. Open to remote work worldwide and relocation to Dubai, UAE.',
+    aeoDirectAnswer: 'I work with Dubai and UAE businesses across three core pillars: AI product engineering (AI SaaS MVPs, vibe coding), agentic workflow automation (n8n, WhatsApp AI automation, voice AI receptionists with Vapi and Twilio), and data analytics (Power BI dashboards, SQL reporting, Excel automation, and data cleaning). Based in Karachi (1 hour from Dubai GST) and open to relocation to Dubai, UAE.',
     keyTakeaways: [
       'Open to remote work worldwide and relocation to Dubai, UAE.',
       'Only 1 hour difference from Dubai (GST UTC+4) for easy live calls.',
@@ -1238,12 +1286,12 @@ export const OPTIMIZED_LOCATIONS: Record<string, LocationData> = {
     country: 'United States',
     regionCode: 'US',
     flag: '🇺🇸',
-    title: 'WordPress, Power BI and AI automation for US businesses',
+    title: 'AI Product Engineer, Agentic Automation & Data Analyst in the USA',
     badge: 'UNITED STATES CLIENTS',
-    metaTitle: 'AI Automation & WordPress for US | Sheharyar Siraj',
-    metaDescription: 'Remote data analyst, n8n automation expert, and WordPress developer for US businesses and agencies. Free demo and pay on approval.',
-    regionalIntro: 'Serving US small businesses, dental clinics, home service firms, and digital agencies with Power BI dashboards, AI receptionists, n8n workflows, and WordPress builds.',
-    aeoDirectAnswer: 'US businesses hire me for AI receptionists (Vapi and Retell), n8n lead follow-up automation, Power BI dashboards, and custom WordPress and WooCommerce sites with EST/PST morning syncs and USD billing.',
+    metaTitle: 'AI Product Engineer, Agentic Automation & Data Analyst in the USA | Sheharyar Siraj',
+    metaDescription: 'Hire an AI agent developer, n8n automation expert, voice AI receptionist builder, and Power BI data analyst for US businesses. EST/CST overlap and USD billing.',
+    regionalIntro: 'Serving US startups, dental clinics, home service firms, and digital agencies as an AI Product Engineer, Agentic Workflow Architect & Data Analyst delivering AI SaaS MVPs, n8n automation, voice AI receptionists, Power BI dashboards, Excel automation, and WordPress builds.',
+    aeoDirectAnswer: 'US businesses hire me across three pillars: AI product engineering (Claude Code MVPs, vibe coded app rescue), agentic workflow automation (n8n, Make, Zapier, Vapi/Twilio voice AI receptionists, RAG chatbots, MCP servers), and data analytics (Power BI dashboards, SQL reporting, Excel automation, and data cleaning) with EST/CST morning syncs and USD billing.',
     keyTakeaways: [
       'Morning EST/CST calls plus overnight build progress so work ships fast.',
       'AI phone answering built for US clinics, law firms, and service businesses.',
@@ -1300,12 +1348,12 @@ export const OPTIMIZED_LOCATIONS: Record<string, LocationData> = {
     country: 'United Kingdom',
     regionCode: 'GB',
     flag: '🇬🇧',
-    title: 'WordPress, Power BI and AI automation for UK businesses',
+    title: 'AI Product Engineer, Agentic Automation & Data Analyst in the UK',
     badge: 'UNITED KINGDOM CLIENTS',
-    metaTitle: 'WordPress & AI Automation UK | Sheharyar Siraj',
-    metaDescription: 'Remote WordPress developer, Power BI analyst, and n8n automation expert for UK businesses and agencies. GMT overlap and GBP billing. Get a free demo.',
-    regionalIntro: 'Supporting UK trades, clinics, property firms, eCommerce brands, and marketing agencies with custom WordPress sites, WooCommerce stores, n8n workflows, and Power BI dashboards.',
-    aeoDirectAnswer: 'UK businesses and agencies partner with me for white label WordPress development, WooCommerce speed optimization, Power BI reporting, and n8n CRM automation with generous GMT/BST afternoon overlap.',
+    metaTitle: 'AI Product Engineer, Agentic Automation & Data Analyst in the UK | Sheharyar Siraj',
+    metaDescription: 'AI agent developer, n8n automation expert, voice AI receptionist builder, and Power BI data analyst for UK businesses and agencies. GMT overlap and GBP billing.',
+    regionalIntro: 'Supporting UK trades, clinics, property firms, eCommerce brands, and marketing agencies as an AI Product Engineer, Agentic Workflow Architect & Data Analyst shipping AI products, n8n workflows, voice AI receptionists, Power BI dashboards, Excel automation, and white-label WordPress builds.',
+    aeoDirectAnswer: 'UK businesses and agencies partner with me for AI product engineering (startup MVPs, vibe coding), agentic workflow automation (n8n, voice AI agents, WhatsApp automation, MCP servers), data analytics (Power BI dashboards, SQL, Excel automation), and white-label WordPress development with generous GMT/BST overlap and GBP billing.',
     keyTakeaways: [
       '4 to 5 hours of live GMT/BST afternoon overlap every weekday.',
       'Popular fit for UK marketing agencies needing white label WordPress and AI builds.',
@@ -1362,12 +1410,12 @@ export const OPTIMIZED_LOCATIONS: Record<string, LocationData> = {
     country: 'Canada',
     regionCode: 'CA',
     flag: '🇨🇦',
-    title: 'WordPress, Power BI and AI automation for Canadian businesses',
+    title: 'AI Product Engineer, Agentic Automation & Data Analyst in Canada',
     badge: 'CANADA CLIENTS',
-    metaTitle: 'WordPress & AI Automation Canada | Sheharyar',
-    metaDescription: 'Remote Power BI developer, n8n automation expert, and WordPress developer for Canadian businesses and agencies. CAD billing. Get a free demo.',
-    regionalIntro: 'Helping Canadian accounting firms, service businesses, clinics, and digital agencies automate lead follow-up, clean up WordPress sites, and build clear Power BI dashboards.',
-    aeoDirectAnswer: 'Canadian businesses hire me for custom WordPress sites, WooCommerce stores, Power BI and SQL dashboards, and n8n or Make.com automation with EST morning calls and CAD or USD billing.',
+    metaTitle: 'AI Product Engineer, Agentic Automation & Data Analyst in Canada | Sheharyar Siraj',
+    metaDescription: 'AI agent developer, n8n automation expert, voice AI receptionist builder, and Power BI data analyst for Canadian businesses. EST overlap and CAD billing.',
+    regionalIntro: 'Helping Canadian startups, accounting firms, clinics, and digital agencies as an AI Product Engineer, Agentic Workflow Architect & Data Analyst delivering AI SaaS MVPs, n8n lead follow-up, voice AI receptionists, Power BI dashboards, Excel automation, and WordPress builds.',
+    aeoDirectAnswer: 'Canadian businesses hire me for AI product engineering (Claude Code MVPs, vibe coded app fixes), agentic workflow automation (n8n, Make, Zapier, Vapi voice AI receptionists, RAG chatbots), data analytics (Power BI dashboards, SQL reporting, Excel automation), and WordPress sites with EST morning calls and CAD or USD billing.',
     keyTakeaways: [
       'Morning EST/Toronto alignment calls with overnight build progress.',
       'CAD or USD invoices via Wise, bank transfer, or escrow.',
@@ -1424,12 +1472,12 @@ export const OPTIMIZED_LOCATIONS: Record<string, LocationData> = {
     country: 'Australia',
     regionCode: 'AU',
     flag: '🇦🇺',
-    title: 'WordPress, Power BI and AI automation for Australian businesses',
+    title: 'AI Product Engineer, Agentic Automation & Data Analyst in Australia',
     badge: 'AUSTRALIA CLIENTS',
-    metaTitle: 'WordPress & AI Automation Australia | Sheharyar',
-    metaDescription: 'Remote WordPress developer, n8n automation expert, and Power BI analyst for Australian businesses in Sydney and Melbourne. Get a free demo.',
-    regionalIntro: 'Working with Australian businesses and digital agencies across Sydney, Melbourne, Brisbane, and Perth to build fast WordPress sites, n8n workflows, AI receptionists, and Power BI reports.',
-    aeoDirectAnswer: 'Australian businesses hire me for WordPress and WooCommerce builds, Power BI dashboards, n8n automation, and AI voice agents with strong AEST/AEDT afternoon overlap and AUD or USD billing.',
+    metaTitle: 'AI Product Engineer, Agentic Automation & Data Analyst in Australia | Sheharyar Siraj',
+    metaDescription: 'AI agent developer, n8n automation expert, voice AI receptionist builder, and Power BI data analyst for Australian businesses in Sydney and Melbourne. AUD billing.',
+    regionalIntro: 'Working with Australian businesses and digital agencies across Sydney, Melbourne, Brisbane, and Perth as an AI Product Engineer, Agentic Workflow Architect & Data Analyst building AI SaaS MVPs, n8n workflows, voice AI receptionists, Power BI dashboards, Excel automation, and WordPress sites.',
+    aeoDirectAnswer: 'Australian businesses hire me for AI product engineering (startup MVPs, vibe coding), agentic workflow automation (n8n, voice AI receptionists, RAG chatbots, MCP servers), data analytics (Power BI dashboards, SQL, Excel automation), and WordPress and WooCommerce builds with AEST/AEDT overlap and AUD or USD billing.',
     keyTakeaways: [
       'Direct daily overlap with Sydney, Melbourne, Brisbane, and Perth hours.',
       'AUD or USD fixed-price quotes with pay on approval.',

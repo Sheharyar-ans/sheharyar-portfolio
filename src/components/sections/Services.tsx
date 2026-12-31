@@ -9,10 +9,10 @@ interface ServicesProps {
 const SERVICE_LINKS = [
   {
     num: '01',
-    title: 'AI Agent Development',
-    tools: 'LangGraph, Python, n8n',
-    desc: 'Hire an AI agent developer for small business workflows, lead generation agents, and multi-step tool calling.',
-    to: '/services/agentic-ai-applications/',
+    title: 'AI Product Engineering & AI SaaS MVPs',
+    tools: 'Claude Code, Lovable, React, TypeScript, Python',
+    desc: 'AI product engineer for startup MVP builds, vibe coded website fix and launch, and Lovable to WordPress conversions.',
+    to: '/services/ai-product-engineering/',
   },
   {
     num: '02',
@@ -23,65 +23,93 @@ const SERVICE_LINKS = [
   },
   {
     num: '03',
-    title: 'Voice AI Agents (Vapi, Twilio)',
-    tools: 'Vapi, Retell, ElevenLabs, Twilio',
-    desc: 'Voice AI agent with Vapi and Twilio, including AI voice receptionist for dental clinics and after-hours call booking.',
-    to: '/services/ai-voice-agents/',
+    title: 'AI Agent Development',
+    tools: 'LangGraph, Python, n8n',
+    desc: 'Hire an AI agent developer for small business workflows, lead generation agents, and multi-step tool calling.',
+    to: '/services/agentic-ai-applications/',
   },
   {
     num: '04',
-    title: 'AI Product Development and Vibe Coding',
-    tools: 'Claude Code, Lovable, React, TypeScript',
-    desc: 'AI product engineer for startup MVP builds, Claude Code developer for hire, and vibe coded website fix and launch.',
-    to: '/services/vibe-coding-engineering/',
+    title: 'Voice AI Agents & AI Receptionists',
+    tools: 'Vapi, Retell, ElevenLabs, Twilio',
+    desc: 'Voice AI agent with Vapi and Twilio, including AI voice receptionist for dental clinics, salons, and after-hours call booking.',
+    to: '/services/ai-voice-agents/',
   },
   {
     num: '05',
-    title: 'RAG Chatbots and MCP Servers',
-    tools: 'RAG, OpenAI, Claude, pgvector, WhatsApp API',
-    desc: 'RAG chatbot development services, custom MCP server development, WhatsApp AI automation for clinics, and AI chatbot for WooCommerce store.',
+    title: 'RAG Chatbots & WooCommerce AI',
+    tools: 'RAG, OpenAI, Claude, pgvector, Pinecone',
+    desc: 'RAG chatbot development services and AI chatbot for WooCommerce store product Q&A and lead capture.',
     to: '/services/ai-chatbots-rag/',
   },
   {
     num: '06',
-    title: 'AI Integration Services',
-    tools: 'OpenAI, Claude, Gemini, APIs',
-    desc: 'End-to-end LLM integration, AI SaaS development, and backend API connections inside your existing product.',
-    to: '/services/ai-engineering/',
+    title: 'Custom MCP Server Development',
+    tools: 'MCP, TypeScript, Python, SQL',
+    desc: 'Connect internal APIs, CRMs, WordPress sites, and SQL databases securely to Claude and ChatGPT.',
+    to: '/services/mcp-server-development/',
   },
   {
     num: '07',
-    title: 'Data Analytics (SQL, Power BI, Python)',
-    tools: 'SQL, Power BI, Excel, Python',
-    desc: 'KPI dashboards, SQL reporting, automated Excel reports, and clean business data pipelines.',
-    to: '/services/data-analytics-power-bi/',
+    title: 'WhatsApp Automation & Chatbots',
+    tools: 'WhatsApp Business API, n8n, Make.com',
+    desc: 'WhatsApp AI automation for clinics, salons, and real estate leads with appointment booking and follow-ups.',
+    to: '/services/whatsapp-automation/',
   },
   {
     num: '08',
-    title: 'Data Science and ML Services',
+    title: 'Data Analytics (Power BI, SQL, Python)',
+    tools: 'Power BI, SQL, Excel, Python',
+    desc: 'Power BI dashboard developer, SQL data analyst for hire, and business intelligence dashboards for agencies and SMEs.',
+    to: '/services/data-analytics-power-bi/',
+  },
+  {
+    num: '09',
+    title: 'Excel Automation & Data Cleaning',
+    tools: 'Excel, Power Query, Python, PDF to Excel',
+    desc: 'Excel automation, Excel data cleaning, PDF to Excel extraction, and automated recurring reporting.',
+    to: '/services/excel-automation-data-cleaning/',
+  },
+  {
+    num: '10',
+    title: 'Data Science & ML Services',
     tools: 'Python, Pandas, Scikit-learn',
     desc: 'Churn prediction models, forecasting, and predictive analytics built for practical business action.',
     to: '/services/data-science/',
   },
   {
-    num: '09',
-    title: 'WordPress and WooCommerce Development',
+    num: '11',
+    title: 'AI Engineering & LLM Integration',
+    tools: 'OpenAI, Claude, Gemini, APIs',
+    desc: 'Production LLM integration, RAG pipelines, and backend AI API integration inside existing products.',
+    to: '/services/ai-engineering/',
+  },
+  {
+    num: '12',
+    title: 'Vibe Coding Developer & App Rescue',
+    tools: 'Claude Code, Cursor, Lovable, WordPress',
+    desc: 'Claude Code developer for hire to fix bugs, secure API keys, or convert Lovable prototypes to WordPress.',
+    to: '/services/vibe-coding-engineering/',
+  },
+  {
+    num: '13',
+    title: 'Custom WordPress Development',
     tools: 'WordPress, Elementor, PHP',
-    desc: 'AI website development and custom WordPress builds across 1,200+ WordPress projects with 40% faster page loads.',
+    desc: '1,200+ WordPress projects with lean templates, Core Web Vitals cleanup, and optional AI chatbot and n8n automation add-ons.',
     to: '/services/custom-wordpress-development/',
   },
   {
-    num: '10',
+    num: '14',
     title: 'WooCommerce Store Development',
     tools: 'WooCommerce, WordPress, MySQL',
     desc: 'Store setup, payment gateways, speed optimization, AI chatbot hooks, and automated order sync.',
     to: '/services/woocommerce-systems-architecture/',
   },
   {
-    num: '11',
+    num: '15',
     title: 'White Label AI Automation for Agencies',
     tools: 'WordPress, WooCommerce, n8n, AI Agents',
-    desc: 'White label ai automation for marketing agencies and behind-the-scenes WordPress development under NDA.',
+    desc: 'White label AI automation for marketing agencies and behind-the-scenes WordPress development under NDA.',
     to: '/services/white-label-agency-automation/',
   },
 ];
@@ -99,8 +127,8 @@ export const Services: React.FC<ServicesProps> = () => {
               Services built for real business work
             </h2>
             <p className="mt-2 text-sm sm:text-base text-brand-secondary max-w-2xl">
-              Pick the exact service you need, or combine a fast WordPress site with n8n automation
-              and Power BI reporting.
+              Pick the exact service you need across AI product engineering, agentic workflow
+              automation, Power BI and Excel data analytics, or WordPress and WooCommerce.
             </p>
           </div>
           <Link

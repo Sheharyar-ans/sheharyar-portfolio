@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = () => {
               <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_#FACC15]" />
             </Link>
             <div className="text-xs font-mono text-accent">
-              AI Product Engineer &amp; Agentic Workflow Architect
+              AI Product Engineer, Agentic Workflow Architect &amp; Data Analyst
             </div>
             <p className="text-xs sm:text-sm text-brand-secondary leading-relaxed max-w-sm">
               1,200+ WordPress projects, 20 n8n automation projects, and 5+ years of work. Open to
@@ -41,11 +41,15 @@ export const Footer: React.FC<FooterProps> = () => {
               Services
             </div>
             <ul className="space-y-1.5 text-xs font-mono text-brand-secondary">
+              <li><Link to="/services/ai-product-engineering/" className="hover:text-accent">AI Product Engineering &amp; MVPs</Link></li>
               <li><Link to="/services/data-analytics-power-bi/" className="hover:text-accent">Power BI Dashboard Developer</Link></li>
+              <li><Link to="/services/excel-automation-data-cleaning/" className="hover:text-accent">Excel Automation &amp; Data Cleaning</Link></li>
               <li><Link to="/services/data-science/" className="hover:text-accent">Data Science &amp; ML Services</Link></li>
               <li><Link to="/services/workflow-automation-n8n/" className="hover:text-accent">n8n Automation Expert</Link></li>
               <li><Link to="/services/ai-voice-agents/" className="hover:text-accent">AI Receptionist (Voice)</Link></li>
               <li><Link to="/services/ai-chatbots-rag/" className="hover:text-accent">AI Chatbot Developer</Link></li>
+              <li><Link to="/services/mcp-server-development/" className="hover:text-accent">MCP Server Development</Link></li>
+              <li><Link to="/services/whatsapp-automation/" className="hover:text-accent">WhatsApp Automation</Link></li>
               <li><Link to="/services/agentic-ai-applications/" className="hover:text-accent">Agentic AI Developer</Link></li>
               <li><Link to="/services/ai-engineering/" className="hover:text-accent">AI Engineering Services</Link></li>
               <li><Link to="/services/vibe-coding-engineering/" className="hover:text-accent">Vibe Coding Developer</Link></li>
