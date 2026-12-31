@@ -1,13 +1,146 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
-import { ArrowRight, ArrowDown, Mail } from 'lucide-react';
+import { motion, useScroll, useTransform, useSpring, useMotionValue, MotionValue } from 'framer-motion';
+import { ArrowRight, Mail } from 'lucide-react';
 import { CONTACT_INFO } from '../../data/portfolioData';
 import { trackConversionEvent } from '../../utils/analytics';
 
 interface HeroProps {
   onOpenInquiry?: () => void;
 }
+
+interface CalloutCardItem {
+  num: string;
+  title: string;
+  subtitle: string;
+  to?: string;
+  accentValue?: string;
+}
+
+/**
+ * Reusable 4-point glowing amber (#FACC15) SVG leader lines radiating
+ * outward from the centered portrait shoulders/jacket to the 4 corner cards.
+ */
+const AnimatedCalloutLines: React.FC<{ progress: MotionValue<number>; idPrefix: string }> = ({
+  progress,
+  idPrefix,
+}) => {
+  const filterId = `${idPrefix}-amber-glow`;
+  const paths = [
+    // Top-Left (shoulder -> card)
+    { d: 'M 498 308 L 430 238 L 318 238', cx: 498, cy: 308 },
+    // Bottom-Left (jacket -> card)
+    { d: 'M 468 426 L 404 476 L 318 476', cx: 468, cy: 426 },
+    // Top-Right (shoulder -> card)
+    { d: 'M 702 308 L 770 238 L 882 238', cx: 702, cy: 308 },
+    // Bottom-Right (jacket -> card)
+    { d: 'M 732 426 L 796 476 L 882 476', cx: 732, cy: 426 },
+  ];
+
+  const dotScale = useTransform(progress, [0, 0.25, 1], [0, 1, 1]);
+
+  return (
+    <svg
+      viewBox="0 0 1200 640"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 w-full h-full z-[35]"
+    >
+      <defs>
+        <filter id={filterId} x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      {paths.map((item, idx) => (
+        <g key={idx}>
+          <motion.path
+            d={item.d}
+            fill="none"
+            stroke="#FACC15"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity="0.9"
+            style={{ pathLength: progress }}
+          />
+          <motion.circle
+            cx={item.cx}
+            cy={item.cy}
+            r="5"
+            fill="#FACC15"
+            filter={`url(#${filterId})`}
+            style={{ scale: dotScale, transformOrigin: `${item.cx}px ${item.cy}px` }}
+          />
+          <motion.circle
+            cx={item.cx}
+            cy={item.cy}
+            r="10"
+            fill="none"
+            stroke="#FACC15"
+            strokeWidth="1"
+            opacity="0.45"
+            style={{ scale: dotScale, transformOrigin: `${item.cx}px ${item.cy}px` }}
+          />
+        </g>
+      ))}
+    </svg>
+  );
+};
+
+const CalloutCard: React.FC<{
+  item: CalloutCardItem;
+  align: 'left' | 'right';
+}> = ({ item, align }) => {
+  const inner = (
+    <div
+      className={`group p-4 xl:p-5 rounded-2xl border border-white/15 hover:border-accent/60 transition-all shadow-[0_18px_45px_rgba(0,0,0,0.65)] ${
+        align === 'right' ? 'text-left' : 'text-left'
+      }`}
+      style={{
+        backgroundColor: 'rgba(14, 14, 16, 0.88)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+      }}
+    >
+      <div className="flex items-center justify-between gap-2 mb-1.5">
+        <span className="font-mono text-[11px] font-bold tracking-widest text-accent">
+          {item.num}
+        </span>
+        {item.to && (
+          <ArrowRight
+            size={13}
+            className="text-brand-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all"
+          />
+        )}
+      </div>
+      {item.accentValue ? (
+        <div className="font-heading text-2xl xl:text-3xl font-black text-accent tracking-tight leading-none mb-1.5">
+          {item.accentValue}
+        </div>
+      ) : null}
+      <h3 className="font-heading text-sm xl:text-[15px] font-extrabold text-white tracking-wide uppercase leading-snug group-hover:text-accent transition-colors">
+        {item.title}
+      </h3>
+      <p className="text-[11px] xl:text-xs font-mono text-brand-secondary mt-1.5 leading-snug">
+        {item.subtitle}
+      </p>
+    </div>
+  );
+
+  if (item.to) {
+    return (
+      <Link to={item.to} className="block pointer-events-auto">
+        {inner}
+      </Link>
+    );
+  }
+  return <div className="pointer-events-auto">{inner}</div>;
+};
 
 export const Hero: React.FC<HeroProps> = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -19,56 +152,51 @@ export const Hero: React.FC<HeroProps> = () => {
 
   // Extra-silky spring physics for desktop scroll choreography
   const smoothP = useSpring(scrollYProgress, {
-    stiffness: 48,
-    damping: 20,
+    stiffness: 52,
+    damping: 22,
     mass: 0.85,
     restDelta: 0.0005,
   });
 
-  // Desktop 4-Beat Portrait Choreography
-  const portraitX = useTransform(
-    smoothP,
-    [0, 0.16, 0.27, 0.46, 0.56, 0.72, 0.81, 1.0],
-    ['0vw', '0vw', '23vw', '23vw', '-23vw', '-23vw', '0vw', '0vw']
-  );
-  const portraitScale = useTransform(
-    smoothP,
-    [0, 0.18, 0.45, 0.72, 0.82, 0.94, 1.0],
-    [1.0, 0.96, 0.94, 0.94, 1.0, 0.78, 0.72]
-  );
-  const portraitOpacity = useTransform(smoothP, [0, 0.93, 1.0], [1, 1, 0.15]);
+  // Portrait stays dead CENTER across every single beat (no left/right sliding!)
+  const portraitScale = useTransform(smoothP, [0, 0.22, 0.85, 1.0], [1.0, 0.96, 0.95, 0.9]);
+  const portraitOpacity = useTransform(smoothP, [0, 0.94, 1.0], [1, 1, 0.2]);
 
-  // Beat 1: Headline & Intro Bottom Bar
-  const beat1Opacity = useTransform(smoothP, [0, 0.12, 0.20], [1, 1, 0]);
-  const beat1Y = useTransform(smoothP, [0, 0.20], [0, -50]);
+  // BEAT 1 (0 -> 0.22): Original "Hi, I'm Sheharyar" untouched!
+  const beat1Opacity = useTransform(smoothP, [0, 0.13, 0.21], [1, 1, 0]);
+  const beat1Y = useTransform(smoothP, [0, 0.21], [0, -40]);
   const beat1Events = useTransform(smoothP, (v) => (v < 0.18 ? 'auto' : 'none'));
 
-  // Beat 2: Left Storytelling Services while Portrait is Right
-  const beat2Opacity = useTransform(smoothP, [0.19, 0.27, 0.43, 0.50], [0, 1, 1, 0]);
-  const beat2X = useTransform(smoothP, [0.19, 0.27, 0.50], [-48, 0, -28]);
-  const beat2Events = useTransform(smoothP, (v) => (v >= 0.21 && v <= 0.48 ? 'auto' : 'none'));
+  // BEAT 2 (0.22 -> 0.50): Centered portrait + "AI PRODUCT ENGINEER" behind + 4 animated service callouts
+  const beat2Opacity = useTransform(smoothP, [0.20, 0.27, 0.43, 0.50], [0, 1, 1, 0]);
+  const beat2LineProgress = useTransform(smoothP, [0.23, 0.31, 0.44, 0.49], [0, 1, 1, 0]);
+  const beat2LeftX = useTransform(smoothP, [0.21, 0.28, 0.44, 0.50], [-24, 0, 0, -18]);
+  const beat2RightX = useTransform(smoothP, [0.21, 0.28, 0.44, 0.50], [24, 0, 0, 18]);
+  const beat2Events = useTransform(smoothP, (v) => (v >= 0.22 && v <= 0.48 ? 'auto' : 'none'));
 
-  // Beat 3: Right Storytelling Proof & Impact while Portrait is Left
-  const beat3Opacity = useTransform(smoothP, [0.49, 0.57, 0.70, 0.76], [0, 1, 1, 0]);
-  const beat3X = useTransform(smoothP, [0.49, 0.57, 0.76], [48, 0, 28]);
+  // BEAT 3 (0.50 -> 0.76): Centered portrait + "VERIFIED RESULTS" behind + 4 animated number callouts
+  const beat3Opacity = useTransform(smoothP, [0.49, 0.56, 0.70, 0.76], [0, 1, 1, 0]);
+  const beat3LineProgress = useTransform(smoothP, [0.51, 0.59, 0.70, 0.75], [0, 1, 1, 0]);
+  const beat3LeftX = useTransform(smoothP, [0.50, 0.57, 0.70, 0.76], [-24, 0, 0, -18]);
+  const beat3RightX = useTransform(smoothP, [0.50, 0.57, 0.70, 0.76], [24, 0, 0, 18]);
   const beat3Events = useTransform(smoothP, (v) => (v >= 0.51 && v <= 0.74 ? 'auto' : 'none'));
 
-  // Beat 4: Portrait Returns Center & Zooms Out while Left/Right Details Slide Behind Portrait
-  const beat4Opacity = useTransform(smoothP, [0.75, 0.82, 0.92, 0.99], [0, 1, 0.85, 0]);
-  const beat4LeftX = useTransform(smoothP, [0.75, 0.82, 0.98], [-32, 0, 180]);
-  const beat4RightX = useTransform(smoothP, [0.75, 0.82, 0.98], [32, 0, -180]);
-  const beat4Scale = useTransform(smoothP, [0.75, 0.82, 0.98], [0.96, 1, 0.84]);
-  const beat4Events = useTransform(smoothP, (v) => (v >= 0.76 && v <= 0.95 ? 'auto' : 'none'));
+  // BEAT 4 (0.76 -> 1.0): Centered portrait + "LET'S BUILD" behind + 4 animated action callouts
+  const beat4Opacity = useTransform(smoothP, [0.75, 0.82, 0.94, 1.0], [0, 1, 1, 0.25]);
+  const beat4LineProgress = useTransform(smoothP, [0.77, 0.85, 0.95, 1.0], [0, 1, 1, 0.6]);
+  const beat4LeftX = useTransform(smoothP, [0.76, 0.83, 0.95, 1.0], [-24, 0, 0, -12]);
+  const beat4RightX = useTransform(smoothP, [0.76, 0.83, 0.95, 1.0], [24, 0, 0, 12]);
+  const beat4Events = useTransform(smoothP, (v) => (v >= 0.77 && v <= 0.98 ? 'auto' : 'none'));
 
   // Living Portrait smooth mouse-follow lean
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smoothMX = useSpring(mouseX, { stiffness: 55, damping: 20 });
   const smoothMY = useSpring(mouseY, { stiffness: 55, damping: 20 });
-  const leanRotateY = useTransform(smoothMX, [-0.5, 0.5], [-5.5, 5.5]);
-  const leanRotateX = useTransform(smoothMY, [-0.5, 0.5], [3.5, -3.5]);
-  const glowX = useTransform(smoothMX, [-0.5, 0.5], [-32, 32]);
-  const glowY = useTransform(smoothMY, [-0.5, 0.5], [-22, 22]);
+  const leanRotateY = useTransform(smoothMX, [-0.5, 0.5], [-4.5, 4.5]);
+  const leanRotateX = useTransform(smoothMY, [-0.5, 0.5], [2.8, -2.8]);
+  const glowX = useTransform(smoothMX, [-0.5, 0.5], [-28, 28]);
+  const glowY = useTransform(smoothMY, [-0.5, 0.5], [-20, 20]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -76,10 +204,92 @@ export const Hero: React.FC<HeroProps> = () => {
     mouseY.set((e.clientY - r.top) / r.height - 0.5);
   };
 
-  const scrollToWork = () => {
-    const el = document.getElementById('dashboard-showcase') || document.getElementById('services');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  const beat2Left: CalloutCardItem[] = [
+    {
+      num: '01',
+      title: 'AI Agent Development',
+      subtitle: 'LangGraph • Python • Tool Calling',
+      to: '/services/agentic-ai-applications/',
+    },
+    {
+      num: '02',
+      title: 'Agentic Workflows',
+      subtitle: 'n8n • Make • Zapier • 20 Projects',
+      to: '/services/workflow-automation-n8n/',
+    },
+  ];
+  const beat2Right: CalloutCardItem[] = [
+    {
+      num: '03',
+      title: 'Voice AI & RAG Chatbots',
+      subtitle: 'Vapi • Twilio • WhatsApp • MCP',
+      to: '/services/ai-voice-agents/',
+    },
+    {
+      num: '04',
+      title: 'Data & WordPress',
+      subtitle: 'SQL • Power BI • 1,200+ WP Projects',
+      to: '/services/custom-wordpress-development/',
+    },
+  ];
+
+  const beat3Left: CalloutCardItem[] = [
+    {
+      num: '01',
+      accentValue: '1,200+',
+      title: 'WordPress Projects',
+      subtitle: 'Custom themes, Elementor, WooCommerce',
+    },
+    {
+      num: '02',
+      accentValue: '20',
+      title: 'n8n Automation Projects',
+      subtitle: 'Manual workload cut by 30 to 60 percent',
+    },
+  ];
+  const beat3Right: CalloutCardItem[] = [
+    {
+      num: '03',
+      accentValue: '5+ Years',
+      title: 'Commercial Experience',
+      subtitle: 'US, UK, Dubai, Canada, Australia, Europe',
+    },
+    {
+      num: '04',
+      accentValue: '40%',
+      title: 'Faster Page Loads',
+      subtitle: 'Up to 30% organic traffic growth',
+    },
+  ];
+
+  const beat4Left: CalloutCardItem[] = [
+    {
+      num: '01',
+      title: 'White Label Partner',
+      subtitle: 'Your agency sells. I build under NDA.',
+      to: '/services/white-label-agency-automation/',
+    },
+    {
+      num: '02',
+      title: 'Dubai & Remote',
+      subtitle: 'Open to remote & Dubai, UAE relocation',
+      to: '/locations/dubai/',
+    },
+  ];
+  const beat4Right: CalloutCardItem[] = [
+    {
+      num: '03',
+      title: 'Pay On Approval',
+      subtitle: 'Fixed quotes • 10-day fix guarantee',
+      to: '/pricing/',
+    },
+    {
+      num: '04',
+      title: 'Get a Free Demo',
+      subtitle: 'See a working sample before you pay',
+      to: '/free-demo/',
+    },
+  ];
 
   return (
     <>
@@ -145,83 +355,42 @@ export const Hero: React.FC<HeroProps> = () => {
             </a>
           </div>
 
-          {/* Mobile Story Card 1: 3 Core Service Blocks */}
+          {/* Mobile Card 1: 4 Callout Capabilities */}
           <div className="w-full text-left p-5 rounded-2xl bg-surface-1/90 border border-white/[0.08] mb-4">
             <span className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase block mb-1.5">
-              01 / WHAT I BUILD
+              01 / AI PRODUCT ENGINEER
             </span>
             <h2 className="font-heading text-xl font-black text-white leading-tight mb-3">
               AI Product Engineer &amp; Agentic Workflow Architect
             </h2>
-            <div className="divide-y divide-white/[0.08] border-t border-white/[0.08]">
-              <Link to="/services/data-analytics-power-bi/" className="py-2.5 flex items-baseline gap-3 group">
-                <span className="font-mono text-xs font-bold text-accent">01</span>
-                <div>
-                  <h3 className="font-heading text-xs font-bold text-white uppercase group-hover:text-accent">
-                    Data Analytics
-                  </h3>
-                  <p className="text-[11px] text-brand-secondary mt-0.5">
-                    Power BI, SQL, Excel KPI dashboards that replace manual reporting.
-                  </p>
-                </div>
-              </Link>
-              <Link to="/services/workflow-automation-n8n/" className="py-2.5 flex items-baseline gap-3 group">
-                <span className="font-mono text-xs font-bold text-accent">02</span>
-                <div>
-                  <h3 className="font-heading text-xs font-bold text-white uppercase group-hover:text-accent">
-                    AI Automation and Agentic AI
-                  </h3>
-                  <p className="text-[11px] text-brand-secondary mt-0.5">
-                    n8n, Make, Zapier, AI receptionists, and chatbots that cut manual workload by 30 to 60 percent.
-                  </p>
-                </div>
-              </Link>
-              <Link to="/services/custom-wordpress-development/" className="py-2.5 flex items-baseline gap-3 group">
-                <span className="font-mono text-xs font-bold text-accent">03</span>
-                <div>
-                  <h3 className="font-heading text-xs font-bold text-white uppercase group-hover:text-accent">
-                    WordPress and WooCommerce
-                  </h3>
-                  <p className="text-[11px] text-brand-secondary mt-0.5">
-                    Fast custom sites, Elementor builds, and stores with 40% faster page loads.
-                  </p>
-                </div>
-              </Link>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {[...beat2Left, ...beat2Right].map((item) => (
+                <CalloutCard key={item.num} item={item} align="left" />
+              ))}
             </div>
           </div>
 
-          {/* Mobile Story Card 2: Numbers Only Proof */}
+          {/* Mobile Card 2: Verified Numbers */}
           <div className="w-full text-left p-5 rounded-2xl bg-surface-1/90 border border-white/[0.08]">
             <span className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase block mb-1.5">
-              02 / REAL NUMBERS
+              02 / VERIFIED RESULTS
             </span>
-            <h2 className="font-heading text-xl font-black text-white leading-tight mb-4">
-              5+ YEARS. 1,200+ WORDPRESS PROJECTS.
-            </h2>
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="p-3 rounded-xl bg-bg border border-white/[0.08]">
-                <div className="font-heading text-xl font-black text-accent">1,200+</div>
-                <div className="font-mono text-[9px] tracking-widest text-brand-muted uppercase mt-0.5">WordPress Projects</div>
-              </div>
-              <div className="p-3 rounded-xl bg-bg border border-white/[0.08]">
-                <div className="font-heading text-xl font-black text-white">20</div>
-                <div className="font-mono text-[9px] tracking-widest text-brand-muted uppercase mt-0.5">n8n Projects</div>
-              </div>
-              <div className="p-3 rounded-xl bg-bg border border-white/[0.08]">
-                <div className="font-heading text-xl font-black text-white">5+</div>
-                <div className="font-mono text-[9px] tracking-widest text-brand-muted uppercase mt-0.5">Years Experience</div>
-              </div>
-              <div className="p-3 rounded-xl bg-bg border border-white/[0.08]">
-                <div className="font-heading text-xl font-black text-accent">40%</div>
-                <div className="font-mono text-[9px] tracking-widest text-brand-muted uppercase mt-0.5">Faster Page Loads</div>
-              </div>
+              {[...beat3Left, ...beat3Right].map((item) => (
+                <div key={item.num} className="p-3 rounded-xl bg-bg border border-white/[0.08]">
+                  <div className="font-heading text-xl font-black text-accent">{item.accentValue}</div>
+                  <div className="font-mono text-[9px] tracking-widest text-brand-muted uppercase mt-0.5">
+                    {item.title}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* ================================================================= */}
-      {/* DESKTOP HERO (>= 1024px): 4-Beat Scroll-Choreographed Stage       */}
+      {/* DESKTOP HERO (>= 1024px): Beat 1 Untouched + Centered Callouts    */}
       {/* ================================================================= */}
       <section
         ref={containerRef}
@@ -230,9 +399,9 @@ export const Hero: React.FC<HeroProps> = () => {
           mouseX.set(0);
           mouseY.set(0);
         }}
-        className="hidden lg:block relative h-[420vh] w-full bg-[#080808] border-b border-white/[0.08]"
+        className="hidden lg:block relative h-[430vh] w-full bg-[#080808] border-b border-white/[0.08]"
       >
-        <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-between pt-24 pb-10 [perspective:1200px]">
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-between pt-24 pb-8 [perspective:1200px]">
           {/* Architectural Grid & Warm Yellow Ambient Glow */}
           <div
             aria-hidden="true"
@@ -241,10 +410,10 @@ export const Hero: React.FC<HeroProps> = () => {
           <motion.div
             aria-hidden="true"
             style={{ x: glowX, y: glowY }}
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-accent/[0.10] blur-[150px]"
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-accent/[0.11] blur-[150px]"
           />
 
-          {/* BEAT 1: FULL GRADIENT HEADING + INTRO BOTTOM BAR (SCROLL = 0) */}
+          {/* BEAT 1: ORIGINAL "Hi, I'm Sheharyar" UNTOUCHED */}
           <motion.div
             style={{ opacity: beat1Opacity, y: beat1Y, pointerEvents: beat1Events as any }}
             className="relative z-10 w-full max-w-[1440px] mx-auto px-10 flex-1 flex flex-col justify-between will-change-[transform,opacity]"
@@ -294,11 +463,10 @@ export const Hero: React.FC<HeroProps> = () => {
             </div>
           </motion.div>
 
-          {/* CENTER -> RIGHT -> LEFT -> CENTER ZOOM-OUT PORTRAIT (z-30) */}
+          {/* CENTERED REAL PORTRAIT (NEVER SLIDES LEFT/RIGHT) */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center">
             <motion.div
               style={{
-                x: portraitX,
                 scale: portraitScale,
                 opacity: portraitOpacity,
                 rotateY: leanRotateY,
@@ -320,179 +488,92 @@ export const Hero: React.FC<HeroProps> = () => {
             </motion.div>
           </div>
 
-          {/* BEAT 2: 3 CORE SERVICE BLOCKS (LEFT SIDE, PORTRAIT ON RIGHT) */}
+          {/* BEAT 2: "AI PRODUCT ENGINEER" BEHIND + 4 ANIMATED SERVICE CALLOUTS */}
           <motion.div
-            style={{ opacity: beat2Opacity, x: beat2X, pointerEvents: beat2Events as any }}
-            className="absolute inset-0 z-20 flex items-center pt-24 pb-12 pointer-events-none will-change-[transform,opacity]"
+            style={{ opacity: beat2Opacity, pointerEvents: beat2Events as any }}
+            className="absolute inset-0 z-20 pt-24 pb-12 will-change-opacity"
           >
-            <div className="max-w-7xl w-full mx-auto px-10 grid grid-cols-12">
-              <div className="col-span-6 text-left max-h-[calc(100svh-128px)] flex flex-col justify-center">
-                <span className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase block mb-2">
-                  01 / AI PRODUCT ENGINEER &amp; AGENTIC WORKFLOW ARCHITECT
-                </span>
-                <h1 className="font-heading text-[clamp(1.65rem,3.3vh,2.55rem)] font-black text-white tracking-tight leading-[1.06] mb-3">
-                  AI Product Engineer &amp; <span className="text-accent">Agentic Workflow Architect.</span>
-                </h1>
-                <p className="text-[clamp(0.76rem,1.45vh,0.92rem)] text-brand-secondary leading-relaxed mb-4 max-w-xl">
-                  Complete AI products, agentic workflows, voice AI agents, RAG chatbots, data
-                  analytics, and WordPress and WooCommerce systems for agencies and businesses.
-                </p>
-                <div className="divide-y divide-white/[0.1] border-t border-b border-white/[0.1]">
-                  <Link
-                    to="/services/data-analytics-power-bi/"
-                    className="py-[clamp(0.5rem,1.2vh,0.85rem)] flex items-baseline gap-3.5 group"
-                  >
-                    <span className="font-mono text-sm font-bold text-accent shrink-0">01</span>
-                    <div>
-                      <h3 className="font-heading text-base font-bold text-white uppercase group-hover:text-accent transition-colors">
-                        Data Analytics (Power BI, SQL, Excel)
-                      </h3>
-                      <p className="text-sm text-brand-secondary mt-0.5 leading-snug">
-                        Interactive KPI dashboards and SQL reporting built to replace manual spreadsheets.
-                      </p>
-                    </div>
-                  </Link>
-                  <Link
-                    to="/services/workflow-automation-n8n/"
-                    className="py-[clamp(0.5rem,1.2vh,0.85rem)] flex items-baseline gap-3.5 group"
-                  >
-                    <span className="font-mono text-sm font-bold text-accent shrink-0">02</span>
-                    <div>
-                      <h3 className="font-heading text-base font-bold text-white uppercase group-hover:text-accent transition-colors">
-                        AI Automation and Agentic AI (n8n, Make, Zapier, voice agents)
-                      </h3>
-                      <p className="text-sm text-brand-secondary mt-0.5 leading-snug">
-                        Workflows, AI receptionists, and chatbots that cut manual workload by 30 to 60 percent.
-                      </p>
-                    </div>
-                  </Link>
-                  <Link
-                    to="/services/custom-wordpress-development/"
-                    className="py-[clamp(0.5rem,1.2vh,0.85rem)] flex items-baseline gap-3.5 group"
-                  >
-                    <span className="font-mono text-sm font-bold text-accent shrink-0">03</span>
-                    <div>
-                      <h3 className="font-heading text-base font-bold text-white uppercase group-hover:text-accent transition-colors">
-                        WordPress and WooCommerce
-                      </h3>
-                      <p className="text-sm text-brand-secondary mt-0.5 leading-snug">
-                        Clean Elementor sites, custom plugins, and stores with 40% faster page loads.
-                      </p>
-                    </div>
-                  </Link>
-                </div>
-              </div>
+            {/* Giant Background Headline behind shoulders */}
+            <div className="w-full max-w-[1440px] mx-auto px-8 text-center pt-5">
+              <h1 className="font-heading font-black uppercase tracking-tight leading-[0.95] whitespace-nowrap select-none text-[clamp(3.2rem,6.9vw,6.8rem)] bg-gradient-to-r from-[#646973] via-[#d7e2ea] to-accent bg-clip-text text-transparent">
+                AI Product Engineer
+                <span className="sr-only"> &amp; Agentic Workflow Architect</span>
+              </h1>
             </div>
-          </motion.div>
 
-          {/* BEAT 3: NUMBERS-ONLY PROOF (RIGHT SIDE, PORTRAIT LEFT) */}
-          <motion.div
-            style={{ opacity: beat3Opacity, x: beat3X, pointerEvents: beat3Events as any }}
-            className="absolute inset-0 z-20 flex items-center pt-24 pb-12 pointer-events-none will-change-[transform,opacity]"
-          >
-            <div className="max-w-7xl w-full mx-auto px-10 grid grid-cols-12">
-              <div className="col-start-7 col-span-6 text-left max-h-[calc(100svh-128px)] flex flex-col justify-center">
-                <span className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase block mb-2">
-                  02 / VERIFIED NUMBERS
-                </span>
-                <h2 className="font-heading text-[clamp(1.75rem,3.6vh,2.75rem)] font-black text-white tracking-tight leading-[1.04] mb-3">
-                  BUILT TO CUT MANUAL WORK &amp; <span className="text-accent">SHIP FASTER.</span>
-                </h2>
-                <p className="text-[clamp(0.78rem,1.5vh,0.95rem)] text-brand-secondary leading-relaxed mb-5">
-                  Over 5+ years delivering for businesses in the US, UK, Dubai, Canada, Australia,
-                  and Europe. Manual workload cut by 30 to 60 percent and up to 30% organic traffic
-                  growth on optimized sites.
-                </p>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-4 rounded-2xl bg-surface-1/90 border border-white/[0.1]">
-                    <div className="font-heading text-3xl font-black text-accent">1,200+</div>
-                    <div className="font-mono text-[10px] tracking-widest text-brand-muted uppercase mt-1">WordPress Projects</div>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-surface-1/90 border border-white/[0.1]">
-                    <div className="font-heading text-3xl font-black text-white">20</div>
-                    <div className="font-mono text-[10px] tracking-widest text-brand-muted uppercase mt-1">n8n Projects</div>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-surface-1/90 border border-white/[0.1]">
-                    <div className="font-heading text-3xl font-black text-white">5+</div>
-                    <div className="font-mono text-[10px] tracking-widest text-brand-muted uppercase mt-1">Years Experience</div>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-surface-1/90 border border-white/[0.1]">
-                    <div className="font-heading text-3xl font-black text-accent">40%</div>
-                    <div className="font-mono text-[10px] tracking-widest text-brand-muted uppercase mt-1">Faster Page Loads</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+            {/* Animated Glowing Amber SVG Leader Lines */}
+            <AnimatedCalloutLines progress={beat2LineProgress} idPrefix="beat2" />
 
-          {/* BEAT 4: TEXT TUCKS BEHIND CENTER ZOOMING-OUT PORTRAIT (z-10) */}
-          <motion.div
-            style={{ opacity: beat4Opacity, scale: beat4Scale, pointerEvents: beat4Events as any }}
-            className="absolute inset-0 z-10 flex items-center pointer-events-none will-change-[transform,opacity]"
-          >
-            <div className="max-w-7xl w-full mx-auto px-10 grid grid-cols-12 gap-6 items-center">
-              <motion.div
-                style={{ x: beat4LeftX }}
-                className="col-span-4 text-left bg-surface-1/80 backdrop-blur-md p-6 rounded-2xl border border-white/[0.08] will-change-transform"
-              >
-                <span className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase block mb-2">
-                  03 / WHITE LABEL &amp; DUBAI
-                </span>
-                <h3 className="font-heading text-2xl font-black text-white mb-2">
-                  YOUR AGENCY SELLS. I BUILD.
-                </h3>
-                <p className="text-sm text-brand-secondary leading-relaxed">
-                  White label WordPress, WooCommerce, and AI automation under NDA. Open to remote
-                  work worldwide and relocation to Dubai, UAE.
-                </p>
-                <div className="mt-4 pt-3 border-t border-white/[0.08] font-mono text-[11px]">
-                  <Link to="/locations/dubai/" className="text-accent hover:underline">
-                    See Dubai, UAE availability
-                  </Link>
-                </div>
+            {/* 4 Corner Frosted-Glass Callout Cards */}
+            <div className="absolute inset-x-0 top-[29%] bottom-[13%] max-w-[1320px] mx-auto px-8 xl:px-12 flex items-center justify-between pointer-events-none z-40">
+              <motion.div style={{ x: beat2LeftX }} className="w-[265px] xl:w-[300px] h-full flex flex-col justify-between py-4">
+                <CalloutCard item={beat2Left[0]} align="left" />
+                <CalloutCard item={beat2Left[1]} align="left" />
               </motion.div>
-
-              <div className="col-span-4" />
-
-              <motion.div
-                style={{ x: beat4RightX }}
-                className="col-span-4 justify-self-end max-w-[380px] text-left bg-surface-1/80 backdrop-blur-md p-6 rounded-2xl border border-white/[0.08] will-change-transform"
-              >
-                <span className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase block mb-2">
-                  04 / NEXT STEP
-                </span>
-                <h3 className="font-heading text-2xl font-black text-white mb-2">
-                  GET A FREE DEMO.
-                </h3>
-                <p className="text-sm text-brand-secondary leading-relaxed mb-4">
-                  See a working dashboard, n8n workflow, AI receptionist, or WordPress sample before
-                  you pay. Pay on approval with a 10-day guarantee.
-                </p>
-                <div className="flex flex-wrap gap-2.5">
-                  <Link
-                    to="/free-demo/"
-                    className="px-5 py-2.5 rounded-full bg-accent text-black hover:bg-white transition-all font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5"
-                  >
-                    <span>Get a free demo</span>
-                    <ArrowRight size={13} />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={scrollToWork}
-                    className="px-5 py-2.5 rounded-full bg-surface-2 text-white border border-white/15 hover:border-accent transition-all font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <span>See Work</span>
-                    <ArrowDown size={13} />
-                  </button>
-                </div>
+              <motion.div style={{ x: beat2RightX }} className="w-[265px] xl:w-[300px] h-full flex flex-col justify-between py-4">
+                <CalloutCard item={beat2Right[0]} align="right" />
+                <CalloutCard item={beat2Right[1]} align="right" />
               </motion.div>
             </div>
           </motion.div>
 
-          {/* Bottom Scroll Indicator */}
-          <div className="relative z-40 w-full max-w-7xl mx-auto px-10 flex items-center justify-between text-[10px] font-mono tracking-[0.2em] text-brand-muted uppercase">
-            <span>SCROLL TO EXPLORE STORY</span>
-            <span className="text-accent">SHEHARYAR SIRAJ</span>
+          {/* BEAT 3: "VERIFIED RESULTS" BEHIND + 4 ANIMATED NUMBER CALLOUTS */}
+          <motion.div
+            style={{ opacity: beat3Opacity, pointerEvents: beat3Events as any }}
+            className="absolute inset-0 z-20 pt-24 pb-12 will-change-opacity"
+          >
+            <div className="w-full max-w-[1440px] mx-auto px-8 text-center pt-5">
+              <p className="font-heading font-black uppercase tracking-tight leading-[0.95] whitespace-nowrap select-none text-[clamp(3.2rem,7.2vw,7.1rem)] bg-gradient-to-r from-[#646973] via-[#d7e2ea] to-accent bg-clip-text text-transparent">
+                Verified Results
+              </p>
+            </div>
+
+            <AnimatedCalloutLines progress={beat3LineProgress} idPrefix="beat3" />
+
+            <div className="absolute inset-x-0 top-[29%] bottom-[13%] max-w-[1320px] mx-auto px-8 xl:px-12 flex items-center justify-between pointer-events-none z-40">
+              <motion.div style={{ x: beat3LeftX }} className="w-[265px] xl:w-[300px] h-full flex flex-col justify-between py-4">
+                <CalloutCard item={beat3Left[0]} align="left" />
+                <CalloutCard item={beat3Left[1]} align="left" />
+              </motion.div>
+              <motion.div style={{ x: beat3RightX }} className="w-[265px] xl:w-[300px] h-full flex flex-col justify-between py-4">
+                <CalloutCard item={beat3Right[0]} align="right" />
+                <CalloutCard item={beat3Right[1]} align="right" />
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* BEAT 4: "LET'S BUILD" BEHIND + 4 ANIMATED ACTION CALLOUTS */}
+          <motion.div
+            style={{ opacity: beat4Opacity, pointerEvents: beat4Events as any }}
+            className="absolute inset-0 z-20 pt-24 pb-12 will-change-opacity"
+          >
+            <div className="w-full max-w-[1440px] mx-auto px-8 text-center pt-5">
+              <p className="font-heading font-black uppercase tracking-tight leading-[0.95] whitespace-nowrap select-none text-[clamp(3.6rem,7.8vw,7.6rem)] bg-gradient-to-r from-[#646973] via-[#d7e2ea] to-accent bg-clip-text text-transparent">
+                Let&apos;s Build
+              </p>
+            </div>
+
+            <AnimatedCalloutLines progress={beat4LineProgress} idPrefix="beat4" />
+
+            <div className="absolute inset-x-0 top-[29%] bottom-[13%] max-w-[1320px] mx-auto px-8 xl:px-12 flex items-center justify-between pointer-events-none z-40">
+              <motion.div style={{ x: beat4LeftX }} className="w-[265px] xl:w-[300px] h-full flex flex-col justify-between py-4">
+                <CalloutCard item={beat4Left[0]} align="left" />
+                <CalloutCard item={beat4Left[1]} align="left" />
+              </motion.div>
+              <motion.div style={{ x: beat4RightX }} className="w-[265px] xl:w-[300px] h-full flex flex-col justify-between py-4">
+                <CalloutCard item={beat4Right[0]} align="right" />
+                <CalloutCard item={beat4Right[1]} align="right" />
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Bottom Micro Status Bar */}
+          <div className="relative z-40 w-full max-w-[1440px] mx-auto px-10 flex items-center justify-between text-[10px] font-mono tracking-[0.2em] text-brand-muted uppercase">
+            <span>↓ SCROLL TO EXPLORE</span>
+            <span className="inline-flex items-center gap-2 text-white/80">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              OPEN TO DUBAI, UAE &amp; REMOTE
+            </span>
           </div>
         </div>
       </section>
