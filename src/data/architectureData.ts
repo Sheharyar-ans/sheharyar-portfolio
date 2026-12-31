@@ -113,9 +113,9 @@ export const ARCHITECTURE_GUIDES: Record<string, ArchitectureGuide> = {
         id: 'problem-space',
         title: 'The Production Trap: Why Loose ReAct Agent Loops Fail in the Enterprise',
         subheading: 'Moving Beyond Non-Deterministic Prompt Chains and Unguarded Tool Execution',
-        content: `When artificial intelligence transitions from conversational demos to transactional enterprise production, the greatest liability is stochastic uncertainty. Traditional autonomous agent architectures—such as vanilla ReAct (Reason + Act) loops or AutoGPT-style prompt-driven agents—rely on the Large Language Model to simultaneously decide *what to do*, *in what sequence*, and *when an objective is complete*.
+        content: `When artificial intelligence transitions from conversational demos to transactional enterprise production, the greatest liability is stochastic uncertainty. Traditional autonomous agent architectures, such as vanilla ReAct (Reason + Act) loops or AutoGPT-style prompt-driven agents, rely on the Large Language Model to simultaneously decide *what to do*, *in what sequence*, and *when an objective is complete*.
 
-In high-stakes enterprise workflows—such as financial settlements, ERP record updates, medical triage, or automated phone ordering—this non-deterministic orchestration yields catastrophic edge failures:
+In high-stakes enterprise workflows, such as financial settlements, ERP record updates, medical triage, or automated phone ordering, this non-deterministic orchestration yields catastrophic edge failures:
 1. **Loop Degeneration & Cascading Failures**: When a downstream API returns a minor network timeout or unexpected status 429, unconstrained LLMs hallucinate corrective tool arguments, re-triggering non-idempotent endpoints multiple times.
 2. **State Amnesia on Process Crash**: In-memory prompt contexts vanish if the host container restarts mid-transaction, leaving distributed systems in an indeterminate, corrupted half-executed state.
 3. **Absence of Transactional Isolation**: Without ACID database locks and explicit state gates, two concurrent agent instances can execute colliding modifications against the same user entity or warehouse inventory.

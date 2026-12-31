@@ -98,8 +98,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/pricing') {
     return {
-      title: 'AI Automation, Voice AI and Data Analytics Pricing | Sheharyar Siraj',
-      description: 'Transparent USD starting prices for AI voice receptionists, n8n workflows, RAG chatbots, SaaS MVPs, Power BI dashboards, Excel automation, and WordPress. Free demo first, pay on approval.',
+      title: 'AI Automation, Voice AI & Data Pricing | Sheharyar Siraj',
+      description: 'Starting USD prices for AI voice receptionists, n8n workflows, RAG chatbots, SaaS MVPs, Power BI, Excel automation, and WordPress. Free demo first.',
       canonical: 'https://sheharyarsiraj.com/pricing/',
       schema,
     };
@@ -107,8 +107,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/services') {
     return {
-      title: 'AI Product Engineering, Agentic Automation & Data Analytics Services | Sheharyar Siraj',
-      description: 'AI product engineering, agentic workflow automation, voice AI receptionists, RAG chatbots, MCP servers, WhatsApp automation, Power BI dashboards, SQL, Excel automation, and WordPress services.',
+      title: 'AI Engineering, n8n & Data Analytics Services | Sheharyar',
+      description: 'AI product engineering, n8n workflow automation, voice AI receptionists, RAG chatbots, MCP servers, Power BI, Excel automation, and WordPress.',
       canonical: 'https://sheharyarsiraj.com/services/',
       schema,
     };
@@ -252,8 +252,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/blog') {
     return {
-      title: 'AI Agents, n8n Automation, Power BI & Data Analytics Guides | Sheharyar Siraj',
-      description: 'Practical guides on AI agents, n8n vs Zapier vs Make, WhatsApp AI chatbots, AI receptionists, Power BI dashboards, Excel automation, and WordPress costs.',
+      title: 'AI Agents, n8n, Power BI & WordPress Guides | Sheharyar',
+      description: 'Practical guides on AI agents, n8n vs Zapier vs Make, WhatsApp chatbots, AI receptionists, Power BI dashboards, Excel automation, and WordPress.',
       canonical: 'https://sheharyarsiraj.com/blog/',
       schema,
     };
@@ -317,8 +317,8 @@ export function getRouteMetadata(url: string) {
 
   if (cleanUrl === '/about') {
     return {
-      title: 'About Sheharyar Siraj | AI Product Engineer, Agentic Workflow Architect & Data Analyst',
-      description: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst delivering AI products, agentic workflows, voice AI agents, Power BI dashboards, SQL reporting, and Excel automation.',
+      title: 'About Sheharyar Siraj | AI Engineer & Data Analyst',
+      description: 'AI Product Engineer, Agentic Workflow Architect & Data Analyst shipping AI agents, n8n workflows, Power BI dashboards, SQL, and Excel automation.',
       canonical: 'https://sheharyarsiraj.com/about/',
       schema,
     };

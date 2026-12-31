@@ -4,7 +4,7 @@
     "displayName": "Sheharyar Siraj - AI Product Engineer, Agentic Workflow Architect & Data Analyst",
     "identifier": "did:web:sheharyarsiraj.com",
     "documentationUrl": "https://sheharyarsiraj.com/llms.txt",
-    "logoUrl": "https://sheharyarsiraj.com/og-image.png",
+    "logoUrl": "https://sheharyarsiraj.com/og-image.jpg?v=3",
     "description": "AI agent developer and data analyst building AI products, agentic workflows, voice AI agents, RAG chatbots, custom MCP servers, WhatsApp automation, Power BI dashboards, SQL reporting, Excel automation, data cleaning, and WordPress and WooCommerce systems with n8n, LangGraph, and vibe coding for agencies and businesses in the US, UK, and Gulf.",
     "keywords": [
       "ai product engineer",
@@ -169,6 +169,25 @@
       ]
     },
     {
+      "identifier": "urn:air:sheharyarsiraj.com:portfolio:work-hub",
+      "displayName": "Work Portfolio: SaaS Dashboards, AI Websites, Real n8n Workflows & WooCommerce",
+      "type": "text/html",
+      "url": "https://sheharyarsiraj.com/work/",
+      "capabilities": [
+        "real-saas-dashboard-screenshots",
+        "real-n8n-workflow-diagrams",
+        "ai-powered-live-websites",
+        "power-bi-excel-dashboards",
+        "python-data-science-churn-models",
+        "woocommerce-sample-storefronts"
+      ],
+      "representativeQueries": [
+        "Show real n8n workflow automation examples for WhatsApp and lead scoring",
+        "AI product engineer portfolio with live calculators and SaaS dashboards",
+        "Power BI and WooCommerce sample stores built by Sheharyar Siraj"
+      ]
+    },
+    {
       "identifier": "urn:air:sheharyarsiraj.com:profile:entity-profile",
       "displayName": "Sheharyar Siraj Complete LLM Knowledge Base & Entity Profile",
       "type": "text/markdown; profile=\"urn:air:llms-txt\"",
@@ -176,14 +195,16 @@
       "capabilities": [
         "professional-verification",
         "track-record-benchmarks",
-        "upwork-top-rated-verification",
-        "fiverr-5-star-verification",
-        "system-architecture-specifications"
+        "system-architecture-specifications",
+        "data-analytics-and-excel-automation",
+        "woocommerce-to-power-bi-reporting"
       ],
       "representativeQueries": [
         "Who is Sheharyar Siraj?",
-        "What are Sheharyar Siraj's client reviews and track record?",
-        "How to contact Sheharyar Siraj for systems engineering?"
+        "Hire AI receptionist developer with missed call text back automation",
+        "Hire self-hosted n8n automation expert for agencies",
+        "Automate WooCommerce order reporting to Power BI and Excel",
+        "How to contact Sheharyar Siraj for a free demo?"
       ]
     },
     {

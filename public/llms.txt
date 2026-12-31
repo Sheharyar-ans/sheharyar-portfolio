@@ -54,6 +54,16 @@
 - [Excel to Power BI: when to switch](https://sheharyarsiraj.com/blog/excel-to-power-bi-when-to-switch/)
 - [WhatsApp AI chatbot for real estate leads](https://sheharyarsiraj.com/blog/whatsapp-ai-chatbot-for-real-estate-leads/)
 
+## Portfolio & Real Builds (/work/)
+
+- [Work Portfolio Hub](https://sheharyarsiraj.com/work/): Full portfolio across 6 categories with honest labels (Product Build, Portfolio Build, Internship Project, Sample build, Website Build)
+- [SaaS & AI Products](https://sheharyarsiraj.com/work/saas-products/): 11 self-built business apps and offline dashboards including BookLedger 2027, ClientPulse 2027, CleanFlow 2027, SalonPulse 2027, PayGrid 2027, FlipLedger 2027, BuildCost 2027, StayHost 2027, RentRoll 2027, StockBar 2027, and Local Service SaaS Boilerplate
+- [AI-Powered Websites](https://sheharyarsiraj.com/work/ai-websites/): Live AI-built web apps including sheharyarsiraj.com, GulfCalc (gulfcalc.tech), TenantNotice (tenantnotice.online), AIO Calculator (aio-calculator.com), Strata Build 3D, and Lumiere Dental Studio (Sample build)
+- [AI Automation & Real n8n Workflows](https://sheharyarsiraj.com/work/ai-automation/): Real sanitized n8n node diagrams for 24/7 WhatsApp AI support router, AI lead scoring and outreach, autonomous WordPress blog engine, Google Drive to Pinecone RAG pipeline, and dental AI voice receptionist
+- [Dashboards & Excel](https://sheharyarsiraj.com/work/dashboards/): Power BI executive dashboards, Excel financial KPI models, marketing BI, and cloud migration governance
+- [Data Science & ML](https://sheharyarsiraj.com/work/data-science/): Python churn prediction models, GA4 Bayesian A/B testing, NLP resume matching, and competitor pricing pipelines
+- [WordPress & WooCommerce](https://sheharyarsiraj.com/work/websites/): Full-page WooCommerce Sample builds (Al-Malik Oud House Dubai, Thames & Ember Coffee UK, Verdant Botanics Skincare US) plus business websites
+
 ## Sitemap
 
 - [XML Sitemap](https://sheharyarsiraj.com/sitemap.xml): Indexable pages

@@ -26,20 +26,34 @@ Allow: /
 User-agent: Yandex
 Allow: /
 
-# Generative AI & LLM Search Agents
-User-agent: GPTBot
+# Generative AI Search & Discovery Crawlers
+# Search-citability crawlers (ChatGPT Search, Claude Search, Perplexity, Apple, Google)
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: Claude-SearchBot
 Allow: /
 
-User-agent: anthropic-ai
+User-agent: Claude-User
 Allow: /
 
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Model Training Crawlers (permitted for open discovery)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Google-Extended

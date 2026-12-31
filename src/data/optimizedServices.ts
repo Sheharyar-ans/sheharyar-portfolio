@@ -440,6 +440,10 @@ export const OPTIMIZED_SUB_SERVICES: Record<string, SubServiceData> = {
     faqCapsule: 'Practical answers on n8n hosting, Zapier migration, security, and error alerts.',
     faqs: [
       {
+        question: 'Do you set up self-hosted n8n automation to cut monthly Zapier costs?',
+        answer: 'Yes. Self-hosted n8n runs on your own VPS with predictable flat hosting cost, so high-volume lead follow-up, CRM sync, and webhook pipelines stop triggering rising per-task fees.',
+      },
+      {
         question: 'Can you migrate my Zapier or Make.com scenarios to n8n?',
         answer: 'Yes. I review your active scenarios, rebuild the logic cleanly in n8n, test every branch with sample data, and switch over only after your approval.',
       },
@@ -530,6 +534,10 @@ export const OPTIMIZED_SUB_SERVICES: Record<string, SubServiceData> = {
       {
         question: 'Can it connect to my existing business phone number?',
         answer: 'Yes. You can forward unanswered or after-hours calls from your current number to the AI receptionist line without changing your public phone number.',
+      },
+      {
+        question: 'Can the AI receptionist handle missed call text-back automation?',
+        answer: 'Yes. If a caller hangs up before answering or during peak hours, Twilio and n8n automatically send a polite SMS or WhatsApp message with your booking link so the lead is not lost.',
       },
       {
         question: 'Can I hear a test call before paying?',
@@ -982,6 +990,10 @@ export const OPTIMIZED_SUB_SERVICES: Record<string, SubServiceData> = {
       {
         question: 'Can you speed up my existing slow WooCommerce site?',
         answer: 'Yes. I audit your database, cart fragments, images, plugins, and caching rules to deliver faster shop and product pages without breaking checkout.',
+      },
+      {
+        question: 'Can you automate WooCommerce reporting to Power BI or Excel?',
+        answer: 'Yes. I connect the WooCommerce REST API to Power BI, Excel Power Query, or n8n so daily orders, refunds, and SKU margins refresh automatically with zero manual CSV exports.',
       },
       {
         question: 'Can you migrate my store from another platform?',

@@ -1190,7 +1190,7 @@ const MANUAL_WORK_ITEMS: WorkItem[] = [
     faqs: [
       {
         question: 'Can you connect this dental site directly to an AI voice receptionist?',
-        answer: 'Yes. Online booking forms and clinic phone numbers can route seamlessly into a Vapi/Twilio AI receptionist and WhatsApp reminder flow.'
+        answer: 'Yes. Online booking forms and clinic phone numbers can route directly into a Vapi/Twilio AI receptionist and WhatsApp reminder flow.'
       },
       {
         question: 'Can you customize it in WordPress for my clinic?',
