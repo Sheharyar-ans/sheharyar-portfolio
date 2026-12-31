@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink, Maximize2 } from 'lucide-react';
 import { BuildLabel, WorkItem } from '../../data/workCatalog';
 
 const LABEL_STYLES: Record<BuildLabel, string> = {
@@ -17,6 +17,11 @@ interface WorkCardProps {
 }
 
 export const WorkCard: React.FC<WorkCardProps> = ({ item, onPreview }) => {
+  const isFullPageScroll =
+    item.category === 'websites' ||
+    item.image.includes('/assets/images/portfolio/') ||
+    item.image.includes('/assets/images/work/woo-');
+
   const href = item.publishPage
     ? `/work/${item.category}/${item.slug}/`
     : `/work/${item.category}/`;
@@ -31,8 +36,18 @@ export const WorkCard: React.FC<WorkCardProps> = ({ item, onPreview }) => {
           height={675}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+          className={
+            isFullPageScroll
+              ? 'w-full h-full object-cover object-top transition-[object-position] duration-[3200ms] ease-linear group-hover:object-bottom'
+              : 'w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500'
+          }
         />
+        {isFullPageScroll && (
+          <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 absolute bottom-2 right-2 px-2 py-1 rounded-md bg-black/80 border border-white/20 text-[9px] font-mono text-white inline-flex items-center gap-1">
+            <Maximize2 size={10} className="text-accent" />
+            <span>Scroll preview</span>
+          </span>
+        )}
       </div>
 
       <div className="p-5 flex-1 flex flex-col justify-between gap-4 text-left">
@@ -69,7 +84,7 @@ export const WorkCard: React.FC<WorkCardProps> = ({ item, onPreview }) => {
 
           <div className="flex items-center justify-between text-xs font-mono font-bold text-accent">
             <span className="inline-flex items-center gap-1.5">
-              <span>{item.publishPage ? 'View problem & solution' : 'View in gallery'}</span>
+              <span>{item.publishPage ? 'View problem & solution' : 'Open full preview'}</span>
               <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
             </span>
             {item.githubUrl && (

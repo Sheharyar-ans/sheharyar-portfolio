@@ -278,6 +278,23 @@ export const App: React.FC = () => {
             element={<Navigate to="/work/saas-products/" replace />}
           />
 
+          <Route
+            path="/work/websites/usa-01-beauty-elite"
+            element={<Navigate to="/work/ai-websites/" replace />}
+          />
+          <Route
+            path="/work/websites/usa-01-beauty-elite/"
+            element={<Navigate to="/work/ai-websites/" replace />}
+          />
+          <Route
+            path="/work/websites/uk-06-ls-legal-solicitors"
+            element={<Navigate to="/work/ai-websites/" replace />}
+          />
+          <Route
+            path="/work/websites/uk-06-ls-legal-solicitors/"
+            element={<Navigate to="/work/ai-websites/" replace />}
+          />
+
           {/* Scalable Work Portfolio Hub, Categories & Individual Project Pages */}
           <Route
             path="/work"

@@ -1638,11 +1638,169 @@ const MANUAL_WORK_ITEMS: WorkItem[] = [
     };
   }),
 
-  // ================= WORDPRESS & WOOCOMMERCE (mapped from WORDPRESS_PROJECTS) =================
-  ...WORDPRESS_PROJECTS.map((w, idx) => {
-    const isFlagship = w.id === 'usa-01-beauty-elite' || w.id === 'uk-06-ls-legal-solicitors';
-    const featuredIds = ['usa-01-beauty-elite', 'ae-01-royal-fitout', 'uk-06-ls-legal-solicitors'];
-    const featuredPos = featuredIds.indexOf(w.id);
+  // ================= WORDPRESS & WOOCOMMERCE (3 new WooCommerce sample builds + deduplicated WP gallery) =================
+  {
+    slug: 'woo-dubai-oud-house',
+    category: 'websites',
+    title: 'Al-Malik Oud House: Dubai Luxury Oud WooCommerce Store (Sample Build)',
+    shortTitle: 'Al-Malik Oud Dubai',
+    badge: 'WOOCOMMERCE • DUBAI • LUXURY OUD',
+    buildLabel: 'Sample build',
+    image: '/assets/images/work/woo-dubai-oud-house.webp',
+    imageAlt: 'Full-page WooCommerce storefront design for Al-Malik Oud House in Dubai featuring scent note pyramids, 2ml sample vial toggle, and Tabby/Tamara checkout',
+    shortDesc: 'Full-page WooCommerce luxury fragrance concept for Dubai featuring bilingual EN/AR RTL UX, note pyramids, longevity meters, 2ml try-first vials, and Tabby/Tamara BNPL cues.',
+    tools: ['WooCommerce', 'WordPress', 'EN/AR RTL', 'Tabby / Tamara', 'WhatsApp Sync'],
+    featuredOrder: 1,
+    publishPage: true,
+    schemaType: 'CreativeWork',
+    metaTitle: 'Dubai Oud WooCommerce Store Sample | Sheharyar Siraj',
+    metaDescription: 'Sample build: full-page WooCommerce concept for a Dubai luxury oud store with scent note pyramids, 2ml sample vial flow, RTL layout, and BNPL checkout.',
+    directAnswer: 'Al-Malik Oud House is a speculative WooCommerce Sample build designed after analyzing luxury Arabian fragrance UX gaps in Dubai, combining note pyramids, try-first 2ml sample vials, gifting add-ons, bilingual RTL layout, and Tabby/Tamara payment cues.',
+    problem: 'Luxury oud shoppers hesitate to spend AED 500+ online because they cannot smell the fragrance through a screen, and generic e-commerce templates ignore Arabic RTL reading habits, gifting wraps, and local BNPL options.',
+    solution: 'I designed a complete WooCommerce storefront concept featuring a dark volcanic gold identity, visual Top/Heart/Base note pyramid, longevity and sillage bars, bottle-size pricing pills, engraved gift-box option, and same-day Dubai delivery cues.',
+    architectureSummary: 'WooCommerce store structure built for bilingual EN/AR RTL switching, custom product tabs for note pyramids and intensity metrics, gift-wrap checkout fields, Apple Pay / Tabby / Tamara gateways, and n8n WhatsApp order updates.',
+    highlights: [
+      '2ml Try-First discovery vial paired with every full bottle to remove blind-buy risk',
+      'Visual Top, Heart, and Base note pyramid plus longevity and projection meters',
+      'Bottle-size selector pills (3ml Tola, 50ml, 100ml) replacing clunky dropdowns',
+      'Gift box, brass nameplate engraving, and same-day Dubai delivery messaging',
+      'Arabic and English RTL-ready navigation with Tabby, Tamara, and Apple Pay checkout cues'
+    ],
+    deliverables: [
+      'Full-Page WooCommerce Storefront UI Design',
+      'Sensory Product Page UX Structure',
+      'Bilingual RTL & Multi-Currency Layout Spec',
+      'Checkout, Gifting & WhatsApp Concierge Flow'
+    ],
+    outcomeNote: 'Honest build note: Speculative Sample build created after researching luxury Dubai oud store UX patterns. Not a paid client store.',
+    relatedServiceSlug: 'woocommerce-systems-architecture',
+    relatedServiceLabel: 'WooCommerce Developer',
+    faqs: [
+      {
+        question: 'Can you build a live WooCommerce oud or perfume store like this in Dubai?',
+        answer: 'Yes. I build custom WooCommerce stores with EN/AR RTL layouts, sample-vial add-ons, gift options, and local UAE payment gateways.'
+      },
+      {
+        question: 'Can Tabby, Tamara, and Apple Pay connect to WooCommerce?',
+        answer: 'Yes. Approved UAE merchant accounts integrate cleanly via official WooCommerce plugins.'
+      },
+      {
+        question: 'Is Al-Malik Oud House a real client?',
+        answer: 'No. It is clearly labeled Sample build to demonstrate WooCommerce design and conversion structure.'
+      }
+    ]
+  },
+  {
+    slug: 'woo-uk-coffee-roasters',
+    category: 'websites',
+    title: 'Thames & Ember: UK Specialty Coffee Subscription Store (Sample Build)',
+    shortTitle: 'Thames & Ember Coffee',
+    badge: 'WOOCOMMERCE • UK • SUBSCRIPTIONS',
+    buildLabel: 'Sample build',
+    image: '/assets/images/work/woo-uk-coffee-roasters.webp',
+    imageAlt: 'Full-page WooCommerce subscription storefront for Thames & Ember UK specialty coffee roasters featuring Subscribe & Save toggle and grind selectors',
+    shortDesc: 'Full-page UK specialty coffee WooCommerce concept with One-Time vs Subscribe & Save 15% toggle, inline grind and bag-size swatches, flavor filters, and skip/pause portal UX.',
+    tools: ['WooCommerce', 'Subscriptions', 'Stripe UK', 'Flavor Filters', 'WordPress'],
+    featuredOrder: 2,
+    publishPage: true,
+    schemaType: 'CreativeWork',
+    metaTitle: 'UK Coffee WooCommerce Store Sample | Sheharyar Siraj',
+    metaDescription: 'Sample build: full-page WooCommerce coffee subscription concept with Subscribe & Save toggle, grind selectors, flavor filters, and Royal Mail shipping cues.',
+    directAnswer: 'Thames & Ember Roasters is a speculative WooCommerce Sample build crafted for UK specialty coffee roasters, replacing clunky subscription dropdowns with segmented One-Time vs Subscribe & Save toggles, inline grind swatches, and self-service skip/pause messaging.',
+    problem: 'Specialty coffee buyers drop off when grind types, bag weights, and delivery frequencies hide inside confusing dropdown menus or when recurring plans feel hard to pause.',
+    solution: 'I created a warm London-roastery WooCommerce storefront putting an interactive Subscribe & Save 15% configurator, grind/bag/frequency pills, flavor-profile filters, and Royal Mail Tracked 48 trust cues front and center.',
+    architectureSummary: 'WooCommerce Subscriptions structure with tokenized Stripe/PayPal/Apple Pay billing, inline variation swatches, 3-day pre-roast reminder emails, and a friction-free My Account skip/pause/swap portal.',
+    highlights: [
+      'One-Time vs Subscribe & Save 15% segmented pricing toggle right above the fold',
+      'Inline Grind Type (Whole Bean, Espresso, Filter, Cafetiere, AeroPress) and Bag Size pills',
+      'Delivery frequency selector (Weekly, Every 2 Weeks, Monthly) with live price display',
+      '3-day renewal alert and self-service pause/skip portal to cut subscription churn',
+      'Flavour-profile origin filters and Free Royal Mail Tracked 48 UK trust bar'
+    ],
+    deliverables: [
+      'Full-Page WooCommerce Subscription Storefront UI',
+      'Interactive Subscribe & Save Configurator Layout',
+      'Origin & Flavour Filter Grid Design',
+      'Self-Service Customer Portal Spec'
+    ],
+    outcomeNote: 'Honest build note: Speculative Sample build created after researching UK specialty coffee WooCommerce UX patterns. Not a paid client store.',
+    relatedServiceSlug: 'woocommerce-systems-architecture',
+    relatedServiceLabel: 'WooCommerce Developer',
+    faqs: [
+      {
+        question: 'Can subscribers pause, skip, or swap beans themselves in WooCommerce?',
+        answer: 'Yes. Using WooCommerce Subscriptions with a tailored My Account view, customers manage deliveries in one click.'
+      },
+      {
+        question: 'Does this support Stripe UK, PayPal, and Apple Pay?',
+        answer: 'Yes. All three support tokenized recurring subscription payments in GBP.'
+      },
+      {
+        question: 'Can you add a coffee quiz that builds a tasting box?',
+        answer: 'Yes. A guided quiz can recommend matching origins and add the right grind directly to the cart.'
+      }
+    ]
+  },
+  {
+    slug: 'woo-us-botanical-skincare',
+    category: 'websites',
+    title: 'Verdant Botanics: US Clean Skincare WooCommerce Store (Sample Build)',
+    shortTitle: 'Verdant Botanics US',
+    badge: 'WOOCOMMERCE • US • CLEAN SKINCARE',
+    buildLabel: 'Sample build',
+    image: '/assets/images/work/woo-us-botanical-skincare.webp',
+    imageAlt: 'Full-page WooCommerce storefront for Verdant Botanics US organic skincare featuring routine quiz, INCI ingredient tags, and replenishment savings',
+    shortDesc: 'Full-page US organic botanical skincare WooCommerce concept featuring ingredient transparency, routine-builder quiz, Subscribe & Save replenishment, and Klarna/Afterpay cues.',
+    tools: ['WooCommerce', 'WordPress', 'Routine Quiz', 'Subscriptions', 'Klarna / Stripe'],
+    featuredOrder: 3,
+    publishPage: true,
+    schemaType: 'CreativeWork',
+    metaTitle: 'US Skincare WooCommerce Store Sample | Sheharyar Siraj',
+    metaDescription: 'Sample build: full-page WooCommerce organic skincare concept with INCI ingredient tags, routine quiz, replenishment subscriptions, and US express checkout.',
+    directAnswer: 'Verdant Botanics is a speculative WooCommerce Sample build modeled on US clean botanical skincare conversion needs, highlighting transparent INCI ingredients, USDA/vegan trust badges, a 45-second routine quiz, and 30/60-day replenishment savings.',
+    problem: 'US skincare shoppers rarely buy unfamiliar serums without clear ingredient proof, skin-type guidance, and easy refill savings, which leads to high bounce rates and low repeat orders.',
+    solution: 'I designed a calm sage-and-travertine WooCommerce storefront integrating a free-from trust bar, ingredient callouts right on product cards, a skin-concern routine quiz bundle module, and express US checkout cues.',
+    architectureSummary: 'WooCommerce store setup pairing custom product attribute tabs for INCI lists, bundle discounts from quiz outputs, 30/60-day replenishment subscriptions, and Stripe/Apple Pay/Klarna/Afterpay gateways.',
+    highlights: [
+      'Clean beauty trust bar highlighting USDA Organic, Cruelty-Free, Paraben-Free, and Vegan tags',
+      'Active botanical ingredient callouts shown directly beneath every product title',
+      'Interactive 3-step Routine Quiz module pairing cleansers, serums, and creams into bundles',
+      'One-time vs Subscribe & Save 15% pricing right inside the product grid',
+      'Free US shipping over $50 bar paired with Klarna, Afterpay, and Apple Pay checkout cues'
+    ],
+    deliverables: [
+      'Full-Page Clean Skincare WooCommerce UI',
+      'INCI Transparency & Product Grid Structure',
+      'Skin-Concern Routine Quiz Bundle Concept',
+      'Express US Checkout & Refill Flow Spec'
+    ],
+    outcomeNote: 'Honest build note: Speculative Sample build created after researching US clean botanical skincare WooCommerce patterns. Not a paid client store.',
+    relatedServiceSlug: 'woocommerce-systems-architecture',
+    relatedServiceLabel: 'WooCommerce Developer',
+    faqs: [
+      {
+        question: 'Can you connect automated refill reminder emails to a skincare store?',
+        answer: 'Yes. WooCommerce orders sync cleanly with Klaviyo, Brevo, or n8n to remind shoppers before their serum runs out.'
+      },
+      {
+        question: 'Can you add a real skin-type quiz that auto-adds products to cart?',
+        answer: 'Yes. Custom interactive quizzes can recommend routines and add a discounted 3-step bundle in one click.'
+      },
+      {
+        question: 'Is Verdant Botanics a real client?',
+        answer: 'No. It is honestly labeled Sample build created for portfolio showcase.'
+      }
+    ]
+  },
+  ...WORDPRESS_PROJECTS.filter(
+    (w) =>
+      ![
+        'usa-01-beauty-elite',
+        'ae-01-royal-fitout',
+        'uk-06-ls-legal-solicitors',
+        'ca-01-lismont-cpa',
+      ].includes(w.id)
+  ).map((w, idx) => {
     const title = cleanText(w.title);
     const shortDesc = cleanText(w.shortDesc);
     return {
@@ -1656,8 +1814,8 @@ const MANUAL_WORK_ITEMS: WorkItem[] = [
       imageAlt: `${title} website layout showcase`,
       shortDesc,
       tools: w.tags.slice(0, 5),
-      featuredOrder: featuredPos >= 0 ? featuredPos + 1 : idx + 10,
-      publishPage: isFlagship,
+      featuredOrder: idx + 10,
+      publishPage: false,
       schemaType: 'CreativeWork' as const,
       metaTitle: `${title.slice(0, 42)} | Sheharyar Siraj`,
       metaDescription: shortDesc.slice(0, 152),

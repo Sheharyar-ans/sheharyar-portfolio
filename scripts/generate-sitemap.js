@@ -82,8 +82,9 @@ const SITEMAP_CONFIG = [
   { url: '/work/dashboards/omni-channel-marketing-power-bi-dashboard/', priority: '0.8', changefreq: 'monthly' },
   { url: '/work/data-science/lms-learner-churn-prediction-engine/', priority: '0.8', changefreq: 'monthly' },
   { url: '/work/data-science/homepage-ab-testing-ga4-experimentation/', priority: '0.8', changefreq: 'monthly' },
-  { url: '/work/websites/usa-01-beauty-elite/', priority: '0.8', changefreq: 'monthly' },
-  { url: '/work/websites/uk-06-ls-legal-solicitors/', priority: '0.8', changefreq: 'monthly' },
+  { url: '/work/websites/woo-dubai-oud-house/', priority: '0.85', changefreq: 'monthly' },
+  { url: '/work/websites/woo-uk-coffee-roasters/', priority: '0.85', changefreq: 'monthly' },
+  { url: '/work/websites/woo-us-botanical-skincare/', priority: '0.85', changefreq: 'monthly' },
 
   // Supporting Pages
   { url: '/case-studies/', priority: '0.8', changefreq: 'weekly' },

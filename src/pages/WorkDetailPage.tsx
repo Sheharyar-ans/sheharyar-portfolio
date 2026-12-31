@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ExternalLink,
   Mail,
+  Maximize2,
   ShieldCheck,
   Wrench,
 } from 'lucide-react';
@@ -17,6 +18,7 @@ import {
   getWorkItemsByCategory,
 } from '../data/workCatalog';
 import { WorkCard } from '../components/work/WorkCard';
+import { ImageLightboxModal } from '../components/work/ImageLightboxModal';
 import { CONTACT_INFO } from '../data/portfolioData';
 import { generateSchemaGraph } from '../utils/schemaGenerator';
 
@@ -30,6 +32,7 @@ export const WorkDetailPage: React.FC<WorkDetailPageProps> = () => {
     projectSlug: string;
   }>();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const item =
     categorySlug && projectSlug ? getWorkItem(categorySlug, projectSlug) : undefined;
@@ -42,6 +45,11 @@ export const WorkDetailPage: React.FC<WorkDetailPageProps> = () => {
   const similar = getWorkItemsByCategory(item.category)
     .filter((x) => x.slug !== item.slug)
     .slice(0, 3);
+
+  const isFullPageImage =
+    item.category === 'websites' ||
+    item.image.includes('/assets/images/portfolio/') ||
+    item.image.includes('/assets/images/work/woo-');
 
   const schema = generateSchemaGraph(`/work/${item.category}/${item.slug}/`);
 
@@ -103,15 +111,32 @@ export const WorkDetailPage: React.FC<WorkDetailPageProps> = () => {
           </div>
         </header>
 
-        {/* Hero visual */}
+        {/* Hero visual — hover-to-scroll for full-page screenshots + click for responsive lightbox */}
         <figure className="rounded-3xl overflow-hidden border border-white/[0.1] bg-[#09090b] shadow-2xl">
-          <img
-            src={item.image}
-            alt={item.imageAlt}
-            width={1200}
-            height={675}
-            className="w-full h-auto block"
-          />
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label={`Open full preview of ${item.title}`}
+            className="group relative w-full block overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-accent"
+          >
+            <div className={isFullPageImage ? 'aspect-[16/9] w-full overflow-hidden bg-[#09090b]' : 'w-full overflow-hidden bg-[#09090b]'}>
+              <img
+                src={item.image}
+                alt={item.imageAlt}
+                width={1200}
+                height={675}
+                className={
+                  isFullPageImage
+                    ? 'w-full h-full object-cover object-top transition-[object-position] duration-[4200ms] ease-linear group-hover:object-bottom block'
+                    : 'w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300'
+                }
+              />
+            </div>
+            <span className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[11px] font-mono font-bold text-white group-hover:text-accent group-hover:border-accent/60 transition-colors inline-flex items-center gap-1.5 shadow-lg">
+              <Maximize2 size={12} className="text-accent" />
+              <span>{isFullPageImage ? 'Hover to scroll · Click for full page' : 'Click to expand'}</span>
+            </span>
+          </button>
           <figcaption className="px-5 py-3 text-xs font-mono text-brand-muted border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
             <span>{item.imageAlt}</span>
             <span className="text-accent">{item.buildLabel}</span>
@@ -328,6 +353,17 @@ export const WorkDetailPage: React.FC<WorkDetailPageProps> = () => {
           </section>
         )}
       </article>
+
+      <ImageLightboxModal
+        isOpen={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        image={item.image}
+        alt={item.imageAlt}
+        title={item.title}
+        subtitle={item.badge}
+        buildLabel={item.buildLabel}
+        isFullPage={isFullPageImage}
+      />
     </div>
   );
 };

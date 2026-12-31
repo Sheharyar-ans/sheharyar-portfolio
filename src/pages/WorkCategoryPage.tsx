@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ChevronDown, Mail, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Mail } from 'lucide-react';
 import { SEOHead } from '../components/seo/SEOHead';
 import {
   WORK_CATEGORIES,
@@ -9,6 +9,7 @@ import {
   getWorkItemsByCategory,
 } from '../data/workCatalog';
 import { WorkCard } from '../components/work/WorkCard';
+import { ImageLightboxModal } from '../components/work/ImageLightboxModal';
 import { CONTACT_INFO } from '../data/portfolioData';
 import { generateSchemaGraph } from '../utils/schemaGenerator';
 
@@ -187,55 +188,33 @@ export const WorkCategoryPage: React.FC<WorkCategoryPageProps> = () => {
         </section>
       </div>
 
-      {/* Quick modal preview for gallery-only items */}
-      {previewItem && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
-          onClick={() => setPreviewItem(null)}
-        >
-          <div
-            className="max-w-3xl w-full rounded-3xl bg-[#0e0e10] border border-white/15 overflow-hidden text-left shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative aspect-[16/9] bg-black">
-              <img
-                src={previewItem.image}
-                alt={previewItem.imageAlt}
-                className="w-full h-full object-cover"
-              />
-              <button
-                type="button"
-                onClick={() => setPreviewItem(null)}
-                aria-label="Close preview"
-                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/75 border border-white/20 text-white hover:text-accent flex items-center justify-center"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <div className="p-6 space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase bg-accent/15 text-accent border border-accent/35">
-                  {previewItem.buildLabel}
-                </span>
-                <span className="text-[11px] font-mono text-brand-muted">{previewItem.badge}</span>
+      {/* Fully responsive scrollable lightbox preview for gallery-only items */}
+      <ImageLightboxModal
+        isOpen={!!previewItem}
+        onClose={() => setPreviewItem(null)}
+        image={previewItem?.image || ''}
+        alt={previewItem?.imageAlt || ''}
+        title={previewItem?.title || ''}
+        subtitle={previewItem?.badge}
+        buildLabel={previewItem?.buildLabel}
+        isFullPage={
+          !!previewItem &&
+          (previewItem.category === 'websites' ||
+            previewItem.image.includes('/assets/images/portfolio/') ||
+            previewItem.image.includes('/assets/images/work/woo-'))
+        }
+        footerContent={
+          previewItem ? (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="text-xs text-zinc-300 leading-relaxed max-w-2xl line-clamp-2">
+                <span className="font-mono text-accent uppercase text-[10px] mr-2">Honest Note</span>
+                {previewItem.outcomeNote}
               </div>
-              <h3 className="font-heading text-2xl font-black text-white">{previewItem.title}</h3>
-              <p className="text-sm text-brand-secondary leading-relaxed">{previewItem.solution}</p>
-              <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                  <div className="font-mono text-rose-300 uppercase text-[10px] mb-1">Problem</div>
-                  <div className="text-zinc-300 leading-relaxed">{previewItem.problem}</div>
-                </div>
-                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                  <div className="font-mono text-emerald-300 uppercase text-[10px] mb-1">Honest Note</div>
-                  <div className="text-zinc-300 leading-relaxed">{previewItem.outcomeNote}</div>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-wrap gap-2 shrink-0">
                 <Link
                   to="/free-demo/"
                   onClick={() => setPreviewItem(null)}
-                  className="px-5 py-2.5 rounded-full bg-accent text-black font-mono text-xs font-bold inline-flex items-center gap-1.5 hover:bg-white"
+                  className="px-4 py-2 rounded-full bg-accent text-black font-mono text-xs font-bold inline-flex items-center gap-1.5 hover:bg-white transition-colors"
                 >
                   <span>Request similar build</span>
                   <ArrowRight size={13} />
@@ -243,15 +222,15 @@ export const WorkCategoryPage: React.FC<WorkCategoryPageProps> = () => {
                 <Link
                   to={`/services/${previewItem.relatedServiceSlug}/`}
                   onClick={() => setPreviewItem(null)}
-                  className="px-5 py-2.5 rounded-full bg-white/[0.06] border border-white/15 text-white font-mono text-xs font-bold hover:border-accent hover:text-accent"
+                  className="px-4 py-2 rounded-full bg-white/[0.06] border border-white/15 text-white font-mono text-xs font-bold hover:border-accent hover:text-accent transition-colors"
                 >
                   {previewItem.relatedServiceLabel}
                 </Link>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          ) : null
+        }
+      />
     </div>
   );
 };
