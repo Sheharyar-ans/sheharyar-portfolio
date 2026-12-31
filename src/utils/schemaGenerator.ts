@@ -4,6 +4,13 @@ import { FAQ_ITEMS } from '../data/portfolioData';
 import { TOOLS_TAXONOMY, TOOLS_LIST } from '../data/toolsData';
 import { ARCHITECTURE_GUIDES } from '../data/architectureData';
 import {
+  WORK_CATEGORIES,
+  WORK_ITEMS,
+  getWorkCategory,
+  getWorkItem,
+  getWorkItemsByCategory,
+} from '../data/workCatalog';
+import {
   PRICING_FAQS,
   SERVICE_STARTING_PRICES,
   getAllPricingOffers,
@@ -1560,6 +1567,124 @@ export function generateSchemaGraph(route: string): { '@context': string; '@grap
     }
 
     return { '@context': 'https://schema.org', '@graph': graphNodes };
+  }
+
+  // Work Portfolio Hub (/work/)
+  if (cleanRoute === '/work') {
+    const canonicalUrl = `${SITE_URL}/work/`;
+    graphNodes.push({
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: 'Work Portfolio: SaaS Products, n8n Workflows, Dashboards & Websites | Sheharyar Siraj',
+      description: 'Portfolio of SaaS product builds, real n8n workflow diagrams, Power BI dashboards, Python data science projects, and WordPress websites with honest labels.',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': PERSON_ID },
+    });
+    graphNodes.push({
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#itemlist`,
+      numberOfItems: WORK_ITEMS.length,
+      itemListElement: WORK_CATEGORIES.map((cat, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: cat.title,
+        url: `${SITE_URL}/work/${cat.slug}/`,
+      })),
+    });
+    graphNodes.push(
+      formatBreadcrumbs([
+        { name: 'Home', item: `${SITE_URL}/` },
+        { name: 'Work', item: canonicalUrl },
+      ])
+    );
+    return { '@context': 'https://schema.org', '@graph': graphNodes };
+  }
+
+  // Work Category (/work/:categorySlug/) and Individual Project (/work/:categorySlug/:projectSlug/)
+  if (cleanRoute.startsWith('/work/')) {
+    const parts = cleanRoute.replace('/work/', '').split('/').filter(Boolean);
+    if (parts.length === 1) {
+      const cat = getWorkCategory(parts[0]);
+      if (cat) {
+        const canonicalUrl = `${SITE_URL}/work/${cat.slug}/`;
+        const catItems = getWorkItemsByCategory(cat.slug);
+        graphNodes.push({
+          '@type': 'CollectionPage',
+          '@id': `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          name: cat.metaTitle,
+          description: cat.metaDescription,
+          isPartOf: { '@id': WEBSITE_ID },
+          about: { '@id': PERSON_ID },
+        });
+        graphNodes.push({
+          '@type': 'ItemList',
+          '@id': `${canonicalUrl}#itemlist`,
+          numberOfItems: catItems.length,
+          itemListElement: catItems.map((it, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: it.title,
+            url: it.publishPage ? `${SITE_URL}/work/${cat.slug}/${it.slug}/` : canonicalUrl,
+          })),
+        });
+        graphNodes.push(
+          formatBreadcrumbs([
+            { name: 'Home', item: `${SITE_URL}/` },
+            { name: 'Work', item: `${SITE_URL}/work/` },
+            { name: cat.title, item: canonicalUrl },
+          ])
+        );
+        if (cat.faqs && cat.faqs.length > 0) {
+          graphNodes.push(formatFaqEntity(canonicalUrl, cat.faqs));
+        }
+        return { '@context': 'https://schema.org', '@graph': graphNodes };
+      }
+    } else if (parts.length === 2) {
+      const item = getWorkItem(parts[0], parts[1]);
+      const cat = getWorkCategory(parts[0]);
+      if (item && cat) {
+        const canonicalUrl = `${SITE_URL}/work/${cat.slug}/${item.slug}/`;
+        graphNodes.push({
+          '@type': 'WebPage',
+          '@id': `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          name: item.metaTitle,
+          description: item.metaDescription,
+          isPartOf: { '@id': WEBSITE_ID },
+        });
+        graphNodes.push({
+          '@type': item.schemaType,
+          '@id': `${canonicalUrl}#project`,
+          name: item.title,
+          description: item.directAnswer,
+          url: canonicalUrl,
+          image: `${SITE_URL}${item.image}`,
+          author: { '@id': PERSON_ID },
+          creator: { '@id': PERSON_ID },
+          keywords: item.tools.join(', '),
+          ...(item.schemaType === 'SoftwareApplication'
+            ? {
+                applicationCategory: item.applicationCategory || 'BusinessApplication',
+                operatingSystem: 'Web, Windows, macOS, Mobile',
+              }
+            : {}),
+        });
+        graphNodes.push(
+          formatBreadcrumbs([
+            { name: 'Home', item: `${SITE_URL}/` },
+            { name: 'Work', item: `${SITE_URL}/work/` },
+            { name: cat.title, item: `${SITE_URL}/work/${cat.slug}/` },
+            { name: item.shortTitle, item: canonicalUrl },
+          ])
+        );
+        if (item.faqs && item.faqs.length > 0) {
+          graphNodes.push(formatFaqEntity(canonicalUrl, item.faqs));
+        }
+        return { '@context': 'https://schema.org', '@graph': graphNodes };
+      }
+    }
   }
 
   return { '@context': 'https://schema.org', '@graph': graphNodes };

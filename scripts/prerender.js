@@ -85,9 +85,22 @@ async function prerender() {
       );
 
       if (meta.image) {
+        const mime = meta.image.endsWith('.webp')
+          ? 'image/webp'
+          : meta.image.endsWith('.png')
+            ? 'image/png'
+            : 'image/jpeg';
         pageHtml = pageHtml.replace(
           /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*\/?>/i,
           `<meta property="og:image" content="${meta.image}" />`
+        );
+        pageHtml = pageHtml.replace(
+          /<meta\s+property="og:image:secure_url"\s+content="[\s\S]*?"\s*\/?>/i,
+          `<meta property="og:image:secure_url" content="${meta.image}" />`
+        );
+        pageHtml = pageHtml.replace(
+          /<meta\s+property="og:image:type"\s+content="[\s\S]*?"\s*\/?>/i,
+          `<meta property="og:image:type" content="${mime}" />`
         );
         pageHtml = pageHtml.replace(
           /<meta\s+property="twitter:image"\s+content="[\s\S]*?"\s*\/?>/i,

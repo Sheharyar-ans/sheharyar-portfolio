@@ -4,9 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { Hero } from '../components/sections/Hero';
 import { TrustMetrics } from '../components/sections/TrustMetrics';
 import { Services } from '../components/sections/Services';
-import { CaseStudies } from '../components/sections/CaseStudies';
-import { WordPressShowcase } from '../components/sections/WordPressShowcase';
-import { DashboardShowcase } from '../components/sections/DashboardShowcase';
+import { WorkPreviewSection } from '../components/sections/WorkPreviewSection';
 import { Process } from '../components/sections/Process';
 import { AeoFaq } from '../components/sections/AeoFaq';
 import { CtaContact } from '../components/sections/CtaContact';
@@ -19,9 +17,7 @@ interface HomePageProps {
   onSelectCaseStudy: (study: CaseStudy) => void;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({
-  onSelectCaseStudy,
-}) => {
+export const HomePage: React.FC<HomePageProps> = () => {
   const homeSchema = generateSchemaGraph('/');
 
   return (
@@ -101,24 +97,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
       <TrustMetrics />
-      {/* Selected work order: dashboards first, then automation, then websites */}
-      <DashboardShowcase
-        title="Selected dashboards and data work"
-        subtitle="Power BI dashboards, Excel models, SQL reporting, and Python machine learning projects."
-        maxItems={3}
-        viewAllHref="/case-studies/"
-      />
-      <CaseStudies
-        onSelectCaseStudy={onSelectCaseStudy}
-        maxItems={3}
-        viewAllHref="/case-studies/"
-      />
-      <WordPressShowcase
-        title="Selected WordPress and WooCommerce builds"
-        subtitle="Fast WordPress sites and WooCommerce stores. Speculative redesign demos are clearly labeled as Sample build."
-        maxItems={4}
-        viewAllHref="/case-studies/"
-      />
+      {/* Uniform 3 featured builds per category linking to /work/<category>/ */}
+      <WorkPreviewSection />
       <Services />
       <Process />
       <AeoFaq />

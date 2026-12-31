@@ -12,6 +12,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [workOpen, setWorkOpen] = useState(false);
   const [locationsOpen, setLocationsOpen] = useState(false);
   const location = useLocation();
 
@@ -24,6 +25,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
   useEffect(() => {
     setMobileMenuOpen(false);
     setServicesOpen(false);
+    setWorkOpen(false);
     setLocationsOpen(false);
   }, [location.pathname]);
 
@@ -49,6 +51,14 @@ export const Navbar: React.FC<NavbarProps> = () => {
   ];
 
   const allServices = [...dataAndAiServices, ...webAndEngServices];
+
+  const workCategoryItems = [
+    { label: 'SaaS & AI Products', desc: 'Offline apps, CRMs & SaaS kits', slug: 'saas-products' },
+    { label: 'AI Automation & Agents', desc: 'Real n8n diagrams & voice AI', slug: 'ai-automation' },
+    { label: 'Dashboards & Excel', desc: 'Power BI & KPI models', slug: 'dashboards' },
+    { label: 'Data Science & ML', desc: 'Churn prediction & A/B testing', slug: 'data-science' },
+    { label: 'WordPress & WooCommerce', desc: 'Business sites & sample builds', slug: 'websites' },
+  ];
 
   const locationItems = [
     { country: 'Dubai, UAE', flag: '🇦🇪', slug: 'dubai' },
@@ -180,14 +190,56 @@ export const Navbar: React.FC<NavbarProps> = () => {
             PRICING
           </Link>
 
-          <Link
-            to="/case-studies/"
-            className={`hover:text-accent transition-colors py-1 ${
-              location.pathname.startsWith('/case-studies') ? 'text-accent font-bold' : ''
-            }`}
+          <div
+            className="relative"
+            onMouseEnter={() => setWorkOpen(true)}
+            onMouseLeave={() => setWorkOpen(false)}
           >
-            WORK
-          </Link>
+            <Link
+              to="/work/"
+              className={`hover:text-accent transition-colors py-1 flex items-center gap-1 ${
+                location.pathname.startsWith('/work') || location.pathname.startsWith('/case-studies')
+                  ? 'text-accent font-bold'
+                  : ''
+              }`}
+            >
+              <span>WORK</span>
+              <ChevronDown size={12} className={`transition-transform duration-200 ${workOpen ? 'rotate-180 text-accent' : ''}`} />
+            </Link>
+
+            <AnimatePresence>
+              {workOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{ duration: 0.16 }}
+                  className="absolute top-full left-0 mt-2 w-72 rounded-2xl p-3 border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] bg-[#0e0e10]/90 backdrop-blur-2xl space-y-1"
+                  style={{ backgroundColor: 'rgba(14, 14, 16, 0.90)', backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)' }}
+                >
+                  {workCategoryItems.map((cat) => (
+                    <Link
+                      key={cat.slug}
+                      to={`/work/${cat.slug}/`}
+                      className="block p-2 rounded-xl text-brand-secondary hover:text-white hover:bg-surface-2 transition-all group"
+                    >
+                      <div className="text-[11px] font-medium text-white group-hover:text-accent">
+                        {cat.label}
+                      </div>
+                      <div className="text-[9px] text-brand-muted">{cat.desc}</div>
+                    </Link>
+                  ))}
+                  <Link
+                    to="/work/"
+                    className="mt-1 p-2 rounded-xl bg-accent/10 hover:bg-accent hover:text-black text-accent text-[10px] font-bold tracking-wider transition-colors flex items-center justify-between border border-accent/20"
+                  >
+                    <span>VIEW FULL WORK HUB</span>
+                    <ArrowUpRight size={12} />
+                  </Link>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           <Link
             to="/tools/"
@@ -333,8 +385,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
               <Link to="/pricing/" className="text-sm font-mono py-2 border-b border-brand-border/40 text-brand-secondary hover:text-accent">
                 PRICING
               </Link>
-              <Link to="/case-studies/" className="text-sm font-mono py-2 border-b border-brand-border/40 text-brand-secondary hover:text-accent">
-                WORK &amp; SAMPLES
+              <Link to="/work/" className="text-sm font-mono py-2 border-b border-brand-border/40 text-brand-secondary hover:text-accent">
+                WORK &amp; PORTFOLIO
               </Link>
               <Link to="/tools/" className="text-sm font-mono py-2 border-b border-brand-border/40 text-brand-secondary hover:text-accent">
                 TOOLS

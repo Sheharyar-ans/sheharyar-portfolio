@@ -17,6 +17,9 @@ import { WhiteLabelPage } from './pages/WhiteLabelPage';
 import { LocationPage } from './pages/LocationPage';
 import { LocationsHubPage } from './pages/LocationsHubPage';
 import { CaseStudiesPage } from './pages/CaseStudiesPage';
+import { WorkHubPage } from './pages/WorkHubPage';
+import { WorkCategoryPage } from './pages/WorkCategoryPage';
+import { WorkDetailPage } from './pages/WorkDetailPage';
 import { ToolsHubPage } from './pages/ToolsHubPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import { LocalSchemaGeneratorPage } from './pages/LocalSchemaGeneratorPage';
@@ -247,6 +250,32 @@ export const App: React.FC = () => {
           <Route
             path="/locations/:geoSlug/"
             element={<LocationPage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+
+          {/* Scalable Work Portfolio Hub, Categories & Individual Project Pages */}
+          <Route
+            path="/work"
+            element={<WorkHubPage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+          <Route
+            path="/work/"
+            element={<WorkHubPage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+          <Route
+            path="/work/:categorySlug"
+            element={<WorkCategoryPage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+          <Route
+            path="/work/:categorySlug/"
+            element={<WorkCategoryPage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+          <Route
+            path="/work/:categorySlug/:projectSlug"
+            element={<WorkDetailPage onOpenInquiry={() => setIsConnectOpen(true)} />}
+          />
+          <Route
+            path="/work/:categorySlug/:projectSlug/"
+            element={<WorkDetailPage onOpenInquiry={() => setIsConnectOpen(true)} />}
           />
 
           {/* Verification Hubs */}

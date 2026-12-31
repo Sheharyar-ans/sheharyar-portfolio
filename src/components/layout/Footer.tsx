@@ -84,7 +84,13 @@ export const Footer: React.FC<FooterProps> = () => {
             <ul className="space-y-1.5 text-xs font-mono text-brand-secondary">
               <li><Link to="/free-demo/" className="text-accent font-bold hover:underline">Free AI Automation Demo</Link></li>
               <li><Link to="/pricing/" className="hover:text-accent text-white">Pricing &amp; 10-Day Guarantee</Link></li>
-              <li><Link to="/case-studies/" className="hover:text-accent">Work &amp; Case Studies</Link></li>
+              <li><Link to="/work/" className="text-accent font-bold hover:underline">Work Portfolio Hub</Link></li>
+              <li><Link to="/work/saas-products/" className="hover:text-accent">SaaS &amp; AI Products</Link></li>
+              <li><Link to="/work/ai-automation/" className="hover:text-accent">n8n Workflows &amp; Voice AI</Link></li>
+              <li><Link to="/work/dashboards/" className="hover:text-accent">Power BI &amp; Excel Dashboards</Link></li>
+              <li><Link to="/work/data-science/" className="hover:text-accent">Data Science &amp; ML</Link></li>
+              <li><Link to="/work/websites/" className="hover:text-accent">WordPress &amp; WooCommerce</Link></li>
+              <li><Link to="/case-studies/" className="hover:text-accent">Case Studies Archive</Link></li>
               <li><Link to="/tools/" className="hover:text-accent">Free Tools</Link></li>
               <li><Link to="/blog/" className="hover:text-accent">Guides &amp; Blog</Link></li>
               <li><Link to="/about/" className="hover:text-accent">About</Link></li>

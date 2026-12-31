@@ -7,6 +7,12 @@ import { TOOLS_TAXONOMY, NOINDEX_TOOL_SLUGS } from './data/toolsData';
 import { BLOG_POSTS } from './data/blogData';
 import { ARCHITECTURE_GUIDES } from './data/architectureData';
 import { ARCADE_GAMES_CATALOG } from './data/arcadeGamesCatalog';
+import {
+  WORK_CATEGORIES,
+  getPublishedWorkPages,
+  getWorkCategory,
+  getWorkItem,
+} from './data/workCatalog';
 import { generateSchemaGraph } from './utils/schemaGenerator';
 
 export const ROUTES = [
@@ -37,6 +43,9 @@ export const ROUTES = [
   '/locations/australia/',
   '/free-demo/',
   '/pricing/',
+  '/work/',
+  ...WORK_CATEGORIES.map((c) => `/work/${c.slug}/`),
+  ...getPublishedWorkPages().map((it) => `/work/${it.category}/${it.slug}/`),
   '/case-studies/',
   '/tools/',
   '/tools/local-schema-generator/',
@@ -163,6 +172,41 @@ export function getRouteMetadata(url: string) {
         canonical: guide.canonicalUrl,
         schema,
       };
+    }
+  }
+
+  if (cleanUrl === '/work') {
+    return {
+      title: 'Work Portfolio: SaaS, n8n, Dashboards & Sites | Sheharyar',
+      description: 'Browse SaaS product builds, real n8n workflow diagrams, Power BI dashboards, Python data science projects, and WordPress sites with honest labels.',
+      canonical: 'https://sheharyarsiraj.com/work/',
+      schema,
+    };
+  }
+
+  if (cleanUrl.startsWith('/work/')) {
+    const parts = cleanUrl.replace('/work/', '').split('/').filter(Boolean);
+    if (parts.length === 1) {
+      const cat = getWorkCategory(parts[0]);
+      if (cat) {
+        return {
+          title: cat.metaTitle,
+          description: cat.metaDescription,
+          canonical: `https://sheharyarsiraj.com/work/${cat.slug}/`,
+          schema,
+        };
+      }
+    } else if (parts.length === 2) {
+      const item = getWorkItem(parts[0], parts[1]);
+      if (item) {
+        return {
+          title: item.metaTitle,
+          description: item.metaDescription,
+          canonical: `https://sheharyarsiraj.com/work/${item.category}/${item.slug}/`,
+          image: `https://sheharyarsiraj.com${item.image}`,
+          schema,
+        };
+      }
     }
   }
 
