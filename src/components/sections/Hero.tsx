@@ -42,10 +42,11 @@ const CardConnector: React.FC<{
       ? 'M 200 10 L 82 10 L 10 36'
       : 'M 200 34 L 82 34 L 10 8';
 
-  // Short, tight portrait-hugging reach (stays cleanly visible beside head on top & shoulders on bottom)
+  // Short crisp connector reach tuned for orbital rows:
+  // Top row sits closer to head; bottom row flares wider outside shoulders
   const connectorWidth = isTop
-    ? 'w-[clamp(40px,5.2vw,100px)]'
-    : 'w-[clamp(20px,2vw,34px)]';
+    ? 'w-[clamp(30px,3.2vw,54px)]'
+    : 'w-[clamp(22px,2.2vw,38px)]';
 
   // Exact % position matching path endpoint inside viewBox 0 0 200 44 (circle stays perfectly round on all screens)
   const dotTopPct = isTop ? '81.8%' : '18.2%';
@@ -91,9 +92,10 @@ const CardConnector: React.FC<{
 };
 
 /**
- * Centered portrait-locked callout band shared by Beats 2, 3 & 4.
- * Tightly frames Sheharyar's head (top cards) and shoulders (bottom cards)
- * across every desktop size (1024x600 up to 1920x1080 / 4K).
+ * Centered orbital two-row callout band shared by Beats 2, 3 & 4.
+ * Row 1 (Head) hugs tightly around Sheharyar's head/face.
+ * Row 2 (Shoulders) flares wider around his blazer shoulders like an orbit arc,
+ * so cards and dots NEVER enter or slip behind the body on any screen size.
  */
 const PortraitCalloutBand: React.FC<{
   leftItems: CalloutCardItem[];
@@ -103,35 +105,50 @@ const PortraitCalloutBand: React.FC<{
   lineProgress: MotionValue<number>;
 }> = ({ leftItems, rightItems, leftX, rightX, lineProgress }) => (
   <div
-    className="pointer-events-none absolute inset-x-0 flex justify-center items-center z-40 px-4"
+    className="pointer-events-none absolute inset-x-0 flex flex-col justify-center items-center z-40 px-4 gap-[clamp(1.25rem,4.4vh,3.4rem)]"
     style={{
-      bottom: 'clamp(2.4rem, 6.5vh, 5.25rem)',
-      height: 'clamp(210px, min(46vh, 29vw), 410px)',
+      bottom: 'clamp(2.6rem, 6.8vh, 5.5rem)',
+      height: 'clamp(220px, min(48vh, 31vw), 430px)',
     }}
   >
+    {/* Row 1: Top pair — tighter horizontal orbit hugging head/ears */}
     <div className="flex items-center justify-center">
-      {/* Left 2 stacked cards tightly hugged to portrait */}
       <motion.div
-        style={{ x: leftX, width: 'clamp(208px, 21vw, 275px)' }}
-        className="flex flex-col justify-center gap-[clamp(1.1rem,4.5vh,3.75rem)]"
+        style={{ x: leftX, width: 'clamp(208px, 20.5vw, 272px)' }}
       >
         <DesktopCalloutCard item={leftItems[0]} side="left" position="top" progress={lineProgress} />
-        <DesktopCalloutCard item={leftItems[1]} side="left" position="bottom" progress={lineProgress} />
       </motion.div>
 
-      {/* Dynamic center spacer matching the portrait shoulder width so bottom dots stay clearly visible */}
       <div
         aria-hidden="true"
         className="shrink-0"
-        style={{ width: 'clamp(250px, min(52vh, 31vw), 560px)' }}
+        style={{ width: 'clamp(210px, min(40vh, 21vw), 360px)' }}
       />
 
-      {/* Right 2 stacked cards tightly hugged to portrait */}
       <motion.div
-        style={{ x: rightX, width: 'clamp(208px, 21vw, 275px)' }}
-        className="flex flex-col justify-center gap-[clamp(1.1rem,4.5vh,3.75rem)]"
+        style={{ x: rightX, width: 'clamp(208px, 20.5vw, 272px)' }}
       >
         <DesktopCalloutCard item={rightItems[0]} side="right" position="top" progress={lineProgress} />
+      </motion.div>
+    </div>
+
+    {/* Row 2: Bottom pair — wider horizontal orbit clearing blazer shoulders cleanly */}
+    <div className="flex items-center justify-center">
+      <motion.div
+        style={{ x: leftX, width: 'clamp(208px, 20.5vw, 272px)' }}
+      >
+        <DesktopCalloutCard item={leftItems[1]} side="left" position="bottom" progress={lineProgress} />
+      </motion.div>
+
+      <div
+        aria-hidden="true"
+        className="shrink-0"
+        style={{ width: 'clamp(345px, min(68vh, 35vw), 640px)' }}
+      />
+
+      <motion.div
+        style={{ x: rightX, width: 'clamp(208px, 20.5vw, 272px)' }}
+      >
         <DesktopCalloutCard item={rightItems[1]} side="right" position="bottom" progress={lineProgress} />
       </motion.div>
     </div>
