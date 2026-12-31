@@ -42,10 +42,10 @@ const CardConnector: React.FC<{
       ? 'M 200 10 L 82 10 L 10 36'
       : 'M 200 34 L 82 34 L 10 8';
 
-  // Responsive reach: keeps the glowing anchor dot near Sheharyar's head (top) & shoulders (bottom)
+  // Short, tight portrait-hugging reach (stays cleanly visible beside head on top & shoulders on bottom)
   const connectorWidth = isTop
-    ? 'w-[clamp(74px,11.5vw,200px)]'
-    : 'w-[clamp(52px,7.5vw,138px)]';
+    ? 'w-[clamp(40px,5.2vw,100px)]'
+    : 'w-[clamp(20px,2vw,34px)]';
 
   // Exact % position matching path endpoint inside viewBox 0 0 200 44 (circle stays perfectly round on all screens)
   const dotTopPct = isTop ? '81.8%' : '18.2%';
@@ -89,6 +89,54 @@ const CardConnector: React.FC<{
     </div>
   );
 };
+
+/**
+ * Centered portrait-locked callout band shared by Beats 2, 3 & 4.
+ * Tightly frames Sheharyar's head (top cards) and shoulders (bottom cards)
+ * across every desktop size (1024x600 up to 1920x1080 / 4K).
+ */
+const PortraitCalloutBand: React.FC<{
+  leftItems: CalloutCardItem[];
+  rightItems: CalloutCardItem[];
+  leftX: MotionValue<number>;
+  rightX: MotionValue<number>;
+  lineProgress: MotionValue<number>;
+}> = ({ leftItems, rightItems, leftX, rightX, lineProgress }) => (
+  <div
+    className="pointer-events-none absolute inset-x-0 flex justify-center items-center z-40 px-4"
+    style={{
+      bottom: 'clamp(2.4rem, 6.5vh, 5.25rem)',
+      height: 'clamp(210px, min(46vh, 29vw), 410px)',
+    }}
+  >
+    <div className="flex items-center justify-center">
+      {/* Left 2 stacked cards tightly hugged to portrait */}
+      <motion.div
+        style={{ x: leftX, width: 'clamp(208px, 21vw, 275px)' }}
+        className="flex flex-col justify-center gap-[clamp(1.1rem,4.5vh,3.75rem)]"
+      >
+        <DesktopCalloutCard item={leftItems[0]} side="left" position="top" progress={lineProgress} />
+        <DesktopCalloutCard item={leftItems[1]} side="left" position="bottom" progress={lineProgress} />
+      </motion.div>
+
+      {/* Dynamic center spacer matching the portrait shoulder width so bottom dots stay clearly visible */}
+      <div
+        aria-hidden="true"
+        className="shrink-0"
+        style={{ width: 'clamp(250px, min(52vh, 31vw), 560px)' }}
+      />
+
+      {/* Right 2 stacked cards tightly hugged to portrait */}
+      <motion.div
+        style={{ x: rightX, width: 'clamp(208px, 21vw, 275px)' }}
+        className="flex flex-col justify-center gap-[clamp(1.1rem,4.5vh,3.75rem)]"
+      >
+        <DesktopCalloutCard item={rightItems[0]} side="right" position="top" progress={lineProgress} />
+        <DesktopCalloutCard item={rightItems[1]} side="right" position="bottom" progress={lineProgress} />
+      </motion.div>
+    </div>
+  </div>
+);
 
 const DesktopCalloutCard: React.FC<{
   item: CalloutCardItem;
@@ -606,28 +654,13 @@ export const Hero: React.FC<HeroProps> = () => {
               </h1>
             </div>
 
-            <div
-              className="absolute inset-x-0 max-w-[1380px] mx-auto px-5 lg:px-8 xl:px-12 flex items-stretch justify-between pointer-events-none z-40"
-              style={{
-                top: 'clamp(28%, 31vh, 33%)',
-                bottom: 'clamp(7%, 11vh, 12%)',
-              }}
-            >
-              <motion.div
-                style={{ x: beat2LeftX, width: 'clamp(205px, 21.5vw, 300px)' }}
-                className="h-full flex flex-col justify-between gap-3 py-2"
-              >
-                <DesktopCalloutCard item={beat2Left[0]} side="left" position="top" progress={beat2LineProgress} />
-                <DesktopCalloutCard item={beat2Left[1]} side="left" position="bottom" progress={beat2LineProgress} />
-              </motion.div>
-              <motion.div
-                style={{ x: beat2RightX, width: 'clamp(205px, 21.5vw, 300px)' }}
-                className="h-full flex flex-col justify-between gap-3 py-2"
-              >
-                <DesktopCalloutCard item={beat2Right[0]} side="right" position="top" progress={beat2LineProgress} />
-                <DesktopCalloutCard item={beat2Right[1]} side="right" position="bottom" progress={beat2LineProgress} />
-              </motion.div>
-            </div>
+            <PortraitCalloutBand
+              leftItems={beat2Left}
+              rightItems={beat2Right}
+              leftX={beat2LeftX}
+              rightX={beat2RightX}
+              lineProgress={beat2LineProgress}
+            />
           </motion.div>
 
           {/* BEAT 3: "VERIFIED RESULTS" BEHIND + 4 CARD-LOCKED NUMBER CALLOUTS */}
@@ -647,28 +680,13 @@ export const Hero: React.FC<HeroProps> = () => {
               </p>
             </div>
 
-            <div
-              className="absolute inset-x-0 max-w-[1380px] mx-auto px-5 lg:px-8 xl:px-12 flex items-stretch justify-between pointer-events-none z-40"
-              style={{
-                top: 'clamp(28%, 31vh, 33%)',
-                bottom: 'clamp(7%, 11vh, 12%)',
-              }}
-            >
-              <motion.div
-                style={{ x: beat3LeftX, width: 'clamp(205px, 21.5vw, 300px)' }}
-                className="h-full flex flex-col justify-between gap-3 py-2"
-              >
-                <DesktopCalloutCard item={beat3Left[0]} side="left" position="top" progress={beat3LineProgress} />
-                <DesktopCalloutCard item={beat3Left[1]} side="left" position="bottom" progress={beat3LineProgress} />
-              </motion.div>
-              <motion.div
-                style={{ x: beat3RightX, width: 'clamp(205px, 21.5vw, 300px)' }}
-                className="h-full flex flex-col justify-between gap-3 py-2"
-              >
-                <DesktopCalloutCard item={beat3Right[0]} side="right" position="top" progress={beat3LineProgress} />
-                <DesktopCalloutCard item={beat3Right[1]} side="right" position="bottom" progress={beat3LineProgress} />
-              </motion.div>
-            </div>
+            <PortraitCalloutBand
+              leftItems={beat3Left}
+              rightItems={beat3Right}
+              leftX={beat3LeftX}
+              rightX={beat3RightX}
+              lineProgress={beat3LineProgress}
+            />
           </motion.div>
 
           {/* BEAT 4: "LET'S BUILD" BEHIND + 4 CARD-LOCKED ACTION CALLOUTS */}
@@ -688,28 +706,13 @@ export const Hero: React.FC<HeroProps> = () => {
               </p>
             </div>
 
-            <div
-              className="absolute inset-x-0 max-w-[1380px] mx-auto px-5 lg:px-8 xl:px-12 flex items-stretch justify-between pointer-events-none z-40"
-              style={{
-                top: 'clamp(28%, 31vh, 33%)',
-                bottom: 'clamp(7%, 11vh, 12%)',
-              }}
-            >
-              <motion.div
-                style={{ x: beat4LeftX, width: 'clamp(205px, 21.5vw, 300px)' }}
-                className="h-full flex flex-col justify-between gap-3 py-2"
-              >
-                <DesktopCalloutCard item={beat4Left[0]} side="left" position="top" progress={beat4LineProgress} />
-                <DesktopCalloutCard item={beat4Left[1]} side="left" position="bottom" progress={beat4LineProgress} />
-              </motion.div>
-              <motion.div
-                style={{ x: beat4RightX, width: 'clamp(205px, 21.5vw, 300px)' }}
-                className="h-full flex flex-col justify-between gap-3 py-2"
-              >
-                <DesktopCalloutCard item={beat4Right[0]} side="right" position="top" progress={beat4LineProgress} />
-                <DesktopCalloutCard item={beat4Right[1]} side="right" position="bottom" progress={beat4LineProgress} />
-              </motion.div>
-            </div>
+            <PortraitCalloutBand
+              leftItems={beat4Left}
+              rightItems={beat4Right}
+              leftX={beat4LeftX}
+              rightX={beat4RightX}
+              lineProgress={beat4LineProgress}
+            />
           </motion.div>
 
           {/* Bottom Micro Status Bar */}
